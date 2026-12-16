@@ -21,7 +21,7 @@ h1, h2, h3, h4 { font-family: var(--f-titulo); font-weight: 700; line-height: 1.
 p { text-wrap: pretty; }
 ul[role=list], ol[role=list] { list-style: none; padding: 0; }
 [hidden] { display: none !important; }
-#app { min-height: 100dvh; display: flex; flex-direction: column; }
+#app { min-height: calc(100dvh - var(--nav-baixo)); display: flex; flex-direction: column; }
 #app > main, #app > .pagina { flex: 1 0 auto; }
 
 :focus-visible {

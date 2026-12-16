@@ -1,5 +1,5 @@
 // Navegação de verdade: abre a Início uma vez e depois só clica, como uma pessoa. Nunca usa goto para trocar de tela.
-// Uso: node docs/redesign/navegacao.mjs [--base URL] [--motor chrome|webkit] [--celular]
+// Uso: node docs/redesign/navegacao.mjs [--base URL] [--motor chrome|webkit] [--celular] [--sem-webgl]
 // Login de exemplo nas variáveis MIRANTE_PREVIEW_DEMO_EMAIL e MIRANTE_PREVIEW_DEMO_SENHA.
 import { createRequire } from 'node:module'
 import { homedir } from 'node:os'
@@ -8,18 +8,21 @@ import { fileURLToPath } from 'node:url'
 const { chromium, webkit } = createRequire(homedir() + '/Apex/package.json')('playwright')
 const aqui = dirname(fileURLToPath(import.meta.url))
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > -1 ? process.argv[i + 1] : d }
-const BASE = arg('base', 'http://127.0.0.1:47812'), motor = arg('motor', 'chrome'), celular = process.argv.includes('--celular'), fotos = arg('fotos', '')
+const BASE = arg('base', 'http://127.0.0.1:47812'), motor = arg('motor', 'chrome'), celular = process.argv.includes('--celular'), fotos = arg('fotos', ''), semGl = process.argv.includes('--sem-webgl')
+const PINO = '#map-container .pin', BALAO = '.maplibregl-popup, .leaflet-popup'
 const FOTO = join(aqui, '../../frontend/public/og.png')
 let falhas = 0
 const ok = (nome, cond, extra = '') => { if (!cond) falhas++; console.log((cond ? 'OK     ' : 'FALHOU ') + nome + (extra ? ' | ' + extra : '')) }
 
-const b = motor === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chrome' })
+const b = motor === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chrome', args: semGl ? ['--disable-3d-apis'] : ['--ignore-gpu-blocklist'] })
 const ctx = await b.newContext({ viewport: celular ? { width: 390, height: 844 } : { width: 1440, height: 900 }, hasTouch: celular, locale: 'pt-BR' })
 const p = await ctx.newPage()
 p.setDefaultTimeout(8000)
 const erros = []
 p.on('console', m => { if (m.type() === 'error') erros.push(m.text().slice(0, 200)) })
 p.on('pageerror', e => erros.push('pageerror: ' + e.message.slice(0, 200)))
+const ruas = new Set(), externos = new Set()
+p.on('response', r => { if (r.url().includes('.pmtiles') && r.status() === 206) ruas.add(r.request().headers().range); if (/tile\.openstreetmap/.test(r.url())) externos.add(new URL(r.url()).host) })
 const foto = async n => { if (fotos) await p.screenshot({ path: join(fotos, `${motor}${celular ? '-cel' : ''}-${n}.png`) }) }
 
 const TITULOS = { '/': /Quem ajuda/, '/map': /Projetos no mapa/, '/about': /A vista é de todo mundo/, '/login': /^Entrar/, '/mySocialProjects': /Meus Projetos/, '/createSocialProject': /Cadastr/i }
@@ -66,10 +69,14 @@ try {
   await chegou('/about', 'cliques rápidos em sequência')
   // 4. Mapa
   await menu('/map').click(); await chegou('/map', 'abre o mapa')
-  await p.locator('.leaflet-marker-icon').first().waitFor()
+  await p.locator(PINO).first().waitFor()
   await p.waitForTimeout(1200)
-  ok('mapa com pinos e ruas carregadas', await p.locator('.leaflet-tile-loaded').count() > 3, await p.locator('.leaflet-marker-icon').count() + ' pinos')
+  const novo = await p.locator('#map-container .maplibregl-canvas').count() === 1
+  ok(semGl ? 'sem WebGL, entra o mapa de reserva' : 'mapa novo em uso', novo !== semGl)
+  ok('mapa com pinos e ruas carregadas', novo ? ruas.size > 0 : await p.locator('.leaflet-tile-loaded').count() > 3, await p.locator(PINO).count() + ' pinos')
+  if (novo) ok('nada vem do servidor do OpenStreetMap dentro da cidade', !externos.size, [...externos].join(' '))
   await foto('mapa')
+  ok('a página do mapa não rola', await p.evaluate(() => document.documentElement.scrollHeight <= innerHeight))
   const abrirLista = async () => { if (celular) { await p.locator('.alca').click(); await p.waitForTimeout(500) } }
   await abrirLista()
   const total = await p.locator('.lista .item').count()
@@ -78,25 +85,34 @@ try {
   ok('busca do mapa filtra', menos > 0 && menos < total, `${total} → ${menos}`)
   await p.locator('#busca-mapa').fill('')
   await p.locator('.chips .chip').nth(1).click(); await p.waitForTimeout(200)
-  ok('filtro por área mexe na lista e nos pinos', await p.locator('.lista .item').count() === await p.locator('.leaflet-marker-icon').count())
+  ok('filtro por área mexe na lista e nos pinos', await p.locator('.lista .item').count() === await p.locator(PINO).count())
   await p.locator('.chips .chip').first().click()
   await p.locator('.lista .item').first().click()
-  await p.locator('.leaflet-popup .pop').waitFor(); await p.waitForTimeout(700)
+  await p.locator(BALAO).locator('.pop').waitFor(); await p.waitForTimeout(700)
   ok('clicar na lista abre o balão do projeto', true); await foto('balao')
-  await p.locator('.leaflet-popup button', { hasText: 'Ver detalhes' }).click()
+  await p.locator(BALAO).locator('button', { hasText: 'Ver detalhes' }).click()
   await p.getByRole('dialog').waitFor(); ok('"Ver detalhes" abre a janela', true)
   for (const aba of [/Localização/, /Contato/]) await p.getByRole('tab', { name: aba }).click()
   await p.keyboard.press('Escape'); await p.getByRole('dialog').waitFor({ state: 'detached' }); ok('janela fecha', true)
+  for (let i = 0; i < 3; i++) { await p.locator('#map-container').getByRole('button', { name: 'Afastar' }).click(); await p.waitForTimeout(600) } // a cidade inteira, com as manchas no meio
   await p.getByRole('button', { name: 'Calor' }).click(); await p.waitForTimeout(400)
-  const manchas = await p.evaluate(() => {
-    const c = document.querySelector('canvas.camada-calor'); if (!c || c.getBoundingClientRect().width < 100) return 0
-    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0
-    for (let i = 3; i < d.length; i += 4) if (d[i]) n++
-    return n
-  })
-  ok('manchas de calor visíveis', manchas > 1000, manchas + ' px')
-  ok('modo calor', await p.getByText('Onde há mais projetos').isVisible() && await p.locator('.leaflet-marker-icon').count() === 0)
+  // O mesmo pedaço do mapa com e sem projetos na busca: a diferença são as manchas.
+  const pedaco = () => p.screenshot({ clip: celular ? { x: 20, y: 150, width: 300, height: 400 } : { x: 450, y: 160, width: 850, height: 560 } })
+  await p.waitForTimeout(1500)
+  const com = await pedaco(), outra = await pedaco()
+  await abrirLista(); await p.locator('#busca-mapa').fill('zzzz'); await abrirLista(); await p.waitForTimeout(900)
+  ok('manchas de calor visíveis', com.equals(outra) && !com.equals(await pedaco()))
+  await abrirLista(); await p.locator('#busca-mapa').fill(''); await abrirLista()
+  ok('modo calor', await p.getByText('Onde há mais projetos').isVisible() && await p.locator(PINO).count() === 0)
   await p.getByRole('button', { name: 'Pins' }).click()
+  if (novo) {
+    const serra = p.getByRole('button', { name: 'Ver as montanhas' })
+    await serra.click(); await p.waitForTimeout(3500); await foto('montanhas')
+    ok('montanhas ligam com os pinos no lugar', await serra.getAttribute('aria-pressed') === 'true' && await p.locator(PINO).count() > 0)
+    await serra.click(); await p.waitForTimeout(1200)
+    await p.locator('#map-container .pin-wrap').nth(1).focus(); await p.keyboard.press('Enter'); await p.locator(BALAO).locator('.pop').waitFor()
+    await p.keyboard.press('Escape'); await p.locator(BALAO).waitFor({ state: 'detached' }); ok('pino abre com Enter e fecha com Esc', true)
+  }
   // 5. Cadastrar sem login → login → volta ao formulário
   await menu('/').click(); await chegou('/', 'do mapa para a Início')
   await p.getByRole('link', { name: 'Cadastrar meu projeto' }).first().click(); await chegou('/login', 'Cadastrar sem login pede para entrar')
@@ -112,7 +128,9 @@ try {
   await p.locator('input[type=file]').first().setInputFiles(FOTO); await prox()
   await p.getByPlaceholder('00000-000').fill('28600-000')
   await p.getByPlaceholder(/Rua e número/i).fill('Rua do Teste, 10')
-  await p.getByPlaceholder(/^Cidade/).fill('Nova Friburgo'); await p.getByPlaceholder('RJ').fill('RJ'); await p.waitForTimeout(600); await foto('cadastro-2'); await prox()
+  await p.getByPlaceholder(/^Cidade/).fill('Nova Friburgo'); await p.getByPlaceholder('RJ').fill('RJ'); await p.waitForTimeout(3500)
+  await p.locator('#mini-mapa').scrollIntoViewIfNeeded(); await p.locator('#mini-mapa').click({ position: { x: 180, y: 130 } }); await p.getByText('Lugar marcado.').waitFor()
+  ok('tocar no mapa marca o lugar', await p.locator('#mini-mapa .pin').count() === 1); await foto('cadastro-2'); await prox()
   await p.getByPlaceholder(/99999-0000/).fill('(22) 99999-0000')
   await p.getByRole('button', { name: /^Educação$/ }).first().click(); await p.getByRole('button', { name: /^Crianças$/ }).first().click(); await foto('cadastro-3'); await prox()
   await p.getByText(/Quer uma página só do projeto/i).first().click(); await p.waitForTimeout(500); await foto('cadastro-4')

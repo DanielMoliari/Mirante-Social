@@ -72,6 +72,17 @@ camadas = {
     'vias3': vias(lambda t: t.get('highway') == 'tertiary', 7),
 }
 
+# ---------- máscara do mapa com ruas: tudo fora do município fica sob névoa ----------
+def geo_de(p):  # desfaz un()
+    x, y = p[0] / ESC + px0 + X0 * 256, p[1] / ESC + py0 + Y0 * 256; n = 2 ** Z * 256
+    return [round(x / n * 360 - 180, 5), round(math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n)))), 5)]
+_m = len(anel) // 2
+borda = [geo_de(p) for p in simplifica(anel[:_m + 1], 4)[:-1] + simplifica(anel[_m:], 4)]; borda[-1] = borda[0]
+(RAIZ / 'public/mapa').mkdir(exist_ok=True)
+(RAIZ / 'public/mapa/limite.json').write_text(json.dumps({'type': 'FeatureCollection', 'features': [
+    {'type': 'Feature', 'properties': {'t': 'fora'}, 'geometry': {'type': 'Polygon', 'coordinates': [[[-75, -35], [-30, -35], [-30, 6], [-75, 6], [-75, -35]], borda]}},
+    {'type': 'Feature', 'properties': {'t': 'linha'}, 'geometry': {'type': 'LineString', 'coordinates': borda}}]}, separators=(',', ':')))
+
 # ---------- bairros e distritos (nomes revisados) ----------
 CORR = {'Parque Suiço': 'Parque Suíço', 'Sitio Azul': 'Sítio Azul', 'Muri': None, 'Vargem Alta': 'Vargem Alta', 'Nova Friburgo': None, 'Chácara do Paraiso': 'Chácara do Paraíso', 'Colonial 61': 'Colonial 61'}
 DISTRITOS = {'Conselheiro Paulino', 'Riograndina', 'Campo do Coelho', 'Amparo', 'Mury', 'Lumiar', 'São Pedro da Serra'}

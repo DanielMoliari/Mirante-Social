@@ -1,26 +1,25 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { carregarLeaflet, encerrarMapa, TILES, ATRIBUICAO } from '@/utils/leaflet'
+import { criarMapa, type MapaSite, type Ponto } from '@/utils/mapa'
 import { criarPin } from '@/utils/pin'
 
 const props = defineProps<{ lat: number | string; lng: number | string; area?: string | null; rotulo: string }>()
 const alvo = ref<HTMLElement | null>(null)
-let mapa: import('leaflet').Map | null = null, io: IntersectionObserver | null = null
+let mapa: MapaSite | null = null, io: IntersectionObserver | null = null, saiu = false
 
 async function iniciar() {
   if (!alvo.value || mapa) return
-  const L = await carregarLeaflet()
-  if (!alvo.value || mapa) return // a janela pode ter fechado enquanto o mapa carregava
-  const c: [number, number] = [Number(props.lat), Number(props.lng)]
-  mapa = L.map(alvo.value, { scrollWheelZoom: false, dragging: !L.Browser.mobile }).setView(c, 15)
-  L.tileLayer(TILES, { attribution: ATRIBUICAO, maxZoom: 19 }).addTo(mapa)
-  L.marker(c, { icon: L.divIcon({ className: 'pin-wrap', html: criarPin(props.area, true), iconSize: [40, 52], iconAnchor: [20, 52] }), keyboard: false }).addTo(mapa)
+  const c: Ponto = [Number(props.lat), Number(props.lng)]
+  const m = await criarMapa(alvo.value, { centro: c, zoom: 15, rolar: false, arrastar: !matchMedia('(pointer: coarse)').matches, controles: 'top-left' })
+  if (saiu) { m.destruir(); return } // a janela pode ter fechado enquanto o mapa carregava
+  mapa = m
+  m.marcador({ em: c, el: criarPin(props.area, true), titulo: props.rotulo, fixo: true })
 }
 onMounted(() => {
   io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { iniciar(); io?.disconnect() } }, { rootMargin: '200px' })
   io.observe(alvo.value!)
 })
-onBeforeUnmount(() => { io?.disconnect(); encerrarMapa(mapa); mapa = null })
+onBeforeUnmount(() => { saiu = true; io?.disconnect(); mapa?.destruir(); mapa = null })
 </script>
 
 <template><div ref="alvo" class="mapa-local mapa-marca" role="region" :aria-label="rotulo"></div></template>

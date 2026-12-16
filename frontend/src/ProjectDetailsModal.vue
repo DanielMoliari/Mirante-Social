@@ -8,7 +8,7 @@ import UiButton from '@/components/ui/UiButton.vue'
 import AreaSelo from '@/components/AreaSelo.vue'
 import { areaDe } from '@/data/areas'
 import { listaDePublicos, imagemUrl, urlSegura, hostDe, zapLink, rotaLink } from '@/utils/texto'
-import { carregarLeaflet, TILES, ATRIBUICAO } from '@/utils/leaflet'
+import { criarMapa, type MapaSite, type Ponto } from '@/utils/mapa'
 import { criarPin } from '@/utils/pin'
 import { ServicePersonalizedPage } from '@/Services/ServicePersonalizedPage'
 
@@ -18,7 +18,7 @@ const emit = defineEmits<{ 'update:modelValue': [boolean] }>()
 const aba = ref<'sobre' | 'local' | 'contato'>('sobre')
 const abas = [['sobre', 'Sobre'], ['local', 'Localização'], ['contato', 'Contato']] as const
 const mapaEl = ref<HTMLElement | null>(null)
-let mapa: import('leaflet').Map | null = null
+let mapa: MapaSite | null = null, pedido = 0
 
 const p = computed(() => props.project)
 const area = computed(() => areaDe(p.value?.activity_area))
@@ -49,19 +49,17 @@ watch(() => props.project, async novo => {
 }, { immediate: true })
 const paginaUrl = computed(() => (slug.value ? `/personalizedPages/${slug.value}` : null))
 
-function destruirMapa() { mapa?.remove(); mapa = null }
+function destruirMapa() { pedido++; mapa?.destruir(); mapa = null }
 async function iniciarMapa() {
   await nextTick()
-  if (!mapaEl.value || !temCoordenada.value) return
-  const L = await carregarLeaflet()
   destruirMapa()
-  const proj = p.value
-  if (!proj) return
-  const c: [number, number] = [Number(proj.lat), Number(proj.lng)]
-  mapa = L.map(mapaEl.value, { scrollWheelZoom: false, attributionControl: true }).setView(c, 15)
-  L.tileLayer(TILES, { attribution: ATRIBUICAO, maxZoom: 19 }).addTo(mapa)
-  L.marker(c, { icon: L.divIcon({ className: 'pin-wrap', html: criarPin(proj.activity_area, true), iconSize: [40, 52], iconAnchor: [20, 52] }) }).addTo(mapa)
-  setTimeout(() => mapa?.invalidateSize(), 120)
+  const proj = p.value, vez = pedido
+  if (!mapaEl.value || !proj || !temCoordenada.value) return
+  const c: Ponto = [Number(proj.lat), Number(proj.lng)]
+  const m = await criarMapa(mapaEl.value, { centro: c, zoom: 15, rolar: false, controles: 'top-left' })
+  if (vez !== pedido) { m.destruir(); return } // fechou ou trocou de projeto enquanto carregava
+  mapa = m
+  m.marcador({ em: c, el: criarPin(proj.activity_area, true), titulo: proj.name, fixo: true })
 }
 async function escolher(a: typeof aba.value) {
   aba.value = a

@@ -87,7 +87,26 @@
 .esq { background: linear-gradient(100deg, var(--bruma-2) 30%, #F4F7F1 50%, var(--bruma-2) 70%); background-size: 300% 100%; animation: esq 1.6s linear infinite; border-radius: var(--r-s); }
 @keyframes esq { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
-/* ---------- Leaflet ajustado à marca ---------- */
+/* ---------- mapa com ruas (MapLibre) ---------- */
+.mapa-marca { background: #DFEBE0; isolation: isolate; } /* balão e pinos ficam abaixo dos botões da página */
+.mapa-marca .maplibregl-canvas-container { isolation: isolate; } /* pino nunca passa por cima dos botões */
+.mapa-marca .maplibregl-canvas { max-width: none; outline-offset: -4px; }
+.mapa-marca.maplibregl-map { font-family: var(--f-texto); color: var(--serra); }
+.mapa-marca .maplibregl-ctrl-group { background: var(--papel); border: 1px solid var(--linha-forte); border-radius: var(--r-s); box-shadow: var(--sombra-1); overflow: hidden; }
+.mapa-marca .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+.mapa-marca .maplibregl-ctrl-group button + button { border-top: 1px solid var(--linha); }
+.mapa-marca .maplibregl-ctrl-group button:focus-visible { box-shadow: inset 0 0 0 3px var(--ipe); }
+.mapa-marca .bt-serra { display: grid; place-items: center; color: var(--serra); }
+.mapa-marca .maplibregl-ctrl-group .bt-serra[aria-pressed=true] { background: var(--serra); color: var(--ipe); }
+.mapa-marca .maplibregl-ctrl-attrib { font-size: 11px; background: rgba(252, 254, 255, .85); }
+.mapa-marca .maplibregl-ctrl-attrib a { color: var(--serra); }
+.mapa-marca .maplibregl-popup { z-index: 99999; max-width: none !important; }
+.mapa-marca .maplibregl-popup-content { padding: 0; border-radius: var(--r-m); box-shadow: var(--sombra-2); overflow: hidden; background: var(--papel); }
+.mapa-marca .maplibregl-popup-close-button { top: 8px; right: 8px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--papel); color: var(--serra); font-size: 22px; line-height: 1; box-shadow: var(--sombra-1); z-index: 2; }
+.pin-wrap { cursor: pointer; } .pin-wrap.fixo { cursor: inherit; pointer-events: none; } .pin-wrap.arrasta { cursor: grab; }
+.pin-wrap:focus-visible { outline: 3px solid var(--ipe); outline-offset: 4px; border-radius: 12px; }
+
+/* ---------- mapa de reserva (Leaflet) ---------- */
 .leaflet-container { font-family: var(--f-texto); background: #DDE7E1; }
 .mapa-marca .leaflet-tile-pane { filter: saturate(.5) sepia(.16) hue-rotate(-12deg) contrast(.96) brightness(1.04); }
 .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 20px !important; color: var(--serra) !important; }

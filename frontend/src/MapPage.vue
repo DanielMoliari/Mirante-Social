@@ -8,9 +8,8 @@ import AreaSelo from '@/components/AreaSelo.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import { AREAS, TODAS, areaDe, CENTRO } from '@/data/areas'
 import { normalizar, listaDePublicos, imagemUrl, zapLink, rotaLink } from '@/utils/texto'
-import { carregarLeaflet, encerrarMapa, coordenadasDe, TILES, ATRIBUICAO } from '@/utils/leaflet'
+import { criarMapa, coordenadasDe, type MapaSite, type Marcador } from '@/utils/mapa'
 import { criarPin } from '@/utils/pin'
-import { criarCamadaCalor } from '@/utils/calor'
 
 const projetos = ref<ProjetoApi[]>([])
 const busca = ref('')
@@ -21,11 +20,8 @@ const carregando = ref(true)
 const falhou = ref(false)
 const aberta = ref(false) // folha de projetos no celular
 
-// Leaflet é carregado sob demanda e usado de forma imperativa: tipado como any de propósito.
-/* eslint-disable @typescript-eslint/no-explicit-any */
-let L: any = null, mapa: any = null, calor: any = null
-/* eslint-enable @typescript-eslint/no-explicit-any */
-const marcadores = new Map<number, import('leaflet').Marker>()
+let mapa: MapaSite | null = null
+const marcadores = new Map<number, Marcador>()
 
 const filtrados = computed(() => {
   const termo = normalizar(busca.value.trim())
@@ -73,39 +69,27 @@ function montarPopup(p: ProjetoApi): HTMLElement {
   return raiz
 }
 
-function iconeDe(p: ProjetoApi, sel: boolean) {
-  return L.divIcon({ className: 'pin-wrap', html: criarPin(p.activity_area, sel), iconSize: [40, 52], iconAnchor: [20, 52], popupAnchor: [0, -50] })
-}
-
 function aplicar() {
   if (!mapa) return
   const visiveis = new Set(filtrados.value.map(p => p.id))
-  marcadores.forEach((m, id) => {
-    const deve = modo.value === 'pins' && visiveis.has(id)
-    if (deve && !mapa.hasLayer(m)) mapa.addLayer(m)
-    if (!deve && mapa.hasLayer(m)) mapa.removeLayer(m)
-  })
-  if (calor) {
-    calor.setLatLngs(pontos.value)
-    if (modo.value === 'calor' && !mapa.hasLayer(calor)) calor.addTo(mapa)
-    if (modo.value !== 'calor' && mapa.hasLayer(calor)) mapa.removeLayer(calor)
-  }
+  marcadores.forEach((m, id) => m.mostrar(modo.value === 'pins' && visiveis.has(id)))
+  mapa.calor(modo.value === 'calor' ? pontos.value : null)
 }
 watch([busca, area, modo], aplicar)
 
 function marcarSelecionado(p: ProjetoApi) {
   const anterior = selecionadoId.value
   selecionadoId.value = p.id
-  if (anterior != null && anterior !== p.id) marcadores.get(anterior)?.setIcon(iconeDe(projetos.value.find(x => x.id === anterior) ?? ({} as ProjetoApi), false))
-  marcadores.get(p.id)?.setIcon(iconeDe(p, true))
+  const velho = projetos.value.find(x => x.id === anterior)
+  if (velho && velho.id !== p.id) marcadores.get(velho.id)?.trocar(criarPin(velho.activity_area))
+  marcadores.get(p.id)?.trocar(criarPin(p.activity_area, true))
 }
-function selecionar(p: ProjetoApi, abrirPopup = true) {
+function selecionar(p: ProjetoApi) {
   marcarSelecionado(p)
   if (!mapa) return
-  if (modo.value !== 'pins') modo.value = 'pins'
-  const c = coordenadasDe(p, CENTRO)
-  mapa.setView(c, Math.max(mapa.getZoom(), 15), { animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches })
-  if (abrirPopup) setTimeout(() => marcadores.get(p.id)?.openPopup(), 350)
+  modo.value = 'pins'
+  mapa.ver(coordenadasDe(p, CENTRO), Math.max(mapa.zoom(), 15))
+  setTimeout(() => marcadores.get(p.id)?.abrir(), 350)
 }
 function aoClicarLista(p: ProjetoApi) { aberta.value = false; selecionar(p) }
 
@@ -123,29 +107,18 @@ onMounted(async () => {
   carregando.value = false
   await nextTick()
 
-  L = await carregarLeaflet()
-  if (saiu) return
-  mapa = L.map('map-container', { zoomControl: false, attributionControl: true }).setView(CENTRO, 13)
-  L.tileLayer(TILES, { attribution: ATRIBUICAO, maxZoom: 19 }).addTo(mapa)
-  L.control.zoom({ position: 'bottomright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(mapa)
-
-  for (const p of projetos.value) {
-    const m = L.marker(coordenadasDe(p, CENTRO), { icon: iconeDe(p, false), title: p.name, keyboard: true })
-      .bindPopup(montarPopup(p), { maxWidth: 300, minWidth: 280, autoPanPadding: [24, 80] })
-    m.on('click', () => marcarSelecionado(p))
-    marcadores.set(p.id, m)
-  }
-  calor = new (criarCamadaCalor(L))(pontos.value)
+  const alvo = document.getElementById('map-container')
+  if (saiu || !alvo) return
+  const m = await criarMapa(alvo, { montanhas: true })
+  if (saiu) { m.destruir(); return }
+  mapa = m
+  for (const p of projetos.value) marcadores.set(p.id, m.marcador({ em: coordenadasDe(p, CENTRO), el: criarPin(p.activity_area), titulo: p.name, balao: () => montarPopup(p), aoClicar: () => marcarSelecionado(p) }))
   aplicar()
-  if (projetos.value.length > 1) mapa.fitBounds(L.latLngBounds(pontos.value), { padding: [60, 60], maxZoom: 15 })
-  else if (!projetos.value.length) {
-    // mapa vazio: o anel tracejado do marco zero, no centro da cidade
-    L.circle(CENTRO, { radius: 450, color: '#FFC21A', weight: 3, dashArray: '2 10', lineCap: 'round', fill: true, fillColor: '#FFC21A', fillOpacity: .12, interactive: false }).addTo(mapa)
-  }
-  setTimeout(() => mapa?.invalidateSize(), 200)
+  if (projetos.value.length > 1) m.enquadrar(projetos.value.map(p => coordenadasDe(p, CENTRO)), 15)
+  else if (!projetos.value.length) m.circulo(CENTRO, 450) // mapa vazio: o anel tracejado do marco zero, no centro da cidade
 })
 
-onUnmounted(() => { saiu = true; encerrarMapa(mapa); mapa = null; marcadores.clear() })
+onUnmounted(() => { saiu = true; mapa?.destruir(); mapa = null; marcadores.clear() })
 </script>
 
 <template>
@@ -215,7 +188,7 @@ onUnmounted(() => { saiu = true; encerrarMapa(mapa); mapa = null; marcadores.cle
 </template>
 
 <style scoped>
-.mapa-pg { display: grid; grid-template-columns: 410px minmax(0, 1fr); height: calc(100dvh - var(--cab)); min-height: 520px; }
+.mapa-pg { display: grid; grid-template-columns: 410px minmax(0, 1fr); height: calc(100dvh - 1px - var(--cab)); min-height: 520px; }
 .painel { display: flex; flex-direction: column; min-height: 0; background: var(--papel); border-right: 1px solid var(--linha); z-index: 2; }
 .alca { display: none; }
 .painel-corpo { display: flex; flex-direction: column; gap: 14px; padding: 22px 20px 0; min-height: 0; flex: 1; }
@@ -249,10 +222,10 @@ onUnmounted(() => { saiu = true; encerrarMapa(mapa); mapa = null; marcadores.cle
 .mapa-vazio span { color: var(--tinta-2); font-size: .95rem; }
 
 @media (max-width: 859px) {
-  .mapa-pg { display: block; position: relative; height: calc(100dvh - var(--cab) - var(--nav-baixo)); }
+  .mapa-pg { display: block; position: relative; height: calc(100dvh - 1px - var(--cab) - var(--nav-baixo)); overflow: clip; /* a folha fechada não pode esticar a página */ }
   .mapa-area { position: absolute; inset: 0; }
   .modos { top: 12px; width: max-content; }
-  #map-container :deep(.leaflet-bottom) { bottom: 62px; }
+  #map-container :deep(.leaflet-bottom), #map-container :deep(.maplibregl-ctrl-bottom-right) { bottom: 62px; }
   .painel { position: absolute; z-index: 600; left: 0; right: 0; bottom: 0; border: 0; border-radius: var(--r-xl) var(--r-xl) 0 0; box-shadow: 0 -12px 40px -16px rgba(8, 30, 40, .5); max-height: 74%; transition: transform var(--t-3) var(--ease); transform: translateY(calc(100% - 62px)); }
   .painel.aberta { transform: none; height: 74%; }
   .alca { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0 0; min-height: 62px; width: 100%; flex: none; }
@@ -268,7 +241,7 @@ onUnmounted(() => { saiu = true; encerrarMapa(mapa); mapa = null; marcadores.cle
 </style>
 
 <style>
-/* popup do mapa (o seletor longo vence o CSS do Leaflet) */
+/* balão do mapa (o seletor longo vence o CSS do mapa de reserva) */
 .leaflet-container .pop p.pop-desc { margin: 0; }
 .leaflet-container .pop a.btn { color: var(--serra); }
 .leaflet-container .leaflet-popup a.leaflet-popup-close-button { top: 8px; right: 8px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--papel); color: var(--serra); font-size: 22px; line-height: 1; box-shadow: var(--sombra-1); }

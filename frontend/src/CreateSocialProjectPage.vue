@@ -7,9 +7,9 @@ import UiCampo from '@/components/ui/UiCampo.vue'
 import CampoImagem from '@/components/CampoImagem.vue'
 import PreviaModelo from '@/components/PreviaModelo.vue'
 import { PresenterSocialProject } from './Presenters/PresenterSocialProject'
-import { AREAS, PUBLICOS, CENTRO } from '@/data/areas'
+import { AREAS, PUBLICOS } from '@/data/areas'
 import { useForm, obrigatorio, tamanho } from '@/composables/useForm'
-import { carregarLeaflet, TILES, ATRIBUICAO } from '@/utils/leaflet'
+import { criarMapa, type MapaSite, type Marcador } from '@/utils/mapa'
 import { criarPin } from '@/utils/pin'
 import { prepararImagem } from '@/utils/imagem'
 import { toast } from '@/composables/useToast'
@@ -67,34 +67,32 @@ function voltar() { if (etapa.value > 0) { etapa.value--; window.scrollTo({ top:
 // ---- mapa da localização ----
 const pinLat = ref<number | null>(null)
 const pinLng = ref<number | null>(null)
-/* eslint-disable @typescript-eslint/no-explicit-any */
-let mapa: any = null, marcador: any = null, Lx: any = null
-/* eslint-enable @typescript-eslint/no-explicit-any */
+let mapa: MapaSite | null = null, marcador: Marcador | null = null, abrindo = false, saiu = false
 const buscandoCep = ref(false)
 
-function pinIcone() { return Lx.divIcon({ className: 'pin-wrap', html: criarPin(form.activityArea || null, true), iconSize: [40, 52], iconAnchor: [20, 52] }) }
 function colocarPin(lat: number, lng: number) {
   pinLat.value = lat; pinLng.value = lng
-  if (marcador) { marcador.setLatLng([lat, lng]); return }
-  marcador = Lx.marker([lat, lng], { draggable: true, icon: pinIcone(), keyboard: true, title: 'Arraste para ajustar o local' }).addTo(mapa)
-  marcador.on('dragend', () => { const p = marcador.getLatLng(); pinLat.value = p.lat; pinLng.value = p.lng })
+  if (marcador) { marcador.mover([lat, lng]); return }
+  marcador = mapa!.marcador({ em: [lat, lng], el: criarPin(form.activityArea || null, true), titulo: 'Arraste para ajustar o local', arrastavel: true, aoArrastar: ([a, b]) => { pinLat.value = a; pinLng.value = b } })
 }
 async function iniciarMapa() {
-  if (mapa) { mapa.invalidateSize(); return }
-  Lx = await carregarLeaflet()
-  mapa = Lx.map('mini-mapa').setView(CENTRO, 13)
-  Lx.tileLayer(TILES, { attribution: ATRIBUICAO, maxZoom: 19 }).addTo(mapa)
-  mapa.on('click', (e: import('leaflet').LeafletMouseEvent) => colocarPin(e.latlng.lat, e.latlng.lng))
-  setTimeout(() => mapa?.invalidateSize(), 150)
+  if (mapa) { mapa.medir(); return }
+  const el = document.getElementById('mini-mapa')
+  if (abrindo || !el) return
+  abrindo = true
+  const m = await criarMapa(el, { controles: 'top-left' })
+  if (saiu) { m.destruir(); return }
+  mapa = m
+  m.aoClicar(([lat, lng]) => colocarPin(lat, lng))
 }
-onUnmounted(() => { mapa?.remove(); mapa = null })
+onUnmounted(() => { saiu = true; mapa?.destruir(); mapa = null })
 
 async function centralizar(bairro: string, cidade: string, uf: string) {
   const q = [bairro, cidade, uf, 'Brasil'].filter(Boolean).join(', ')
   try {
     const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=1&lang=default`)
     const f = (await r.json()).features?.[0]
-    if (f && mapa) { const [lng, lat] = f.geometry.coordinates; colocarPin(lat, lng); mapa.setView([lat, lng], 16, { animate: true }) }
+    if (f && mapa) { const [lng, lat] = f.geometry.coordinates; colocarPin(lat, lng); mapa.ver([lat, lng], 16) }
   } catch { /* o mapa continua no centro da cidade */ }
 }
 function mascaraCep(v: string) { const d = v.replace(/\D/g, '').slice(0, 8); return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d }

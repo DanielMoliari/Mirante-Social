@@ -33,3 +33,9 @@ export function projetosPerto(b: Bairro, projetos: ProjetoApi[]): ProjetoApi[] {
   return projetos.map(p => ({ p, d: normalizar(p.district) === alvo ? -1 + Math.min(dist(p), 99) / 100 : dist(p) }))
     .filter(o => o.d < 1.5).sort((a, c) => a.d - c.d).map(o => o.p)
 }
+
+/** Do mapa da Início para longitude e latitude (o contrário de ponto). */
+export function lngLat(x: number, y: number): [number, number] {
+  const g = 180 / Math.PI
+  return [LO0 + (x / ESC) * g, Math.atan(Math.sinh(merc(LA1) - y / ESC)) * g]
+}
