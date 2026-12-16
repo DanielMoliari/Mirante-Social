@@ -8,13 +8,6 @@ function goToCreateUser() {
   router.push('/createUser')
 }
 
-const stats = [
-  { number: '127', label: 'Projetos cadastrados' },
-  { number: '34',  label: 'Bairros cobertos'     },
-  { number: '48',  label: 'Projetos verificados'  },
-  { number: '9',   label: 'Áreas de atuação'      },
-]
-
 const features = [
   {
     iconComponent: Search,
@@ -44,26 +37,28 @@ const features = [
         <img src="/MiranteSocial.png" alt="Mirante Social" class="hero-logo" />
         <h1 class="hero-title">O que é o<br><span class="green">Mirante Social?</span></h1>
         <p class="hero-subtitle">
-          Uma plataforma criada para conectar pessoas às iniciativas sociais de Nova Friburgo
-          — simples, acessível e feita com carinho para toda a comunidade.
+          Uma plataforma criada para conectar pessoas às iniciativas sociais de Nova Friburgo:
+          simples, acessível e aberta a toda a comunidade.
         </p>
       </div>
     </section>
 
-    <!-- ── Números de impacto ────────────────────────────── -->
-    <section class="stats-section">
-      <div class="stats-grid">
-        <div v-for="stat in stats" :key="stat.label" class="stat-card">
-          <span class="stat-number">{{ stat.number }}</span>
-          <span class="stat-label">{{ stat.label }}</span>
-        </div>
+    <!-- ── Em que pé estamos ─────────────────────────────── -->
+    <section class="status-section">
+      <div class="status-card">
+        <span class="status-pill"><span class="status-dot"></span>Começando agora</span>
+        <h2 class="status-title">Ainda não há projetos cadastrados.</h2>
+        <p class="status-text">
+          O Mirante Social está pronto para receber as primeiras iniciativas de Nova Friburgo.
+          Quando elas chegarem, vão aparecer aqui, na lista e no mapa.
+        </p>
       </div>
     </section>
 
     <!-- ── Cards de funcionalidades ─────────────────────── -->
     <section class="features-section">
-      <h2 class="section-title">Como funciona?</h2>
-      <p class="section-subtitle">Tudo pensado para ser fácil e acolhedor.</p>
+      <h2 class="section-title">O que você pode fazer</h2>
+      <p class="section-subtitle">Três coisas simples, em um só lugar.</p>
       <div class="features-grid">
         <div v-for="f in features" :key="f.title" class="feature-card">
           <div class="feature-icon">
@@ -80,8 +75,8 @@ const features = [
       <div class="cta-inner">
         <h2 class="cta-title">Quer cadastrar seu projeto?</h2>
         <p class="cta-sub">
-          Junte-se a dezenas de iniciativas que já fazem a diferença em Nova Friburgo.
-          É gratuito e leva apenas alguns minutos.
+          Seja o primeiro a aparecer no Mirante Social.
+          Criar a conta é gratuito.
         </p>
         <button class="cta-btn" @click="goToCreateUser">
           Criar conta grátis →
@@ -159,52 +154,71 @@ const features = [
   margin: 0 auto;
 }
 
-/* ── Stats ───────────────────────────────────────────────── */
-.stats-section {
+/* ── Status ──────────────────────────────────────────────── */
+.status-section {
   padding: 64px 24px;
   background: #fff;
 }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  max-width: 960px;
+.status-card {
+  max-width: 720px;
   margin: 0 auto;
-}
-
-.stat-card {
   background: #F0FDF4;
   border: 2px solid #A7F3D0;
   border-radius: 20px;
-  padding: 36px 24px;
+  padding: 44px 40px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  gap: 16px;
 }
 
-.stat-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 40px rgba(16, 185, 129, 0.15);
-  border-color: #059669;
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #D1FAE5;
+  color: #047857;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
 }
 
-.stat-number {
-  font-size: 52px;
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  animation: status-pulse 2s ease-out infinite;
+}
+
+@keyframes status-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  100% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot { animation: none; }
+}
+
+.status-title {
+  font-size: 32px;
   font-weight: 900;
-  color: #059669;
-  line-height: 1;
-  letter-spacing: -2px;
+  color: #022C22;
+  letter-spacing: -0.5px;
+  margin: 0;
 }
 
-.stat-label {
-  font-size: 17px;
-  font-weight: 700;
-  color: #064E3B;
-  line-height: 1.3;
+.status-text {
+  font-size: 19px;
+  color: #065F46;
+  line-height: 1.65;
+  max-width: 540px;
+  margin: 0;
 }
 
 /* ── Features ────────────────────────────────────────────── */
@@ -335,10 +349,6 @@ const features = [
 
 /* ── Responsivo ──────────────────────────────────────────── */
 @media (max-width: 960px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .features-grid {
     grid-template-columns: 1fr;
     max-width: 520px;
@@ -354,13 +364,16 @@ const features = [
     font-size: 18px;
   }
 
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+  .status-card {
+    padding: 32px 20px;
   }
 
-  .stat-number {
-    font-size: 42px;
+  .status-title {
+    font-size: 26px;
+  }
+
+  .status-text {
+    font-size: 17px;
   }
 
   .section-title {

@@ -99,43 +99,21 @@ function openDetails(project: any) {
       <div class="hero-content">
         <div class="hero-eyebrow">
           <span class="hero-eyebrow-dot"></span>
-          Nova Friburgo, RJ — Plataforma Social
+          Plataforma social de Nova Friburgo, RJ
         </div>
         <h1 class="hero-title">
           Projetos que <span class="hero-green">transformam</span><br>
           a sua cidade.
         </h1>
         <p class="hero-sub">
-          Descubra iniciativas sociais reais — educação, saúde, cultura e muito mais.<br>
-          Encontre onde participar ou cadastre o seu gratuitamente.
+          Um lugar para encontrar e divulgar iniciativas sociais de Nova Friburgo.<br>
+          Cadastre o seu projeto gratuitamente.
         </p>
         <div class="hero-actions">
           <button class="hero-btn-p" @click="scrollToProjects()">
             Explorar projetos →
           </button>
-          <RouterLink to="/criar-projeto" class="hero-btn-s">Cadastrar o meu</RouterLink>
-        </div>
-      </div>
-
-      <div class="hero-metrics">
-        <div class="hero-metric">
-          <span class="hero-m-num">127</span>
-          <span class="hero-m-lbl">Projetos cadastrados</span>
-        </div>
-        <div class="hero-metric-div"></div>
-        <div class="hero-metric">
-          <span class="hero-m-num">34</span>
-          <span class="hero-m-lbl">Bairros cobertos</span>
-        </div>
-        <div class="hero-metric-div"></div>
-        <div class="hero-metric">
-          <span class="hero-m-num">48</span>
-          <span class="hero-m-lbl">Verificados</span>
-        </div>
-        <div class="hero-metric-div"></div>
-        <div class="hero-metric">
-          <span class="hero-m-num">6</span>
-          <span class="hero-m-lbl">Áreas de atuação</span>
+          <RouterLink to="/createSocialProject" class="hero-btn-s">Cadastrar o meu</RouterLink>
         </div>
       </div>
     </div>
@@ -219,9 +197,15 @@ function openDetails(project: any) {
         </div>
 
         <div v-else class="no-results">
-          <div class="no-results-icon">🔍</div>
-          <p>Nenhum projeto encontrado.</p>
-          <span>Tente outros filtros ou termos de busca.</span>
+          <div class="no-results-icon"><Search :size="40" :stroke-width="1.5" /></div>
+          <template v-if="projects.length === 0">
+            <p>Ainda não há projetos cadastrados.</p>
+            <span>O Mirante Social está começando. Cadastre o primeiro projeto da cidade.</span>
+          </template>
+          <template v-else>
+            <p>Nenhum projeto encontrado.</p>
+            <span>Tente outros filtros ou termos de busca.</span>
+          </template>
         </div>
       </div>
 
@@ -376,53 +360,6 @@ function openDetails(project: any) {
   display: inline-block;
 }
 .hero-btn-s:hover { background: rgba(255,255,255,.25); }
-
-/* Faixa de métricas */
-.hero-metrics {
-  position: relative;
-  background: rgba(4, 120, 87, 0.55);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(167,243,208,.25);
-  padding: 22px 80px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0;
-}
-
-.hero-metric {
-  text-align: center;
-  padding: 0 48px;
-  position: relative;
-}
-.hero-metric + .hero-metric::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 50%;
-  transform: translateY(-50%);
-  height: 36px; width: 1px;
-  background: rgba(255,255,255,.18);
-}
-
-.hero-m-num {
-  display: block;
-  font-size: 32px;
-  font-weight: 900;
-  color: #fff;
-  line-height: 1;
-  letter-spacing: -1px;
-}
-.hero-m-lbl {
-  display: block;
-  font-size: 10px;
-  font-weight: 700;
-  color: #A7F3D0;
-  text-transform: uppercase;
-  letter-spacing: .09em;
-  margin-top: 4px;
-  opacity: .9;
-}
-.hero-metric-div { display: none; }
 
 /* ── Layout corpo ── */
 .body-wrap {
@@ -648,7 +585,7 @@ function openDetails(project: any) {
   text-align: center;
   gap: 8px;
 }
-.no-results-icon { font-size: 40px; margin-bottom: 8px; }
+.no-results-icon { color: #059669; margin-bottom: 8px; display: flex; justify-content: center; }
 .no-results p { font-size: 18px; font-weight: 800; color: #022C22; margin: 0; }
 .no-results span { font-size: 14px; color: #065F46; font-weight: 600; }
 </style>
