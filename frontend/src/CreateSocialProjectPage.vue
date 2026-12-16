@@ -283,13 +283,13 @@ async function salvar() {
                 <label class="modelo" :class="{ on: modelo === 'template1' }">
                   <input v-model="modelo" type="radio" value="template1" class="sr-only" />
                   <PreviaModelo :modelo="1" :cor="form.visualColor" />
-                  <span class="modelo-info"><b>Template 1 — Imersivo</b><small>Hero fullbleed · Contato lateral · Galeria destacada</small></span>
+                  <span class="modelo-info"><b>Modelo 1: Imersivo</b><small>Hero fullbleed · Contato lateral · Galeria destacada</small></span>
                   <span class="modelo-ok" aria-hidden="true"><PhCheck :size="16" weight="bold" /></span>
                 </label>
                 <label class="modelo" :class="{ on: modelo === 'template2' }">
                   <input v-model="modelo" type="radio" value="template2" class="sr-only" />
                   <PreviaModelo :modelo="2" :cor="form.visualColor" />
-                  <span class="modelo-info"><b>Template 2 — Institucional</b><small>Header com fundo · Ficha de contato · Mapa</small></span>
+                  <span class="modelo-info"><b>Modelo 2: Institucional</b><small>Header com fundo · Ficha de contato · Mapa</small></span>
                   <span class="modelo-ok" aria-hidden="true"><PhCheck :size="16" weight="bold" /></span>
                 </label>
               </div>

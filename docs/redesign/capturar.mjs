@@ -164,7 +164,7 @@ for (const w of LARGURAS) {
     let nota = 'ok'
     try {
       await fn(c)
-      const full = !nome.startsWith('detalhes') && !nome.startsWith('editar') && !nome.startsWith('esqueci') && !nome.startsWith('validar') && !nome.startsWith('apagar')
+      const full = !nome.startsWith('mapa') && !nome.startsWith('detalhes') && !nome.startsWith('editar') && !nome.startsWith('esqueci') && !nome.startsWith('validar') && !nome.startsWith('apagar')
       if (full) await rolar(c.page)
       await c.page.screenshot({ path: arquivo, fullPage: full && w < 3000 ? true : full })
       const over = await c.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

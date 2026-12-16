@@ -1,12 +1,252 @@
 [
   {
     "nome": "home-cheia",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "home-vazia",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "sobre",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "mapa-cheio",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "mapa-vazio",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "login",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "login-erro",
+    "w": 390,
+    "nota": "ok",
+    "erros": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "nome": "esqueci-senha",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "criar-usuario",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "validar-email",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "detalhes-sobre",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "detalhes-local",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "detalhes-contato",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "pagina-modelo1",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "pagina-modelo2",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "pagina-inexistente",
+    "w": 390,
+    "nota": "ok",
+    "erros": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "nome": "rota-inexistente",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-sem-login",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "meus-projetos",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "meus-projetos-vazio",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "editar-dados",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "editar-pagina",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "apagar-confirma",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-1",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-3",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-4",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-4-pagina",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-2",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "home-cheia",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "home-vazia",
     "w": 1440,
     "nota": "ok",
     "erros": []
   },
   {
     "nome": "sobre",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "mapa-cheio",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "mapa-vazio",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "login",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "login-erro",
+    "w": 1440,
+    "nota": "ok",
+    "erros": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "nome": "esqueci-senha",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "criar-usuario",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "validar-email",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "detalhes-sobre",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "detalhes-local",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "detalhes-contato",
     "w": 1440,
     "nota": "ok",
     "erros": []
@@ -19,31 +259,259 @@
   },
   {
     "nome": "pagina-modelo2",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "pagina-inexistente",
+    "w": 1440,
+    "nota": "ok",
+    "erros": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "nome": "rota-inexistente",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-sem-login",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "meus-projetos",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "meus-projetos-vazio",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "editar-dados",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "editar-pagina",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "apagar-confirma",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-1",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-3",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-4",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-4-pagina",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-2",
     "w": 1440,
     "nota": "ok",
     "erros": []
   },
   {
     "nome": "home-cheia",
-    "w": 390,
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "home-vazia",
+    "w": 3440,
     "nota": "ok",
     "erros": []
   },
   {
     "nome": "sobre",
-    "w": 390,
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "mapa-cheio",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "mapa-vazio",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "login",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "login-erro",
+    "w": 3440,
+    "nota": "ok",
+    "erros": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "nome": "esqueci-senha",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "criar-usuario",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "validar-email",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "detalhes-sobre",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "detalhes-local",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "detalhes-contato",
+    "w": 3440,
     "nota": "ok",
     "erros": []
   },
   {
     "nome": "pagina-modelo1",
-    "w": 390,
+    "w": 3440,
     "nota": "ok",
     "erros": []
   },
   {
     "nome": "pagina-modelo2",
-    "w": 390,
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "pagina-inexistente",
+    "w": 3440,
+    "nota": "ok",
+    "erros": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "nome": "rota-inexistente",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-sem-login",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "meus-projetos",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "meus-projetos-vazio",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "editar-dados",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "editar-pagina",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "apagar-confirma",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-1",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-3",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-4",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-4-pagina",
+    "w": 3440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "cadastrar-2",
+    "w": 3440,
     "nota": "ok",
     "erros": []
   }

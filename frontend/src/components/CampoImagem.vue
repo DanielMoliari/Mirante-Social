@@ -40,7 +40,7 @@ async function escolher(e: Event) {
 </template>
 
 <style scoped>
-.img-alvo { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-m); border: 2px dashed var(--linha-forte); background: var(--bruma); display: grid; place-items: center; overflow: hidden; transition: border-color var(--t-1), background var(--t-1); }
+.img-alvo { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 300px; border-radius: var(--r-m); border: 2px dashed var(--linha-forte); background: var(--bruma); display: grid; place-items: center; overflow: hidden; transition: border-color var(--t-1), background var(--t-1); }
 .img-alvo:hover { border-color: var(--mata); background: var(--ok-fundo); }
 .img.tem .img-alvo { border-style: solid; border-color: var(--linha); }
 .img-alvo img { width: 100%; height: 100%; object-fit: cover; }

@@ -51,7 +51,7 @@ async function confirmar() {
 </template>
 
 <style scoped>
-.vz { padding: 8px 28px 28px; display: grid; gap: 16px; }
+.vz { padding: 20px 28px 28px; display: grid; gap: 16px; }
 .vz-ic { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; background: var(--ipe-3); color: #7A4F00; }
 .em { overflow-wrap: anywhere; }
 .cod { font-family: var(--f-titulo); font-size: 1.9rem; letter-spacing: .5em; text-align: center; min-height: 64px; padding-left: .5em; }

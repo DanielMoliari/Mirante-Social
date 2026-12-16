@@ -30,9 +30,9 @@ const etapas = [
     <section class="cont s-status" aria-labelledby="t-status">
       <div class="status escuro" v-reveal>
         <CurvasDeNivel tom="escuro" :animado="false" :semente="8" />
-        <span class="status-pilula"><span class="status-ponto" aria-hidden="true"></span>Começando agora</span>
-        <h2 id="t-status" class="t-secao">Ainda não há projetos cadastrados.</h2>
-        <p>O Mirante Social está pronto para receber as primeiras iniciativas de Nova Friburgo. Quando elas chegarem, vão aparecer na lista e no mapa.</p>
+        <span class="status-pilula"><span class="status-ponto" aria-hidden="true"></span>Plataforma nova</span>
+        <h2 id="t-status" class="t-secao">O mapa está sendo desenhado agora.</h2>
+        <p>O Mirante Social é novo em Nova Friburgo. Cada projeto que se cadastra entra na lista e no mapa, e ajuda mais gente a encontrar quem está fazendo a diferença.</p>
       </div>
     </section>
 

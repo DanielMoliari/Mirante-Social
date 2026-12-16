@@ -33,7 +33,7 @@ defineProps<{ titulo: string; texto: string; semente?: number }>()
 .acesso-arte-txt { position: relative; padding: clamp(28px, 5vw, 72px); display: grid; gap: 14px; justify-items: start; pointer-events: none; }
 .acesso-arte-txt a { pointer-events: auto; }
 .acesso-logo { margin-bottom: 28px; }
-.acesso-frase { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(2rem, 1.2rem + 2.4vw, 3.6rem); line-height: 1.02; letter-spacing: -.03em; }
+.acesso-frase { color: var(--sobre-escuro); font-family: var(--f-titulo); font-weight: 700; font-size: clamp(2rem, 1.2rem + 2.4vw, 3.6rem); line-height: 1.02; letter-spacing: -.03em; }
 .acesso-ajuda { color: var(--sobre-escuro-2); max-width: 30ch; }
 .acesso-form { display: grid; place-items: center; padding: clamp(20px, 4vw, 56px); }
 .acesso-card { width: min(100%, 520px); padding: clamp(24px, 4vw, 44px); display: grid; gap: 24px; }
