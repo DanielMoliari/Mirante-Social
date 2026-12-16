@@ -4,23 +4,22 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
 export default defineConfig({
-  plugins: [
-    vue(),
-    vueDevTools(),
-  ],
+  plugins: [vue(), vueDevTools()],
   resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
-    },
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
-
-  // 🔥 BASE CORRETA
-  // O site raiz já aponta para public/
   base: '/',
-
-  // 🔥 GARANTE QUE O DIST GERE OS ARQUIVOS BONITOS
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-  }
+    rollupOptions: {
+      output: {
+        // Leaflet só é carregado nas telas com mapa; Vue e rota ficam num bloco que o navegador guarda em cache.
+        manualChunks(id) {
+          if (id.includes('node_modules/leaflet')) return 'leaflet'
+          if (id.includes('node_modules/vue') || id.includes('node_modules/pinia') || id.includes('node_modules/@vue')) return 'vue'
+        },
+      },
+    },
+  },
 })

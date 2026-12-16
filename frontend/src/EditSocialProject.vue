@@ -1,746 +1,235 @@
 <script setup lang="ts">
-import { ref, reactive, watch, computed } from "vue";
-import { ElMessage } from "element-plus";
-import type { FormInstance } from "element-plus";
-import { PresenterSocialProject } from "@/Presenters/PresenterSocialProject";
-import { ServicePersonalizedPage } from "@/Services/ServicePersonalizedPage";
+import { ref, reactive, watch, computed } from 'vue'
+import { PhFileText, PhImages, PhLinkSimple, PhPlus, PhX, PhSpinnerGap, PhFloppyDisk } from '@phosphor-icons/vue'
+import UiDialogo from '@/components/ui/UiDialogo.vue'
+import UiButton from '@/components/ui/UiButton.vue'
+import UiCampo from '@/components/ui/UiCampo.vue'
+import CampoImagem from '@/components/CampoImagem.vue'
+import { PresenterSocialProject } from '@/Presenters/PresenterSocialProject'
+import { ServicePersonalizedPage } from '@/Services/ServicePersonalizedPage'
+import { AREAS, PUBLICOS } from '@/data/areas'
+import { listaDePublicos, imagemUrl, corValida } from '@/utils/texto'
+import { prepararImagem } from '@/utils/imagem'
+import { useForm, obrigatorio } from '@/composables/useForm'
+import { toast } from '@/composables/useToast'
 
-const props = defineProps<{
-  modelValue: boolean;
-  projectId: number | null;
-  hasPersonalizedPage?: boolean;
-}>();
+const props = defineProps<{ modelValue: boolean; projectId: number | null; hasPersonalizedPage?: boolean }>()
+const emit = defineEmits<{ 'update:modelValue': [boolean]; updated: [] }>()
 
-const emit = defineEmits(["update:modelValue", "updated"]);
+const presenter = new PresenterSocialProject()
+const ppService = new ServicePersonalizedPage()
+const aberto = computed({ get: () => props.modelValue, set: v => emit('update:modelValue', v) })
+const aba = ref<'dados' | 'pagina'>('dados')
+const carregando = ref(false)
+const salvando = ref(false)
 
-const presenter = new PresenterSocialProject();
-const ppService = new ServicePersonalizedPage();
-
-const isOpen = ref(props.modelValue);
-watch(() => props.modelValue, v => { isOpen.value = v; });
-watch(isOpen, v => emit("update:modelValue", v));
-
-const activeTab = ref("dados");
-
-// ── Formulário de dados ──────────────────────────────────────────────────────
-const formRef = ref<FormInstance>();
 const form = reactive({
-  name: "",
-  description: "",
-  address: "",
-  district: "",
-  city: "",
-  state: "",
-  zipCode: "",
-  phone: "",
-  websiteUrl: "",
-  visualColor: "",
-  activityArea: "",
-  targetAudiences: [] as string[],
-  image: null as File | null,
-  image_path: null as string | null,
-  instagramUrl: "",
-  facebookUrl: "",
-  operatingHours: "",
-  mission: "",
-});
-const fileList = ref<any[]>([]);
+  name: '', description: '', address: '', district: '', city: '', state: '', zipCode: '', phone: '',
+  websiteUrl: '', visualColor: '#1B6B50', activityArea: '', targetAudiences: [] as string[],
+  image: null as File | null, imagemAtual: null as string | null,
+  instagramUrl: '', facebookUrl: '', operatingHours: '', mission: '',
+})
+const { erros, campo, validar, limpar } = useForm(form, {
+  name: [obrigatorio('Nome obrigatório')],
+  description: [obrigatorio('Descrição obrigatória')],
+})
 
-// ── Página personalizada ─────────────────────────────────────────────────────
-const pageId = ref<number | null>(null);
-const pageSlug = ref<string | null>(null);
-const galleryFiles = ref<File[]>([]);
-const galleryPreviews = ref<string[]>([]);
-const galleryExisting = ref<string[]>([]);
-const galleryUploading = ref(false);
-const loadingPage = ref(false);
+// página própria
+const pageId = ref<number | null>(null)
+const pageSlug = ref<string | null>(null)
+const galeriaNovos = ref<File[]>([])
+const galeriaPrevias = ref<string[]>([])
+const galeriaExistente = ref<string[]>([])
+const subindo = ref(false)
+const carregandoPagina = ref(false)
+const total = computed(() => galeriaExistente.value.length + galeriaNovos.value.length)
+const paginaUrl = computed(() => (pageSlug.value ? `${window.location.origin}/personalizedPages/${pageSlug.value}` : null))
+const areasExtras = computed(() => (form.activityArea && !AREAS.some(a => a.nome === form.activityArea) ? [form.activityArea] : []))
 
-const apiUrl = import.meta.env.VITE_API_URL as string;
-
-function existingImageUrl(path: string) {
-  if (path.startsWith("http")) return path;
-  return `${apiUrl}/storage/${path}`;
-}
-
-const totalGalleryCount = computed(() => galleryExisting.value.length + galleryFiles.value.length);
-
-// ── Carregar dados quando abre ───────────────────────────────────────────────
-watch(
-  () => props.projectId,
-  async (id) => {
-    if (!id) return;
-    activeTab.value = "dados";
-    galleryFiles.value = [];
-    galleryPreviews.value = [];
-    galleryExisting.value = [];
-    pageId.value = null;
-    pageSlug.value = null;
-
-    const response = await presenter.GetProjectById(id);
-    if (!response?.success) {
-      ElMessage.error("Não foi possível carregar os dados do projeto.");
-      return;
-    }
-
-    const p = response.data;
-    form.name = p.name;
-    form.description = p.description;
-    form.address = p.address;
-    form.district = p.district;
-    form.city = p.city;
-    form.state = p.state;
-    form.zipCode = p.zip_code;
-    form.phone = p.phone;
-    form.websiteUrl = p.website_url;
-    form.visualColor = p.visual_color;
-    form.activityArea = p.activity_area;
-    form.targetAudiences = JSON.parse(p.target_audiences ?? "[]");
-    form.image_path = p.image_path;
-    form.instagramUrl = p.instagram_url ?? "";
-    form.facebookUrl = p.facebook_url ?? "";
-    form.operatingHours = p.operating_hours ?? "";
-    form.mission = p.mission ?? "";
-
-    if (p.image_path) {
-      fileList.value = [{
-        name: "imagem atual",
-        url: `${apiUrl}/storage/${p.image_path}`,
-      }];
-    }
-
-    // Carrega dados da página personalizada se existir
-    if (props.hasPersonalizedPage) {
-      loadingPage.value = true;
-      const slug = await ppService.getSlugByProjectId(id);
-      if (slug) {
-        pageSlug.value = slug;
-        const pageData = await ppService.getPageData(slug);
-        if (pageData?.data?.page) {
-          pageId.value = pageData.data.page.id;
-          const raw = pageData.data.page.gallery_images;
-          if (raw) {
-            try {
-              const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-              if (Array.isArray(parsed)) galleryExisting.value = parsed;
-            } catch {}
-          }
-        }
+watch(() => [props.projectId, props.modelValue] as const, async ([id, aberto_]) => {
+  if (!id || !aberto_) return
+  aba.value = 'dados'; limpar()
+  galeriaNovos.value = []; galeriaPrevias.value = []; galeriaExistente.value = []; pageId.value = null; pageSlug.value = null
+  carregando.value = true
+  const r = await presenter.GetProjectById(id)
+  carregando.value = false
+  if (!r?.success) { toast.erro('Não foi possível carregar os dados do projeto.'); aberto.value = false; return }
+  const p = r.data
+  Object.assign(form, {
+    name: p.name ?? '', description: p.description ?? '', address: p.address ?? '', district: p.district ?? '',
+    city: p.city ?? '', state: p.state ?? '', zipCode: p.zip_code ?? '', phone: p.phone ?? '', websiteUrl: p.website_url ?? '',
+    visualColor: corValida(p.visual_color), activityArea: p.activity_area ?? '', targetAudiences: listaDePublicos(p.target_audiences),
+    image: null, imagemAtual: p.image_path ? imagemUrl(p.image_path) : null,
+    instagramUrl: p.instagram_url ?? '', facebookUrl: p.facebook_url ?? '', operatingHours: p.operating_hours ?? '', mission: p.mission ?? '',
+  })
+  if (props.hasPersonalizedPage) {
+    carregandoPagina.value = true
+    const slug = await ppService.getSlugByProjectId(id)
+    if (slug) {
+      pageSlug.value = slug
+      const dados = await ppService.getPageData(slug)
+      if (dados?.data?.page) {
+        pageId.value = dados.data.page.id
+        try {
+          const bruto = dados.data.page.gallery_images
+          const lista = typeof bruto === 'string' ? JSON.parse(bruto) : bruto
+          if (Array.isArray(lista)) galeriaExistente.value = lista
+        } catch { /* galeria vazia */ }
       }
-      loadingPage.value = false;
     }
-  },
-  { immediate: true }
-);
-
-// ── Imagem de capa ───────────────────────────────────────────────────────────
-const handleImageChange = (file: any) => {
-  fileList.value = [file];
-  form.image = file.raw;
-};
-
-// ── Galeria ──────────────────────────────────────────────────────────────────
-function onGalleryFileChange(e: Event) {
-  const input = e.target as HTMLInputElement;
-  if (!input.files) return;
-  const slots = 6 - totalGalleryCount.value;
-  const newFiles = Array.from(input.files).slice(0, slots);
-  newFiles.forEach(f => {
-    galleryFiles.value.push(f);
-    galleryPreviews.value.push(URL.createObjectURL(f));
-  });
-  input.value = "";
-}
-
-function removeNewImage(i: number) {
-  URL.revokeObjectURL(galleryPreviews.value[i]);
-  galleryFiles.value.splice(i, 1);
-  galleryPreviews.value.splice(i, 1);
-}
-
-function removeExistingImage(i: number) {
-  galleryExisting.value.splice(i, 1);
-}
-
-// ── Salvar dados ─────────────────────────────────────────────────────────────
-const submit = async () => {
-  if (!formRef.value || !props.projectId) return;
-  const valid = await formRef.value.validate();
-  if (!valid) return;
-
-  const result = await presenter.UpdateSocialProject(
-    props.projectId,
-    form.name, form.description, form.address, form.district,
-    form.city, form.state, form.zipCode, form.phone,
-    form.websiteUrl, form.visualColor, form.activityArea,
-    form.targetAudiences, form.image,
-    form.instagramUrl, form.facebookUrl, form.operatingHours, form.mission
-  );
-
-  if (result) {
-    ElMessage.success("Projeto atualizado com sucesso!");
-    emit("updated");
-    isOpen.value = false;
-  } else {
-    ElMessage.error("Não foi possível salvar as alterações. Tente novamente.");
+    carregandoPagina.value = false
   }
-};
+}, { immediate: true })
 
-// ── Salvar galeria ────────────────────────────────────────────────────────────
-const saveGallery = async () => {
-  if (!pageId.value) return;
-  galleryUploading.value = true;
+function alternar(v: string) { const i = form.targetAudiences.indexOf(v); if (i > -1) form.targetAudiences.splice(i, 1); else form.targetAudiences.push(v) }
 
-  // Envia apenas arquivos novos (os existentes que foram removidos somem automaticamente
-  // pois o backend substitui tudo — ideal seria merge, mas por simplicidade substitui)
-  const result = await ppService.updateGallery(pageId.value, galleryFiles.value);
-  galleryUploading.value = false;
+async function salvar() {
+  if (!props.projectId) return
+  if (!(await validar())) return
+  salvando.value = true
+  try {
+    const r = await presenter.UpdateSocialProject(
+      props.projectId, form.name, form.description, form.address, form.district, form.city, form.state, form.zipCode, form.phone,
+      form.websiteUrl, form.visualColor, form.activityArea, form.targetAudiences, form.image,
+      form.instagramUrl, form.facebookUrl, form.operatingHours, form.mission,
+    )
+    if (r) { toast.ok('Projeto atualizado com sucesso!'); emit('updated'); aberto.value = false }
+    else toast.erro('Não foi possível salvar as alterações. Tente novamente.')
+  } finally { salvando.value = false }
+}
 
-  if (result?.success) {
-    ElMessage.success("Galeria salva com sucesso!");
-    // Atualiza lista: existentes + novos viram "existentes"
-    const newPaths = result.data?.gallery_images ?? [];
-    galleryExisting.value = newPaths;
-    galleryFiles.value.forEach(f => URL.revokeObjectURL(URL.createObjectURL(f)));
-    galleryFiles.value = [];
-    galleryPreviews.value = [];
-    emit("updated");
-  } else {
-    ElMessage.error("Erro ao salvar galeria.");
+async function addFotos(e: Event) {
+  const alvo = e.target as HTMLInputElement
+  const novos = Array.from(alvo.files ?? []).slice(0, 6 - total.value)
+  alvo.value = ''
+  for (const f of novos) {
+    const pronto = await prepararImagem(f)
+    if (pronto.size > 4 * 1024 * 1024) { toast.erro(`“${f.name}” passa de 4 MB e ficou de fora.`); continue }
+    galeriaNovos.value.push(pronto); galeriaPrevias.value.push(URL.createObjectURL(pronto))
   }
-};
+}
+function tirarNova(i: number) { URL.revokeObjectURL(galeriaPrevias.value[i]); galeriaNovos.value.splice(i, 1); galeriaPrevias.value.splice(i, 1) }
+function tirarExistente(i: number) { galeriaExistente.value.splice(i, 1) }
 
-const pageUrl = computed(() =>
-  pageSlug.value ? `${window.location.origin}/personalizedPages/${pageSlug.value}` : null
-);
+async function salvarGaleria() {
+  if (!pageId.value) return
+  subindo.value = true
+  const r = await ppService.updateGallery(pageId.value, galeriaNovos.value)
+  subindo.value = false
+  if (r?.success) {
+    toast.ok('Galeria salva com sucesso!')
+    galeriaExistente.value = r.data?.gallery_images ?? []
+    galeriaPrevias.value.forEach(u => URL.revokeObjectURL(u))
+    galeriaNovos.value = []; galeriaPrevias.value = []
+    emit('updated')
+  } else toast.erro('Erro ao salvar galeria.')
+}
 </script>
 
 <template>
-  <el-dialog
-    v-model="isOpen"
-    width="700px"
-    destroy-on-close
-    class="edit-dialog"
-    :show-close="true"
-  >
-    <template #header>
-      <div class="dialog-hd">
-        <div class="dialog-hd-icon-wrap">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-          </svg>
-        </div>
-        <div>
-          <p class="dialog-hd-title">Editar Projeto</p>
-          <p class="dialog-hd-sub">{{ form.name || 'Carregando...' }}</p>
-        </div>
-      </div>
+  <UiDialogo v-model="aberto" titulo="Editar Projeto" tamanho="g">
+    <template #cabecalho>
+      <div class="ed-cab"><h2 class="dlg-titulo">Editar Projeto</h2><p class="ed-sub">{{ form.name || 'Carregando...' }}</p></div>
     </template>
 
-    <!-- Abas -->
-    <div class="tabs">
-      <button
-        class="tab-btn"
-        :class="{ active: activeTab === 'dados' }"
-        @click="activeTab = 'dados'"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Dados do Projeto
-      </button>
-      <button
-        v-if="hasPersonalizedPage"
-        class="tab-btn"
-        :class="{ active: activeTab === 'pagina' }"
-        @click="activeTab = 'pagina'"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        Página Personalizada
-      </button>
+    <div class="ed-abas" role="tablist" aria-label="O que editar">
+      <button id="ed-t-dados" type="button" role="tab" class="ed-aba" :class="{ on: aba === 'dados' }" :aria-selected="aba === 'dados'" aria-controls="ed-p-dados" @click="aba = 'dados'"><PhFileText :size="20" weight="duotone" aria-hidden="true" />Dados do Projeto</button>
+      <button v-if="hasPersonalizedPage" id="ed-t-pagina" type="button" role="tab" class="ed-aba" :class="{ on: aba === 'pagina' }" :aria-selected="aba === 'pagina'" aria-controls="ed-p-pagina" @click="aba = 'pagina'"><PhImages :size="20" weight="duotone" aria-hidden="true" />Página Personalizada</button>
     </div>
 
-    <!-- ABA: Dados do Projeto -->
-    <el-form
-      v-show="activeTab === 'dados'"
-      ref="formRef"
-      :model="form"
-      label-position="top"
-      class="edit-form"
-    >
-      <el-form-item label="Nome" prop="name">
-        <el-input v-model="form.name" />
-      </el-form-item>
+    <div v-if="carregando" class="ed-carrega" role="status"><PhSpinnerGap :size="28" class="gira" aria-hidden="true" />Carregando os dados…</div>
 
-      <el-form-item label="Descrição" prop="description">
-        <el-input type="textarea" v-model="form.description" :rows="3" />
-      </el-form-item>
-
-      <el-form-item label="Frase de Missão">
-        <el-input v-model="form.mission" placeholder="Em uma frase, qual é o propósito do projeto?" maxlength="300" show-word-limit />
-      </el-form-item>
-
-      <el-form-item label="Imagem de Capa">
-        <el-upload
-          class="upload-demo"
-          action=""
-          :auto-upload="false"
-          :limit="1"
-          list-type="picture-card"
-          accept="image/*"
-          :file-list="fileList"
-          :on-change="handleImageChange"
-        >
-          <i class="el-icon-plus"></i>
-        </el-upload>
-      </el-form-item>
-
-      <div class="f-row">
-        <el-form-item label="Endereço">
-          <el-input v-model="form.address" />
-        </el-form-item>
-        <el-form-item label="Bairro">
-          <el-input v-model="form.district" />
-        </el-form-item>
+    <form v-show="aba === 'dados' && !carregando" id="ed-p-dados" role="tabpanel" aria-labelledby="ed-t-dados" class="ed-form" novalidate @submit.prevent="salvar">
+      <UiCampo v-slot="{ aria }" rotulo="Nome" nome="name" :erro="erros.name"><input v-bind="aria" v-model="form.name" class="input" data-foco-inicial @blur="campo('name')" /></UiCampo>
+      <UiCampo v-slot="{ aria }" rotulo="Descrição" nome="description" :erro="erros.description"><textarea v-bind="aria" v-model="form.description" class="textarea" rows="4" @blur="campo('description')"></textarea></UiCampo>
+      <UiCampo v-slot="{ aria }" rotulo="Frase de Missão" opcional><input v-bind="aria" v-model="form.mission" class="input" maxlength="300" placeholder="Em uma frase, qual é o propósito do projeto?" /></UiCampo>
+      <UiCampo v-slot="{ aria }" rotulo="Imagem de Capa"><CampoImagem v-model="form.image" :aria="aria" :atual="form.imagemAtual" /></UiCampo>
+      <div class="duas">
+        <UiCampo v-slot="{ aria }" rotulo="Endereço"><input v-bind="aria" v-model="form.address" class="input" /></UiCampo>
+        <UiCampo v-slot="{ aria }" rotulo="Bairro"><input v-bind="aria" v-model="form.district" class="input" /></UiCampo>
       </div>
-
-      <div class="f-row-3">
-        <el-form-item label="Cidade">
-          <el-input v-model="form.city" />
-        </el-form-item>
-        <el-form-item label="Estado (UF)">
-          <el-input v-model="form.state" maxlength="2" />
-        </el-form-item>
-        <el-form-item label="CEP">
-          <el-input v-model="form.zipCode" />
-        </el-form-item>
+      <div class="tres">
+        <UiCampo v-slot="{ aria }" rotulo="Cidade"><input v-bind="aria" v-model="form.city" class="input" /></UiCampo>
+        <UiCampo v-slot="{ aria }" rotulo="Estado (UF)"><input v-bind="aria" v-model="form.state" class="input" maxlength="2" autocapitalize="characters" /></UiCampo>
+        <UiCampo v-slot="{ aria }" rotulo="CEP"><input v-bind="aria" v-model="form.zipCode" class="input num" inputmode="numeric" /></UiCampo>
       </div>
-
-      <div class="f-row">
-        <el-form-item label="Telefone">
-          <el-input v-model="form.phone" />
-        </el-form-item>
-        <el-form-item label="Website">
-          <el-input v-model="form.websiteUrl" />
-        </el-form-item>
+      <div class="duas">
+        <UiCampo v-slot="{ aria }" rotulo="Telefone"><input v-bind="aria" v-model="form.phone" class="input num" inputmode="tel" /></UiCampo>
+        <UiCampo v-slot="{ aria }" rotulo="Website"><input v-bind="aria" v-model="form.websiteUrl" class="input" inputmode="url" /></UiCampo>
       </div>
-
-      <div class="f-row">
-        <el-form-item label="Instagram">
-          <el-input v-model="form.instagramUrl" placeholder="https://instagram.com/..." />
-        </el-form-item>
-        <el-form-item label="Facebook">
-          <el-input v-model="form.facebookUrl" placeholder="https://facebook.com/..." />
-        </el-form-item>
+      <div class="duas">
+        <UiCampo v-slot="{ aria }" rotulo="Instagram"><input v-bind="aria" v-model="form.instagramUrl" class="input" inputmode="url" placeholder="https://instagram.com/..." /></UiCampo>
+        <UiCampo v-slot="{ aria }" rotulo="Facebook"><input v-bind="aria" v-model="form.facebookUrl" class="input" inputmode="url" placeholder="https://facebook.com/..." /></UiCampo>
       </div>
-
-      <el-form-item label="Horários de Funcionamento">
-        <el-input type="textarea" v-model="form.operatingHours" :rows="2" placeholder="Ex: Seg, Qua e Sex das 14h às 17h" />
-      </el-form-item>
-
-      <div class="f-row">
-        <el-form-item label="Área de Atuação">
-          <el-input v-model="form.activityArea" />
-        </el-form-item>
-        <el-form-item label="Cor Visual">
-          <div class="color-row">
-            <el-color-picker v-model="form.visualColor" />
-            <span class="color-hint">{{ form.visualColor || 'Escolha uma cor' }}</span>
-          </div>
-        </el-form-item>
-      </div>
-
-      <el-form-item label="Públicos-Alvo">
-        <el-select v-model="form.targetAudiences" multiple filterable allow-create style="width:100%">
-          <el-option value="Crianças" label="Crianças" />
-          <el-option value="Adolescentes" label="Adolescentes" />
-          <el-option value="Adultos" label="Adultos" />
-          <el-option value="Idosos" label="Idosos" />
-        </el-select>
-      </el-form-item>
-    </el-form>
-
-    <!-- ABA: Página Personalizada -->
-    <div v-if="activeTab === 'pagina'" class="page-tab">
-
-      <div v-if="loadingPage" class="page-tab-loading">
-        <div class="pt-spinner"></div>
-        <p>Carregando dados da página...</p>
-      </div>
-
-      <template v-else>
-        <!-- Link da página -->
-        <div v-if="pageUrl" class="page-link-box">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <a :href="pageUrl" target="_blank" class="page-link-url">{{ pageUrl }}</a>
+      <UiCampo v-slot="{ aria }" rotulo="Horários de Funcionamento"><textarea v-bind="aria" v-model="form.operatingHours" class="textarea" rows="2" placeholder="Ex: Seg, Qua e Sex das 14h às 17h"></textarea></UiCampo>
+      <div class="campo" role="group" aria-labelledby="ed-area">
+        <span id="ed-area" class="rotulo">Área de Atuação</span>
+        <div class="chips">
+          <button v-for="a in AREAS" :key="a.nome" type="button" class="chip" :aria-pressed="form.activityArea === a.nome" @click="form.activityArea = a.nome"><component :is="a.icone" :size="20" weight="duotone" class="ic" aria-hidden="true" />{{ a.nome }}</button>
+          <button v-for="x in areasExtras" :key="x" type="button" class="chip" aria-pressed="true">{{ x }}</button>
         </div>
+      </div>
+      <div class="campo" role="group" aria-labelledby="ed-pub">
+        <span id="ed-pub" class="rotulo">Públicos-Alvo</span>
+        <div class="chips">
+          <button v-for="q in PUBLICOS" :key="q.nome" type="button" class="chip" :aria-pressed="form.targetAudiences.includes(q.nome)" @click="alternar(q.nome)"><component :is="q.icone" :size="20" weight="duotone" class="ic" aria-hidden="true" />{{ q.nome }}</button>
+        </div>
+      </div>
+      <UiCampo v-slot="{ aria }" rotulo="Cor Visual">
+        <div class="cor"><input v-bind="aria" v-model="form.visualColor" type="color" class="cor-input" /><span class="num cor-v">{{ form.visualColor }}</span></div>
+      </UiCampo>
+    </form>
 
-        <!-- Galeria -->
-        <div class="gal-section">
-          <p class="gal-section-title">Galeria de Fotos</p>
-          <p class="gal-section-hint">Até 6 fotos exibidas na página personalizada do projeto.</p>
-
-          <div class="gal-grid">
-            <!-- Fotos existentes no servidor -->
-            <div v-for="(img, i) in galleryExisting" :key="'ex-' + i" class="gal-item">
-              <img :src="existingImageUrl(img)" class="gal-img" />
-              <button class="gal-remove" @click="removeExistingImage(i)">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
-            </div>
-
-            <!-- Novas fotos (preview local) -->
-            <div v-for="(preview, i) in galleryPreviews" :key="'new-' + i" class="gal-item gal-item--new">
-              <img :src="preview" class="gal-img" />
-              <button class="gal-remove" @click="removeNewImage(i)">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
-            </div>
-
-            <!-- Slot de adicionar -->
-            <label v-if="totalGalleryCount < 6" class="gal-add">
-              <input type="file" accept="image/*" multiple class="gal-input" @change="onGalleryFileChange" />
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              <span>Adicionar</span>
-            </label>
+    <div v-if="aba === 'pagina'" id="ed-p-pagina" role="tabpanel" aria-labelledby="ed-t-pagina" class="ed-form">
+      <div v-if="carregandoPagina" class="ed-carrega" role="status"><PhSpinnerGap :size="28" class="gira" aria-hidden="true" />Carregando dados da página…</div>
+      <template v-else>
+        <a v-if="paginaUrl" :href="paginaUrl" target="_blank" rel="noopener" class="ed-link"><PhLinkSimple :size="20" weight="bold" aria-hidden="true" /><span>{{ paginaUrl }}</span></a>
+        <div class="campo">
+          <h3 class="ed-h3">Galeria de Fotos</h3>
+          <p class="dica">Até 6 fotos exibidas na página personalizada do projeto.</p>
+          <div class="galeria">
+            <div v-for="(img, i) in galeriaExistente" :key="'e' + i" class="gal-i"><img :src="imagemUrl(img)" :alt="`Foto ${i + 1} da galeria`" /><button type="button" class="gal-x" :aria-label="`Remover a foto ${i + 1}`" @click="tirarExistente(i)"><PhX :size="16" weight="bold" aria-hidden="true" /></button></div>
+            <div v-for="(p, i) in galeriaPrevias" :key="'n' + i" class="gal-i nova"><img :src="p" :alt="`Nova foto ${i + 1}`" /><button type="button" class="gal-x" :aria-label="`Remover a nova foto ${i + 1}`" @click="tirarNova(i)"><PhX :size="16" weight="bold" aria-hidden="true" /></button></div>
+            <label v-if="total < 6" class="gal-add"><input type="file" accept="image/*" multiple class="sr-only" @change="addFotos" /><PhPlus :size="26" weight="bold" aria-hidden="true" /><span>Adicionar</span></label>
           </div>
-
-          <div class="gal-footer">
-            <span class="gal-count">{{ totalGalleryCount }}/6 fotos</span>
-            <button
-              class="btn-save-gallery"
-              :disabled="galleryFiles.length === 0 || galleryUploading"
-              @click="saveGallery"
-            >
-              <svg v-if="galleryUploading" class="gal-spin" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-              {{ galleryUploading ? "Salvando..." : "Salvar galeria" }}
-            </button>
-          </div>
+          <div class="gal-pe"><span class="num">{{ total }}/6 fotos</span><UiButton :disabled="galeriaNovos.length === 0" :carregando="subindo" @click="salvarGaleria"><PhFloppyDisk :size="18" weight="bold" aria-hidden="true" />{{ subindo ? 'Salvando...' : 'Salvar galeria' }}</UiButton></div>
+          <p class="dica">Ao salvar, as fotos novas substituem as que estão na página hoje.</p>
         </div>
       </template>
     </div>
 
-    <template #footer>
-      <div class="dialog-footer">
-        <button class="btn-cancel" @click="isOpen = false">Fechar</button>
-        <button v-if="activeTab === 'dados'" class="btn-save" @click="submit">Salvar Alterações</button>
-      </div>
+    <template #rodape>
+      <UiButton variante="claro" @click="aberto = false">Fechar</UiButton>
+      <UiButton v-if="aba === 'dados'" :carregando="salvando" @click="salvar">Salvar Alterações</UiButton>
     </template>
-  </el-dialog>
+  </UiDialogo>
 </template>
 
 <style scoped>
-.dialog-hd {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 4px 0;
-}
-
-.dialog-hd-icon-wrap {
-  width: 40px;
-  height: 40px;
-  background: #F0FDF4;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.dialog-hd-title {
-  font-size: 18px;
-  font-weight: 900;
-  color: #022C22;
-  margin: 0 0 2px;
-  font-family: 'Nunito', sans-serif;
-}
-
-.dialog-hd-sub {
-  font-size: 13px;
-  color: #065F46;
-  margin: 0;
-  font-family: 'Nunito', sans-serif;
-}
-
-/* Abas */
-.tabs {
-  display: flex;
-  gap: 4px;
-  border-bottom: 2px solid #E5E7EB;
-  margin-bottom: 24px;
-}
-
-.tab-btn {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 18px;
-  border: none;
-  background: transparent;
-  font-size: 14px;
-  font-weight: 700;
-  color: #6B7280;
-  cursor: pointer;
-  font-family: 'Nunito', sans-serif;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
-  transition: color 0.15s, border-color 0.15s;
-}
-
-.tab-btn.active {
-  color: #059669;
-  border-bottom-color: #059669;
-}
-
-.tab-btn:hover:not(.active) {
-  color: #374151;
-}
-
-/* Formulário */
-.edit-form {
-  font-family: 'Nunito', sans-serif;
-}
-
-.f-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.f-row-3 {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 16px;
-}
-
-@media (max-width: 500px) {
-  .f-row, .f-row-3 { grid-template-columns: 1fr; }
-}
-
-.color-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.color-hint {
-  font-size: 13px;
-  color: #065F46;
-  font-weight: 700;
-}
-
-/* Footer */
-.dialog-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding: 4px 0;
-}
-
-.btn-cancel {
-  padding: 12px 24px;
-  border-radius: 12px;
-  border: 2px solid #E5E7EB;
-  background: #fff;
-  color: #6B7280;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  font-family: 'Nunito', sans-serif;
-  transition: background 0.2s;
-}
-
-.btn-cancel:hover { background: #F9FAFB; }
-
-.btn-save {
-  padding: 12px 28px;
-  border-radius: 14px;
-  border: none;
-  background: #059669;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  font-family: 'Nunito', sans-serif;
-  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.30);
-  transition: background 0.2s, transform 0.15s;
-}
-
-.btn-save:hover { background: #047857; transform: translateY(-1px); }
-
-/* Aba Página Personalizada */
-.page-tab {
-  font-family: 'Nunito', sans-serif;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.page-tab-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 40px;
-  color: #6B7280;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.pt-spinner {
-  width: 32px;
-  height: 32px;
-  border: 3px solid #D1FAE5;
-  border-top-color: #059669;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-.page-link-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #F0FDF4;
-  border: 1px solid #A7F3D0;
-  border-radius: 10px;
-  padding: 10px 14px;
-  color: #059669;
-}
-
-.page-link-url {
-  font-size: 13px;
-  font-weight: 700;
-  color: #059669;
-  text-decoration: none;
-  word-break: break-all;
-}
-
-.page-link-url:hover { text-decoration: underline; }
-
-/* Galeria */
-.gal-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.gal-section-title {
-  font-size: 15px;
-  font-weight: 900;
-  color: #022C22;
-  margin: 0;
-}
-
-.gal-section-hint {
-  font-size: 13px;
-  color: #6B7280;
-  margin: 0;
-}
-
-.gal-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.gal-item {
-  position: relative;
-  aspect-ratio: 1;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.gal-item--new::after {
-  content: "Nova";
-  position: absolute;
-  bottom: 6px;
-  left: 6px;
-  background: #059669;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 999px;
-  font-family: 'Nunito', sans-serif;
-}
-
-.gal-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.gal-remove {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  background: rgba(0,0,0,0.55);
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  width: 22px;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.gal-remove:hover { background: rgba(220,38,38,0.85); }
-
-.gal-add {
-  aspect-ratio: 1;
-  border-radius: 10px;
-  border: 2px dashed #D1FAE5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  cursor: pointer;
-  color: #059669;
-  font-size: 11px;
-  font-weight: 700;
-  font-family: 'Nunito', sans-serif;
-  transition: border-color 0.2s, background 0.2s;
-}
-
-.gal-add:hover { border-color: #059669; background: #F0FDF4; }
-
-.gal-input { display: none; }
-
-.gal-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.gal-count {
-  font-size: 13px;
-  font-weight: 700;
-  color: #9CA3AF;
-}
-
-.btn-save-gallery {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
-  border-radius: 10px;
-  border: none;
-  background: #059669;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  font-family: 'Nunito', sans-serif;
-  transition: background 0.2s, opacity 0.2s;
-}
-
-.btn-save-gallery:hover:not(:disabled) { background: #047857; }
-.btn-save-gallery:disabled { opacity: 0.45; cursor: not-allowed; }
-
-@keyframes spin { to { transform: rotate(360deg); } }
-.gal-spin { animation: spin 0.7s linear infinite; }
+.ed-cab { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.ed-sub { color: var(--tinta-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-abas { display: flex; gap: 4px; padding: 8px 16px 0 20px; border-bottom: 1px solid var(--linha); overflow-x: auto; scrollbar-width: none; }
+.ed-aba { display: inline-flex; gap: 8px; align-items: center; min-height: 48px; padding: 0 16px; font-weight: 700; color: var(--tinta-2); white-space: nowrap; position: relative; border-radius: 12px 12px 0 0; }
+.ed-aba:hover { color: var(--serra); background: var(--bruma); }
+.ed-aba.on { color: var(--serra); } .ed-aba.on::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 4px; border-radius: 4px 4px 0 0; background: var(--ipe); }
+.ed-form { padding: 24px clamp(20px, 3vw, 32px) 28px; display: grid; gap: 20px; }
+.ed-carrega { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 56px 20px; color: var(--tinta-2); font-weight: 600; }
+.duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tres { display: grid; grid-template-columns: 2fr 1fr 1.2fr; gap: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.cor { display: flex; gap: 14px; align-items: center; } .cor-v { font-weight: 700; }
+.cor-input { width: 56px; height: 56px; padding: 0; border: 3px solid var(--papel); box-shadow: 0 0 0 2px var(--linha-forte); border-radius: 50%; overflow: hidden; cursor: pointer; background: none; }
+.cor-input::-webkit-color-swatch-wrapper { padding: 0; } .cor-input::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.ed-link { display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: var(--r-m); background: var(--bruma); font-weight: 650; overflow-wrap: anywhere; text-decoration: none; }
+.ed-link:hover { background: var(--bruma-2); }
+.ed-h3 { font-size: 1.3rem; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin: 6px 0; }
+.gal-i { position: relative; aspect-ratio: 1; border-radius: var(--r-s); overflow: hidden; } .gal-i img { width: 100%; height: 100%; object-fit: cover; }
+.gal-i.nova { outline: 3px solid var(--ipe); }
+.gal-x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 50%; background: rgba(14, 42, 37, .85); color: #fff; display: grid; place-items: center; }
+.gal-add { aspect-ratio: 1; border-radius: var(--r-s); border: 2px dashed var(--linha-forte); display: grid; place-content: center; justify-items: center; gap: 4px; color: var(--tinta-2); font-weight: 650; cursor: pointer; background: var(--bruma); }
+.gal-add:hover { border-color: var(--mata); color: var(--serra); }
+.gal-add:has(:focus-visible) { outline: 3px solid var(--ipe); outline-offset: 2px; }
+.gal-pe { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 599px) { .duas, .tres { grid-template-columns: minmax(0, 1fr); } }
 </style>

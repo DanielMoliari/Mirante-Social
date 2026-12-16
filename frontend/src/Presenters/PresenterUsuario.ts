@@ -8,11 +8,11 @@ export class PresenterUsuario{
     async login(email : string, senha : string){
         return this.service.login(email, senha);
     }
-    async validUserData(nome: string, login : string, senha : string){
+    async validUserData(){
         return true;
     }
     async createUser(nome: string, login : string, senha : string){
-        const valid = await this.validUserData(nome, login, senha);
+        const valid = await this.validUserData();
         if(!valid){
             return;
         }
