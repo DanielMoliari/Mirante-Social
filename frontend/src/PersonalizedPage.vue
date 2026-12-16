@@ -6,7 +6,7 @@ import { PhWarningCircle, PhArrowLeft } from '@phosphor-icons/vue'
 import { PresenterPersonalizedPage } from './Presenters/PresenterPersonalizedPage'
 import TemplateModel1 from './TemplateModel1.vue'
 import TemplateModel2 from './TemplateModel2.vue'
-import CurvasDeNivel from '@/components/ui/CurvasDeNivel.vue'
+import SerraHorizonte from '@/components/ui/SerraHorizonte.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 
 const route = useRoute()
@@ -39,11 +39,11 @@ const modelo = computed(() => (pagina.value?.template === 1 ? TemplateModel1 : T
   <div v-else-if="project && pagina" class="pp-raiz"><component :is="modelo" :project="project" :personalized-page-data="pagina" /></div>
 
   <section v-else class="pp-estado vazia" role="alert">
-    <CurvasDeNivel :animado="false" :semente="12" />
+    <SerraHorizonte />
     <div class="pp-txt">
       <PhWarningCircle :size="48" weight="duotone" aria-hidden="true" />
-      <h1>{{ erro ?? 'Página personalizada não encontrada.' }}</h1>
-      <p>{{ erro ? 'Tente novamente em instantes.' : 'O endereço pode estar errado ou o projeto foi removido.' }}</p>
+      <h1>{{ erro ?? 'Não achamos a página deste projeto.' }}</h1>
+      <p>{{ erro ? 'Tente novamente em instantes.' : 'O endereço pode estar errado, ou quem cadastrou o projeto tirou ele do ar.' }}</p>
       <UiButton to="/"><PhArrowLeft :size="20" weight="bold" aria-hidden="true" />Voltar ao início</UiButton>
     </div>
   </section>

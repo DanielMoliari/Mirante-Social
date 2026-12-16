@@ -25,12 +25,12 @@ async function confirmar() {
   try {
     const r = await new PresenterUsuario().verifyEmailCode(props.email, codigo.value.trim())
     if (r && r.success) {
-      toast.ok('E-mail validado com sucesso! Agora é só entrar.')
+      toast.ok('E-mail confirmado. Agora é só entrar.')
       emit('close')
       router.push('/login')
     } else {
       erro.value = 'O código não confere ou já venceu.'
-      toast.erro('Ocorreu um problema ao validar o e-mail.')
+      toast.erro('Não deu para confirmar o e-mail. Confira o código.')
     }
   } finally { enviando.value = false }
 }

@@ -102,13 +102,13 @@ function teclarAbas(e: KeyboardEvent) {
         <p class="det-desc">{{ p.description }}</p>
         <blockquote v-if="p.mission" class="det-missao"><PhQuotes :size="26" weight="fill" aria-hidden="true" />{{ p.mission }}</blockquote>
         <dl class="det-fatos">
-          <div><dt>Área de atuação</dt><dd>{{ p.activity_area || 'Não informado' }}</dd></div>
-          <div><dt>Público-alvo</dt><dd><template v-if="publicos.length"><span v-for="x in publicos" :key="x" class="chip peq">{{ x }}</span></template><template v-else>Não informado</template></dd></div>
-          <div v-if="p.operating_hours"><dt>Funcionamento</dt><dd class="pre"><PhClock :size="18" aria-hidden="true" />{{ p.operating_hours }}</dd></div>
+          <div><dt>Assunto</dt><dd>{{ p.activity_area || 'Não informado' }}</dd></div>
+          <div><dt>Para quem</dt><dd><template v-if="publicos.length"><span v-for="x in publicos" :key="x" class="chip peq">{{ x }}</span></template><template v-else>Não informado</template></dd></div>
+          <div v-if="p.operating_hours"><dt>Dias e horários</dt><dd class="pre"><PhClock :size="18" aria-hidden="true" />{{ p.operating_hours }}</dd></div>
         </dl>
         <RouterLink v-if="paginaUrl" :to="paginaUrl" class="det-pagina" @click="aoFechar">
           <span class="det-pagina-ic"><PhSparkle :size="22" weight="fill" aria-hidden="true" /></span>
-          <span><b>Página própria do projeto</b><small>Veja a página completa, com fotos e contatos</small></span>
+          <span><b>Este projeto tem página própria</b><small>Com fotos e todos os contatos</small></span>
           <PhArrowUpRight :size="22" weight="bold" aria-hidden="true" />
         </RouterLink>
       </section>
@@ -121,7 +121,7 @@ function teclarAbas(e: KeyboardEvent) {
           <div><dt>CEP</dt><dd class="num">{{ p.zip_code || 'Não informado' }}</dd></div>
         </dl>
         <div v-if="temCoordenada" ref="mapaEl" class="det-mapa mapa-marca" role="region" :aria-label="`Mapa com a localização de ${p.name}`"></div>
-        <p v-else class="det-sem-mapa"><PhMapPin :size="22" weight="duotone" aria-hidden="true" />A pessoa responsável ainda não marcou este local no mapa.</p>
+        <p v-else class="det-sem-mapa"><PhMapPin :size="22" weight="duotone" aria-hidden="true" />Quem cadastrou ainda não marcou o lugar no mapa.</p>
         <UiButton v-if="rota" :href="rota" variante="claro"><PhNavigationArrow :size="20" weight="fill" aria-hidden="true" />Como chegar<span class="sr-only"> (abre o Google Maps)</span></UiButton>
       </section>
 
@@ -135,7 +135,7 @@ function teclarAbas(e: KeyboardEvent) {
         <UiButton v-if="zap" :href="zap" variante="primario"><PhWhatsappLogo :size="22" weight="fill" aria-hidden="true" />Chamar no WhatsApp<span class="sr-only"> (abre em outra aba)</span></UiButton>
         <RouterLink v-if="paginaUrl" :to="paginaUrl" class="det-pagina" @click="aoFechar">
           <span class="det-pagina-ic"><PhSparkle :size="22" weight="fill" aria-hidden="true" /></span>
-          <span><b>Página própria do projeto</b><small>Veja a página completa</small></span>
+          <span><b>Este projeto tem página própria</b><small>Com fotos e todos os contatos</small></span>
           <PhArrowUpRight :size="22" weight="bold" aria-hidden="true" />
         </RouterLink>
       </section>
@@ -151,7 +151,7 @@ function teclarAbas(e: KeyboardEvent) {
 .det-capa { position: relative; aspect-ratio: 880 / 360; min-height: 220px; max-height: 380px; display: grid; place-items: center; background: repeating-radial-gradient(circle at 30% 40%, transparent 0 18px, color-mix(in srgb, var(--cor) 18%, transparent) 18px 19px), var(--fundo); overflow: hidden; }
 .det-capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .det-capa-ic { color: var(--cor); }
-.det-capa-sombra { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(8, 28, 24, .82)); }
+.det-capa-sombra { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(8, 30, 40, .82)); }
 .det-capa-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px clamp(20px, 4vw, 32px) 22px; display: grid; gap: 10px; justify-items: start; color: #fff; }
 .det-capa:not(:has(img)) .det-capa-sombra { background: none; }
 .det-capa:not(:has(img)) .det-capa-txt { color: var(--serra); }

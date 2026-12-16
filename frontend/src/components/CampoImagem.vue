@@ -47,7 +47,7 @@ async function escolher(e: Event) {
 .img-vazio { display: grid; gap: 6px; justify-items: center; color: var(--tinta-2); padding: 20px; text-align: center; }
 .img-vazio svg { color: var(--mata); }
 .img-vazio b { color: var(--serra); }
-.img-troca { position: absolute; right: 12px; bottom: 12px; display: inline-flex; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 999px; background: rgba(14, 42, 37, .85); color: #fff; font-weight: 700; font-size: .9rem; }
-.img-prep { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(251, 252, 249, .85); font-weight: 700; }
+.img-troca { position: absolute; right: 12px; bottom: 12px; display: inline-flex; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 999px; background: rgba(15, 47, 61, .85); color: #fff; font-weight: 700; font-size: .9rem; }
+.img-prep { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(252, 254, 255, .85); font-weight: 700; }
 .img:has(:focus-visible) .img-alvo { outline: 3px solid var(--ipe); outline-offset: 2px; }
 </style>

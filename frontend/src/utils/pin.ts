@@ -7,7 +7,7 @@ export function criarPin(area?: string | null, selecionado = false): HTMLElement
   const el = document.createElement('div')
   el.className = 'pin' + (selecionado ? ' sel' : '')
   el.style.setProperty('--cor', a.cor)
-  el.innerHTML = `<svg viewBox="0 0 40 52" width="40" height="52" aria-hidden="true"><path d="M20 50.5S3 33 3 19.5a17 17 0 0 1 34 0C37 33 20 50.5 20 50.5z" style="fill:var(--cor)" stroke="#FBFCF9" stroke-width="2.5"/></svg><span class="pin-ic"></span>`
-  render(h(a.icone, { size: 18, weight: 'bold', color: '#FBFCF9' }), el.querySelector('.pin-ic') as HTMLElement)
+  el.innerHTML = `<svg viewBox="0 0 40 52" width="40" height="52" aria-hidden="true"><path d="M20 50.5S3 33 3 19.5a17 17 0 0 1 34 0C37 33 20 50.5 20 50.5z" style="fill:var(--cor)" stroke="#FCFEFF" stroke-width="2.5"/></svg><span class="pin-ic"></span>`
+  render(h(a.icone, { size: 18, weight: 'bold', color: '#FCFEFF' }), el.querySelector('.pin-ic') as HTMLElement)
   return el
 }

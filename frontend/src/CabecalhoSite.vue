@@ -51,8 +51,8 @@ async function sair() {
       <nav class="nav" aria-label="Principal">
         <RouterLink to="/" class="nav-l">Início</RouterLink>
         <RouterLink to="/map" class="nav-l">Mapa</RouterLink>
-        <RouterLink to="/mySocialProjects" class="nav-l">Meus Projetos</RouterLink>
-        <RouterLink to="/createSocialProject" class="nav-l">Cadastrar Projeto</RouterLink>
+        <RouterLink to="/mySocialProjects" class="nav-l">Meus projetos</RouterLink>
+        <RouterLink to="/createSocialProject" class="nav-l">Cadastrar projeto</RouterLink>
         <RouterLink to="/about" class="nav-l">Sobre</RouterLink>
       </nav>
 
@@ -82,8 +82,8 @@ async function sair() {
 </template>
 
 <style scoped>
-.cab { position: sticky; top: 0; z-index: 1000; background: rgba(241, 244, 238, .9); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); transition: box-shadow var(--t-2), border-color var(--t-2); border-bottom: 1px solid transparent; }
-.cab.rolou { border-bottom-color: var(--linha); box-shadow: 0 10px 30px -22px rgba(14, 42, 37, .6); }
+.cab { position: sticky; top: 0; z-index: 1000; background: rgba(238, 244, 247, .9); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); transition: box-shadow var(--t-2), border-color var(--t-2); border-bottom: 1px solid transparent; }
+.cab.rolou { border-bottom-color: var(--linha); box-shadow: 0 10px 30px -22px rgba(15, 47, 61, .6); }
 .cab-in { width: var(--largura); margin-inline: auto; height: var(--cab); display: flex; align-items: center; gap: 24px; }
 .marca { display: flex; align-items: center; min-height: 44px; gap: 12px; text-decoration: none; flex: none; border-radius: 12px; }
 .marca-nome { font-family: var(--f-titulo); font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
@@ -92,7 +92,7 @@ async function sair() {
 .marca:hover :deep(svg) { transform: rotate(-6deg) scale(1.05); }
 .nav { display: flex; gap: 2px; margin-left: auto; }
 .nav-l { position: relative; padding: 0 14px; height: 44px; display: grid; place-items: center; font-weight: 650; font-size: .98rem; text-decoration: none; border-radius: 999px; color: var(--tinta-2); transition: color var(--t-1), background var(--t-1); white-space: nowrap; }
-.nav-l:hover { color: var(--serra); background: rgba(14, 42, 37, .06); }
+.nav-l:hover { color: var(--serra); background: rgba(15, 47, 61, .06); }
 .nav-l.router-link-exact-active { color: var(--serra); }
 .nav-l.router-link-exact-active::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 3px; border-radius: 3px; background: var(--ipe); }
 .conta { position: relative; flex: none; margin-left: 8px; }

@@ -94,7 +94,7 @@ function aoClicarFora(e: MouseEvent) {
 <style>
 .dlg-fundo {
   position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 20px;
-  background: rgba(8, 28, 24, .58); backdrop-filter: blur(3px);
+  background: rgba(8, 30, 40, .58); backdrop-filter: blur(3px);
   overscroll-behavior: contain;
 }
 .dlg {
@@ -110,7 +110,7 @@ function aoClicarFora(e: MouseEvent) {
 .dlg-x { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--serra); transition: background var(--t-1), transform var(--t-1) var(--ease); }
 .dlg-x:hover { background: var(--bruma-2); }
 .dlg-x:active { transform: scale(.94); }
-.dlg-x.flutua { position: absolute; right: 14px; top: 14px; z-index: 5; background: rgba(251, 252, 249, .92); box-shadow: var(--sombra-1); }
+.dlg-x.flutua { position: absolute; right: 14px; top: 14px; z-index: 5; background: rgba(252, 254, 255, .92); box-shadow: var(--sombra-1); }
 .dlg-corpo { overflow-y: auto; overscroll-behavior: contain; flex: 1 1 auto; min-height: 0; }
 .dlg-rod { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px)) 28px; border-top: 1px solid var(--linha); background: var(--papel); flex: none; }
 

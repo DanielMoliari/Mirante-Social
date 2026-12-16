@@ -17,8 +17,8 @@ const auth = useAuth()
 const presenter = new PresenterUsuario()
 const form = reactive({ email: '', password: '' })
 const { erros, campo, validar } = useForm(form, {
-  email: [obrigatorio('O e-mail é obrigatório'), email('Digite um e-mail válido')],
-  password: [obrigatorio('A senha é obrigatória'), minimo(6, 'A senha deve ter no mínimo 6 caracteres')],
+  email: [obrigatorio('Digite seu e-mail'), email('Digite um e-mail válido')],
+  password: [obrigatorio('Digite sua senha'), minimo(6, 'A senha tem pelo menos 6 caracteres')],
 })
 const enviando = ref(false)
 const esqueci = ref(false)
@@ -30,23 +30,23 @@ const destino = () => {
 }
 
 async function entrar() {
-  if (!(await validar())) { toast.erro('Verifique os campos e tente novamente.'); return }
+  if (!(await validar())) { toast.erro('Confira o e-mail e a senha.'); return }
   enviando.value = true
   try {
     const r = await presenter.login(form.email.trim(), form.password)
     if (r && r.success) {
       auth.entrou(r.data?.name ?? null)
-      toast.ok('Bem-vindo de volta!')
+      toast.ok('Pronto, você entrou.')
       router.push(destino())
     } else {
-      toast.erro('E-mail ou senha incorretos. Verifique e tente novamente.')
+      toast.erro('E-mail ou senha não conferem. Tente de novo.')
     }
   } finally { enviando.value = false }
 }
 </script>
 
 <template>
-  <LayoutAcesso titulo="Bem-vindo de volta" texto="Entre para acessar seus projetos">
+  <LayoutAcesso titulo="Entrar" texto="Para cadastrar um projeto ou mudar algo nos seus.">
     <form class="form" novalidate @submit.prevent="entrar">
       <UiCampo v-slot="{ aria }" rotulo="E-mail" nome="email" :erro="erros.email">
         <input v-bind="aria" v-model="form.email" class="input" type="email" inputmode="email" autocomplete="email" placeholder="Digite seu e-mail" @blur="campo('email')" />
@@ -56,7 +56,7 @@ async function entrar() {
       </UiCampo>
       <div class="links">
         <button type="button" class="lk" @click="esqueci = true">Esqueci minha senha</button>
-        <RouterLink class="lk" to="/createUser">Cadastre-se</RouterLink>
+        <RouterLink class="lk" to="/createUser">Criar uma conta</RouterLink>
       </div>
       <UiButton type="submit" tamanho="g" bloco :carregando="enviando">Entrar</UiButton>
     </form>

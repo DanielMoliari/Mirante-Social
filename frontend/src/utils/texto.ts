@@ -48,7 +48,7 @@ export const apiUrl = (import.meta.env.VITE_API_URL as string) ?? ''
 export const imagemUrl = (caminho?: string | null) => (caminho ? (caminho.startsWith('http') ? caminho : `${apiUrl}/storage/${caminho}`) : '')
 
 /** Cor #rrggbb válida, senão a cor padrão da marca. */
-export function corValida(c: string | null | undefined, padrao = '#1B6B50'): string {
+export function corValida(c: string | null | undefined, padrao = '#0B6670'): string {
   return /^#[0-9a-f]{6}$/i.test((c ?? '').trim()) ? (c as string).trim() : padrao
 }
 
@@ -57,7 +57,7 @@ export function tintaSobre(hex: string): string {
   const n = parseInt(hex.slice(1), 16)
   const lin = (v: number) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }
   const L = .2126 * lin((n >> 16) & 255) + .7152 * lin((n >> 8) & 255) + .0722 * lin(n & 255)
-  return L > .35 ? '#0E2A25' : '#FFFFFF'
+  return L > .35 ? '#0F2F3D' : '#FFFFFF'
 }
 
 export function misturar(hex: string, com: string, quanto: number): string {

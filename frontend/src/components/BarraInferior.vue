@@ -16,13 +16,13 @@ import { PhHouseLine, PhMapTrifold, PhPlus, PhFolders, PhInfo } from '@phosphor-
 <style scoped>
 .baixo { display: none; }
 @media (max-width: 859px) {
-  .baixo { position: fixed; z-index: 1100; left: 0; right: 0; bottom: 0; height: var(--nav-baixo); padding: 6px 8px env(safe-area-inset-bottom, 0px); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; background: rgba(251, 252, 249, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--linha); }
+  .baixo { position: fixed; z-index: 1100; left: 0; right: 0; bottom: 0; height: var(--nav-baixo); padding: 6px 8px env(safe-area-inset-bottom, 0px); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; background: rgba(252, 254, 255, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--linha); }
   .b-i, .b-mais { display: grid; justify-items: center; gap: 2px; text-decoration: none; font-size: .72rem; font-weight: 700; color: var(--tinta-2); min-height: 52px; min-width: 48px; width: 100%; align-content: center; border-radius: 14px; position: relative; transition: color var(--t-1), transform var(--t-1) var(--ease); }
   .b-i:active, .b-mais:active { transform: scale(.94); }
   .b-i.on { color: var(--serra); }
   .b-i.on::before { content: ''; position: absolute; top: -7px; width: 28px; height: 4px; border-radius: 0 0 4px 4px; background: var(--ipe); }
   .b-mais { color: var(--serra); }
-  .mais { width: 52px; height: 52px; border-radius: 50%; background: var(--ipe); display: grid; place-items: center; margin-top: -22px; box-shadow: 0 8px 20px -6px rgba(14, 42, 37, .55), 0 0 0 5px var(--bruma); }
+  .mais { width: 52px; height: 52px; border-radius: 50%; background: var(--ipe); display: grid; place-items: center; margin-top: -22px; box-shadow: 0 8px 20px -6px rgba(15, 47, 61, .55), 0 0 0 5px var(--bruma); }
   .b-mais-t { margin-top: -2px; }
 }
 </style>

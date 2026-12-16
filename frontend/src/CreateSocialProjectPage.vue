@@ -26,30 +26,30 @@ interface FormProjeto {
 const form = reactive<FormProjeto>({
   name: '', description: '', address: '', district: '',
   city: '', state: '', zipCode: '', phone: '',
-  websiteUrl: '', visualColor: '#1B6B50', activityArea: '',
+  websiteUrl: '', visualColor: '#0B6670', activityArea: '',
   targetAudiences: [], image: null,
   instagramUrl: '', facebookUrl: '', operatingHours: '', mission: '',
 })
 const { erros, campo, validar } = useForm<FormProjeto>(form, {
-  name: [obrigatorio('Nome obrigatório')],
-  description: [obrigatorio('Descrição obrigatória')],
-  image: [obrigatorio('A imagem é obrigatória')],
-  zipCode: [obrigatorio('CEP obrigatório')],
-  address: [obrigatorio('Endereço obrigatório')],
-  city: [obrigatorio('Cidade obrigatória')],
-  state: [obrigatorio('UF obrigatória'), tamanho(2, 'UF deve ter 2 caracteres')],
-  phone: [obrigatorio('Telefone obrigatório')],
-  activityArea: [obrigatorio('Área de atividade obrigatória')],
-  targetAudiences: [obrigatorio('Público-Alvo obrigatório')],
-  visualColor: [obrigatorio('Cor principal obrigatória')],
+  name: [obrigatorio('Escreva o nome do projeto')],
+  description: [obrigatorio('Conte o que vocês fazem')],
+  image: [obrigatorio('Escolha uma foto')],
+  zipCode: [obrigatorio('Digite o CEP')],
+  address: [obrigatorio('Digite o endereço')],
+  city: [obrigatorio('Digite a cidade')],
+  state: [obrigatorio('Digite a UF'), tamanho(2, 'São duas letras, como RJ')],
+  phone: [obrigatorio('Digite um telefone para contato')],
+  activityArea: [obrigatorio('Escolha o assunto principal')],
+  targetAudiences: [obrigatorio('Escolha pelo menos um público')],
+  visualColor: [obrigatorio('Escolha uma cor')],
 })
 
 // ---- etapas ----
 const etapas = [
-  { nome: 'Identidade', sub: 'Nome, descrição e imagem', campos: ['name', 'description', 'image'] },
-  { nome: 'Localização', sub: 'CEP, endereço e mapa', campos: ['zipCode', 'address', 'city', 'state'] },
-  { nome: 'Contato', sub: 'Telefone, redes e público', campos: ['phone', 'activityArea', 'targetAudiences'] },
-  { nome: 'Publicação', sub: 'Cor visual e página pública', campos: ['visualColor'] },
+  { nome: 'O projeto', sub: 'Nome, o que fazem e foto', campos: ['name', 'description', 'image'] },
+  { nome: 'Onde fica', sub: 'CEP, endereço e mapa', campos: ['zipCode', 'address', 'city', 'state'] },
+  { nome: 'Contato', sub: 'Telefone, assunto e público', campos: ['phone', 'activityArea', 'targetAudiences'] },
+  { nome: 'Página', sub: 'Só se você quiser', campos: ['visualColor'] },
 ] as const
 const etapa = ref(0)
 const ultima = computed(() => etapa.value === etapas.length - 1)
@@ -136,7 +136,7 @@ function tirarGaleria(i: number) { URL.revokeObjectURL(galeriaPrevias.value[i]);
 function alternar(lista: string[], v: string) { const i = lista.indexOf(v); if (i > -1) lista.splice(i, 1); else lista.push(v); campo('targetAudiences') }
 
 async function salvar() {
-  if (!(await validar())) { toast.erro('Alguns campos precisam de atenção.'); return }
+  if (!(await validar())) { toast.erro('Falta preencher alguns campos.'); return }
   enviando.value = true
   try {
     const r = await new PresenterSocialProject().CreateSocialProject(
@@ -148,9 +148,9 @@ async function salvar() {
       form.instagramUrl, form.facebookUrl, form.operatingHours, form.mission,
       galeria.value.length && querPagina.value ? galeria.value : undefined,
     )
-    if (r && r.success) { toast.ok('Projeto cadastrado com sucesso!'); router.push('/mySocialProjects') }
-    else toast.erro('Não foi possível cadastrar o projeto.')
-  } catch { toast.erro('Ocorreu um erro inesperado. Tente novamente.') }
+    if (r && r.success) { toast.ok('Pronto, o projeto está no mapa.'); router.push('/mySocialProjects') }
+    else toast.erro('Não deu para salvar o projeto. Tente de novo.')
+  } catch { toast.erro('Algo deu errado por aqui. Tente de novo.') }
   finally { enviando.value = false }
 }
 </script>
@@ -161,9 +161,8 @@ async function salvar() {
       <!-- trilha lateral: o "altímetro" sobe a cada etapa -->
       <aside class="trilha" aria-label="Etapas do cadastro">
         <div class="trilha-cab">
-          <p class="sobretitulo">Novo projeto</p>
-          <h1>Cadastrar Novo Projeto</h1>
-          <p class="trilha-sub">Compartilhe sua iniciativa com a comunidade de Nova Friburgo</p>
+          <h1>Cadastrar projeto</h1>
+          <p class="trilha-sub">Escreva do seu jeito. Dá para mudar tudo depois.</p>
         </div>
         <ol class="passos" role="list" :style="{ '--p': progresso }">
           <li v-for="(e, i) in etapas" :key="e.nome" class="passo" :class="{ feito: i < etapa, ativo: i === etapa }" :aria-current="i === etapa ? 'step' : undefined">
@@ -171,7 +170,7 @@ async function salvar() {
             <span class="passo-txt"><b>{{ e.nome }}</b><small>{{ e.sub }}</small></span>
           </li>
         </ol>
-        <p class="trilha-nota">Os dados ficam visíveis na plataforma imediatamente após o cadastro.</p>
+        <p class="trilha-nota">O que você escrever aqui, inclusive o telefone, fica público assim que salvar.</p>
       </aside>
 
       <form class="cad-form folha" novalidate @submit.prevent="ultima ? salvar() : avancar()">
@@ -180,26 +179,26 @@ async function salvar() {
 
         <!-- 1. Identidade -->
         <fieldset v-show="etapa === 0" class="et" :disabled="etapa !== 0">
-          <legend>Identidade do Projeto</legend>
-          <UiCampo v-slot="{ aria }" rotulo="Nome do Projeto" nome="name" :erro="erros.name">
-            <input v-bind="aria" v-model="form.name" class="input" placeholder="Como o projeto é chamado?" autocomplete="off" @blur="campo('name')" />
+          <legend>O que é o projeto</legend>
+          <UiCampo v-slot="{ aria }" rotulo="Nome do projeto" nome="name" :erro="erros.name">
+            <input v-bind="aria" v-model="form.name" class="input" placeholder="Como as pessoas chamam o projeto?" autocomplete="off" @blur="campo('name')" />
           </UiCampo>
-          <UiCampo v-slot="{ aria }" rotulo="Descrição" nome="description" :erro="erros.description">
-            <textarea v-bind="aria" v-model="form.description" class="textarea" rows="4" placeholder="Conte sobre o projeto, seus objetivos e o impacto que gera..." @blur="campo('description')"></textarea>
+          <UiCampo v-slot="{ aria }" rotulo="O que vocês fazem" nome="description" :erro="erros.description">
+            <textarea v-bind="aria" v-model="form.description" class="textarea" rows="4" placeholder="Conte como se explicasse para um vizinho" @blur="campo('description')"></textarea>
           </UiCampo>
-          <UiCampo v-slot="{ aria }" rotulo="Frase de Missão" opcional>
-            <input v-bind="aria" v-model="form.mission" class="input" maxlength="300" placeholder="Em uma frase, qual é o propósito do projeto?" />
+          <UiCampo v-slot="{ aria }" rotulo="Em uma frase" opcional>
+            <input v-bind="aria" v-model="form.mission" class="input" maxlength="300" placeholder="Por que o projeto existe?" />
             <span class="contador num">{{ form.mission.length }}/300</span>
           </UiCampo>
-          <UiCampo v-slot="{ aria }" rotulo="Imagem do Projeto" nome="image" :erro="erros.image">
+          <UiCampo v-slot="{ aria }" rotulo="Foto do projeto" nome="image" :erro="erros.image">
             <CampoImagem v-model="form.image" :aria="aria" @update:model-value="campo('image')" />
           </UiCampo>
         </fieldset>
 
         <!-- 2. Localização -->
         <fieldset v-show="etapa === 1" class="et" :disabled="etapa !== 1">
-          <legend>Localização</legend>
-          <UiCampo v-slot="{ aria }" rotulo="CEP" nome="zipCode" :erro="erros.zipCode" :dica="buscandoCep ? 'Buscando o endereço…' : 'Ao digitar o CEP, preenchemos o endereço e centralizamos o mapa.'">
+          <legend>Onde fica</legend>
+          <UiCampo v-slot="{ aria }" rotulo="CEP" nome="zipCode" :erro="erros.zipCode" :dica="buscandoCep ? 'Buscando o endereço…' : 'Com o CEP, a gente preenche o endereço e leva o mapa até lá.'">
             <input v-bind="aria" v-model="form.zipCode" class="input num" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" @input="aoDigitarCep" @blur="campo('zipCode')" />
           </UiCampo>
           <div class="duas">
@@ -220,20 +219,20 @@ async function salvar() {
           </div>
           <div class="dica-mapa" :class="{ ok: pinLat }" role="status">
             <component :is="pinLat ? PhCheck : PhMapPin" :size="20" weight="bold" aria-hidden="true" />
-            <span v-if="!pinLat">Após preencher o CEP, o mapa centraliza. Toque no local exato para marcar.</span>
-            <span v-else><b>Localização marcada.</b> Arraste o pin para ajustar.</span>
+            <span v-if="!pinLat">Toque no mapa, no lugar certo, para marcar.</span>
+            <span v-else><b>Lugar marcado.</b> Arraste o marcador se precisar ajustar.</span>
           </div>
           <div id="mini-mapa" class="mini-mapa mapa-marca" role="application" aria-label="Mapa para marcar o local do projeto"></div>
         </fieldset>
 
         <!-- 3. Contato -->
         <fieldset v-show="etapa === 2" class="et" :disabled="etapa !== 2">
-          <legend>Contato &amp; Redes</legend>
+          <legend>Contato e público</legend>
           <div class="duas">
             <UiCampo v-slot="{ aria }" rotulo="Telefone" nome="phone" :erro="erros.phone">
               <input v-bind="aria" v-model="form.phone" class="input num" inputmode="tel" autocomplete="tel" placeholder="(22) 99999-0000" @blur="campo('phone')" />
             </UiCampo>
-            <UiCampo v-slot="{ aria }" rotulo="Website" opcional>
+            <UiCampo v-slot="{ aria }" rotulo="Site" opcional>
               <input v-bind="aria" v-model="form.websiteUrl" class="input" inputmode="url" placeholder="https://site.com" />
             </UiCampo>
           </div>
@@ -241,18 +240,18 @@ async function salvar() {
             <UiCampo v-slot="{ aria }" rotulo="Instagram" opcional><input v-bind="aria" v-model="form.instagramUrl" class="input" inputmode="url" placeholder="https://instagram.com/seuprojeto" /></UiCampo>
             <UiCampo v-slot="{ aria }" rotulo="Facebook" opcional><input v-bind="aria" v-model="form.facebookUrl" class="input" inputmode="url" placeholder="https://facebook.com/seuprojeto" /></UiCampo>
           </div>
-          <UiCampo v-slot="{ aria }" rotulo="Horários de Funcionamento" opcional>
+          <UiCampo v-slot="{ aria }" rotulo="Dias e horários" opcional>
             <textarea v-bind="aria" v-model="form.operatingHours" class="textarea" rows="2" placeholder="Ex: Segunda, quarta e sexta das 14h às 17h"></textarea>
           </UiCampo>
           <div class="campo" role="group" aria-labelledby="l-area">
-            <span id="l-area" class="rotulo">Área de Atuação</span>
+            <span id="l-area" class="rotulo">Assunto principal</span>
             <div class="chips">
               <button v-for="a in AREAS" :key="a.nome" type="button" class="chip" :aria-pressed="form.activityArea === a.nome" @click="form.activityArea = form.activityArea === a.nome ? '' : a.nome; campo('activityArea')"><component :is="a.icone" :size="20" weight="duotone" class="ic" aria-hidden="true" />{{ a.nome }}</button>
             </div>
             <p v-if="erros.activityArea" class="erro" role="alert" data-campo="activityArea" tabindex="-1">{{ erros.activityArea }}</p>
           </div>
           <div class="campo" role="group" aria-labelledby="l-pub">
-            <span id="l-pub" class="rotulo">Públicos-Alvo</span>
+            <span id="l-pub" class="rotulo">Quem vocês atendem</span>
             <div class="chips">
               <button v-for="q in PUBLICOS" :key="q.nome" type="button" class="chip" :aria-pressed="form.targetAudiences.includes(q.nome)" @click="alternar(form.targetAudiences, q.nome)"><component :is="q.icone" :size="20" weight="duotone" class="ic" aria-hidden="true" />{{ q.nome }}</button>
             </div>
@@ -262,15 +261,15 @@ async function salvar() {
 
         <!-- 4. Publicação -->
         <fieldset v-show="etapa === 3" class="et" :disabled="etapa !== 3">
-          <legend>Identidade Visual &amp; Publicação</legend>
+          <legend>Página do projeto</legend>
           <label class="interruptor" :class="{ on: querPagina }">
             <input v-model="querPagina" type="checkbox" class="sr-only" role="switch" />
-            <span class="interruptor-txt"><b>Deseja uma página pública exclusiva?</b><small>Crie uma vitrine digital completa para o seu projeto</small></span>
+            <span class="interruptor-txt"><b>Quer uma página só do projeto?</b><small>Um endereço próprio, com fotos e contato, para mandar para as pessoas</small></span>
             <span class="chave" aria-hidden="true"><span></span></span>
           </label>
 
           <div v-if="querPagina" class="pagina-opcoes">
-            <UiCampo v-slot="{ aria }" rotulo="Cor Principal do Projeto" nome="visualColor" :erro="erros.visualColor" dica="Define a identidade visual de toda a sua página pública.">
+            <UiCampo v-slot="{ aria }" rotulo="Cor do projeto" nome="visualColor" :erro="erros.visualColor" dica="É a cor dos botões e títulos da página.">
               <div class="cor">
                 <input v-bind="aria" v-model="form.visualColor" class="cor-input" type="color" title="Escolha a cor do projeto" />
                 <span class="cor-valor num">{{ form.visualColor }}</span>
@@ -278,18 +277,18 @@ async function salvar() {
             </UiCampo>
 
             <div class="campo" role="radiogroup" aria-labelledby="l-modelo">
-              <span id="l-modelo" class="rotulo">Escolha o layout da sua página:</span>
+              <span id="l-modelo" class="rotulo">Como a página vai ser</span>
               <div class="modelos">
                 <label class="modelo" :class="{ on: modelo === 'template1' }">
                   <input v-model="modelo" type="radio" value="template1" class="sr-only" />
                   <PreviaModelo :modelo="1" :cor="form.visualColor" />
-                  <span class="modelo-info"><b>Modelo 1: Imersivo</b><small>Hero fullbleed · Contato lateral · Galeria destacada</small></span>
+                  <span class="modelo-info"><b>Foto grande</b><small>A foto abre a página, com o contato ao lado e a galeria</small></span>
                   <span class="modelo-ok" aria-hidden="true"><PhCheck :size="16" weight="bold" /></span>
                 </label>
                 <label class="modelo" :class="{ on: modelo === 'template2' }">
                   <input v-model="modelo" type="radio" value="template2" class="sr-only" />
                   <PreviaModelo :modelo="2" :cor="form.visualColor" />
-                  <span class="modelo-info"><b>Modelo 2: Institucional</b><small>Header com fundo · Ficha de contato · Mapa</small></span>
+                  <span class="modelo-info"><b>Ficha completa</b><small>Topo colorido, contato e mapa bem à vista</small></span>
                   <span class="modelo-ok" aria-hidden="true"><PhCheck :size="16" weight="bold" /></span>
                 </label>
               </div>
@@ -297,7 +296,7 @@ async function salvar() {
 
             <div class="campo">
               <span class="rotulo">Fotos do projeto <span class="opc">Opcional</span></span>
-              <p class="dica">Adicione até 6 fotos que aparecerão na galeria da sua página.</p>
+              <p class="dica">Até 6 fotos, na galeria da página.</p>
               <input ref="entradaGaleria" class="sr-only" type="file" accept="image/*" multiple tabindex="-1" @change="addGaleria" />
               <div class="galeria">
                 <div v-for="(p, i) in galeriaPrevias" :key="p" class="gal-i"><img :src="p" :alt="`Foto ${i + 1} da galeria`" /><button type="button" class="gal-x" :aria-label="`Remover a foto ${i + 1}`" @click="tirarGaleria(i)"><PhX :size="16" weight="bold" aria-hidden="true" /></button></div>
@@ -305,14 +304,14 @@ async function salvar() {
               </div>
             </div>
           </div>
-          <p v-else class="sem-pagina"><PhMagnifyingGlass :size="22" weight="duotone" aria-hidden="true" />Sem a página própria, o projeto aparece na lista e no mapa normalmente.</p>
+          <p v-else class="sem-pagina"><PhMagnifyingGlass :size="22" weight="duotone" aria-hidden="true" />Sem página própria, o projeto aparece na lista e no mapa do mesmo jeito.</p>
         </fieldset>
 
         <div class="acoes">
           <UiButton v-if="etapa > 0" variante="claro" @click="voltar"><PhArrowLeft :size="20" weight="bold" aria-hidden="true" />Voltar</UiButton>
           <span v-else></span>
           <UiButton v-if="!ultima" type="submit">Próxima etapa<PhArrowRight :size="20" weight="bold" aria-hidden="true" /></UiButton>
-          <UiButton v-else type="submit" variante="ipe" :carregando="enviando"><PhPlus :size="20" weight="bold" aria-hidden="true" />Salvar Projeto Social</UiButton>
+          <UiButton v-else type="submit" variante="ipe" :carregando="enviando"><PhPlus :size="20" weight="bold" aria-hidden="true" />Salvar projeto</UiButton>
         </div>
       </form>
     </div>
@@ -371,7 +370,7 @@ async function salvar() {
 .modelo.on .modelo-ok { transform: scale(1); }
 .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
 .gal-i { position: relative; aspect-ratio: 1; border-radius: var(--r-s); overflow: hidden; } .gal-i img { width: 100%; height: 100%; object-fit: cover; }
-.gal-x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 50%; background: rgba(14, 42, 37, .85); color: #fff; display: grid; place-items: center; }
+.gal-x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 50%; background: rgba(15, 47, 61, .85); color: #fff; display: grid; place-items: center; }
 .gal-add { aspect-ratio: 1; border-radius: var(--r-s); border: 2px dashed var(--linha-forte); display: grid; place-content: center; justify-items: center; gap: 4px; color: var(--tinta-2); font-weight: 650; font-size: .9rem; background: var(--bruma); }
 .gal-add:hover { border-color: var(--mata); color: var(--serra); }
 .sem-pagina { display: flex; gap: 12px; align-items: center; color: var(--tinta-2); padding: 14px 16px; background: var(--bruma); border-radius: var(--r-m); }
@@ -384,7 +383,7 @@ async function salvar() {
   .mini-progresso { display: block; height: 6px; border-radius: 6px; background: var(--bruma-2); overflow: hidden; }
   .mini-progresso span { display: block; height: 100%; background: var(--ipe); transform-origin: left; transition: transform var(--t-3) var(--ease); }
   .mini-etapa { display: block; font-weight: 800; margin-top: -14px; color: var(--tinta-2); }
-  .acoes { position: sticky; bottom: 0; margin: 0 -16px -20px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: rgba(251, 252, 249, .96); backdrop-filter: blur(10px); z-index: 10; border-radius: 0 0 var(--r-l) var(--r-l); }
+  .acoes { position: sticky; bottom: 0; margin: 0 -16px -20px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: rgba(252, 254, 255, .96); backdrop-filter: blur(10px); z-index: 10; border-radius: 0 0 var(--r-l) var(--r-l); }
   .acoes .btn { flex: 1; }
 }
 @media (max-width: 599px) { .duas { grid-template-columns: minmax(0, 1fr); } .cidade-uf { grid-template-columns: minmax(0, 1fr) 96px; } .modelos { grid-template-columns: minmax(0, 1fr); } }

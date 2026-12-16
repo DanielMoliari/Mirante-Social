@@ -5,7 +5,7 @@ export function criarCamadaCalor(L: any) {
     const c = document.createElement('canvas'); c.width = 1; c.height = 256
     const x = c.getContext('2d')!
     const g = x.createLinearGradient(0, 0, 0, 256)
-    g.addColorStop(0.35, '#2A6A8C'); g.addColorStop(0.6, '#1B6B50'); g.addColorStop(0.82, '#F2BE1A'); g.addColorStop(1, '#D9480F')
+    g.addColorStop(0.35, '#2A6A8C'); g.addColorStop(0.6, '#0B6670'); g.addColorStop(0.82, '#FFC21A'); g.addColorStop(1, '#D9480F')
     x.fillStyle = g; x.fillRect(0, 0, 1, 256)
     return x.getImageData(0, 0, 1, 256).data
   })()

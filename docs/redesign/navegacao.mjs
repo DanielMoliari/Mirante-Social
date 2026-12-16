@@ -22,7 +22,7 @@ p.on('console', m => { if (m.type() === 'error') erros.push(m.text().slice(0, 20
 p.on('pageerror', e => erros.push('pageerror: ' + e.message.slice(0, 200)))
 const foto = async n => { if (fotos) await p.screenshot({ path: join(fotos, `${motor}${celular ? '-cel' : ''}-${n}.png`) }) }
 
-const TITULOS = { '/': /Os projetos sociais/, '/map': /Projetos Sociais/, '/about': /O que é o Mirante/, '/login': /Bem-vindo de volta/, '/mySocialProjects': /Meus Projetos/, '/createSocialProject': /Cadastr/i }
+const TITULOS = { '/': /Quem ajuda/, '/map': /Projetos no mapa/, '/about': /A vista é de todo mundo/, '/login': /^Entrar/, '/mySocialProjects': /Meus Projetos/, '/createSocialProject': /Cadastr/i }
 async function chegou(caminho, nome) {
   try {
     await p.waitForFunction(([c, re]) => {
@@ -47,9 +47,20 @@ try {
   }
   // 2. Botões grandes da Início, voltar e avançar do navegador
   await menu('/').click(); await chegou('/', 'volta à Início')
-  await p.getByRole('link', { name: 'Ver o mapa' }).click(); await chegou('/map', 'botão "Ver o mapa"')
+  await p.getByRole('link', { name: 'Ver o mapa' }).click(); await chegou('/map', 'link "Ver o mapa"')
   await p.goBack(); await chegou('/', 'voltar do navegador')
   await p.goForward(); await chegou('/map', 'avançar do navegador')
+  // A pergunta da Início: bairro com projeto, bairro sem projeto e nome que não existe
+  await menu('/').click(); await chegou('/', 'volta para perguntar o bairro'); await p.waitForTimeout(1500)
+  await p.locator('#bairro').fill('olar'); await p.keyboard.press('Enter')
+  await p.getByText(/projetos? em Olaria e por perto/).waitFor(); ok('bairro com projetos responde', true)
+  await p.locator('.resp-l button').first().click(); await p.getByRole('dialog').waitFor(); await p.keyboard.press('Escape'); await p.getByRole('dialog').waitFor({ state: 'detached' }); ok('resposta abre o projeto', true)
+  await p.locator('#bairro').fill('Galdin'); await p.getByRole('option').first().click()
+  await p.getByText(/Ainda não tem projeto cadastrado em Galdinópolis/).waitFor(); ok('bairro sem projeto convida a cadastrar', true)
+  await p.getByRole('button', { name: 'Ver a cidade toda' }).click(); await p.waitForTimeout(1300)
+  await p.locator('#bairro').fill('zzz'); await p.keyboard.press('Enter'); await p.getByText(/Não achamos “zzz”/).waitFor(); ok('bairro que não existe avisa', true)
+  await p.getByRole('button', { name: 'Limpar o bairro' }).click()
+  await p.locator('.pino:not(.fora)').first().click(); await p.getByRole('dialog').waitFor(); await p.keyboard.press('Escape'); await p.getByRole('dialog').waitFor({ state: 'detached' }); ok('tocar num projeto do mapa abre os detalhes', true)
   // 3. Cliques em sequência, sem esperar
   for (const h of ['/', '/map', '/about', '/map', '/', '/map', '/about']) { await menu(h).click(); await p.waitForTimeout(40) }
   await chegou('/about', 'cliques rápidos em sequência')
@@ -84,7 +95,7 @@ try {
     return n
   })
   ok('manchas de calor visíveis', manchas > 1000, manchas + ' px')
-  ok('modo calor', await p.getByText('Concentração de projetos').isVisible() && await p.locator('.leaflet-marker-icon').count() === 0)
+  ok('modo calor', await p.getByText('Onde há mais projetos').isVisible() && await p.locator('.leaflet-marker-icon').count() === 0)
   await p.getByRole('button', { name: 'Pins' }).click()
   // 5. Cadastrar sem login → login → volta ao formulário
   await menu('/').click(); await chegou('/', 'do mapa para a Início')
@@ -96,16 +107,16 @@ try {
   // 6. Cadastro inteiro
   const nome = 'Teste de navegação ' + Date.now() % 100000
   const prox = () => p.getByRole('button', { name: /Próxima etapa/ }).first().click()
-  await p.getByPlaceholder(/Como o projeto/i).fill(nome)
-  await p.getByPlaceholder(/Conte sobre o projeto/i).fill('Criado pelo teste de navegação, apagado no fim.')
+  await p.getByPlaceholder(/Como as pessoas chamam/i).fill(nome)
+  await p.getByPlaceholder(/Conte como se explicasse/i).fill('Criado pelo teste de navegação, apagado no fim.')
   await p.locator('input[type=file]').first().setInputFiles(FOTO); await prox()
   await p.getByPlaceholder('00000-000').fill('28600-000')
   await p.getByPlaceholder(/Rua e número/i).fill('Rua do Teste, 10')
   await p.getByPlaceholder(/^Cidade/).fill('Nova Friburgo'); await p.getByPlaceholder('RJ').fill('RJ'); await p.waitForTimeout(600); await foto('cadastro-2'); await prox()
   await p.getByPlaceholder(/99999-0000/).fill('(22) 99999-0000')
   await p.getByRole('button', { name: /^Educação$/ }).first().click(); await p.getByRole('button', { name: /^Crianças$/ }).first().click(); await foto('cadastro-3'); await prox()
-  await p.getByText(/Deseja uma página pública/i).first().click(); await p.waitForTimeout(500); await foto('cadastro-4')
-  await p.getByRole('button', { name: /Salvar Projeto/ }).click()
+  await p.getByText(/Quer uma página só do projeto/i).first().click(); await p.waitForTimeout(500); await foto('cadastro-4')
+  await p.getByRole('button', { name: /Salvar projeto/ }).click()
   await chegou('/mySocialProjects', 'salvar leva a Meus Projetos')
   await p.getByText(nome).first().waitFor(); ok('projeto novo aparece na lista', true); await foto('meus')
   // 7. Logado, pelo menu

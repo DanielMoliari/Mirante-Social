@@ -12,9 +12,9 @@ import { toast } from '@/composables/useToast'
 const presenter = new PresenterUsuario()
 const form = reactive({ name: '', email: '', password: '' })
 const { erros, campo, validar } = useForm(form, {
-  name: [obrigatorio('Nome obrigatório')],
-  email: [obrigatorio('E-mail obrigatório'), email('Digite um e-mail válido')],
-  password: [obrigatorio('Senha obrigatória'), minimo(6, 'A senha deve ter pelo menos 6 caracteres')],
+  name: [obrigatorio('Digite seu nome')],
+  email: [obrigatorio('Digite seu e-mail'), email('Digite um e-mail válido')],
+  password: [obrigatorio('Crie uma senha'), minimo(6, 'Use pelo menos 6 caracteres')],
 })
 const enviando = ref(false)
 const mostrarModal = ref(false)
@@ -25,13 +25,13 @@ async function criar() {
   try {
     const r = await presenter.createUser(form.name.trim(), form.email.trim(), form.password)
     if (r && r.success) mostrarModal.value = true
-    else toast.erro('Não foi possível criar a conta. Confira os dados: o e-mail pode já estar em uso.')
+    else toast.erro('Não deu para criar a conta. Talvez esse e-mail já tenha uma.')
   } finally { enviando.value = false }
 }
 </script>
 
 <template>
-  <LayoutAcesso titulo="Criar conta gratuita" texto="Junte-se à comunidade" :semente="6">
+  <LayoutAcesso titulo="Criar conta" texto="É de graça. Depois você confirma o e-mail e já pode cadastrar o projeto.">
     <form class="form" novalidate @submit.prevent="criar">
       <UiCampo v-slot="{ aria }" rotulo="Nome completo" nome="name" :erro="erros.name">
         <input v-bind="aria" v-model="form.name" class="input" type="text" autocomplete="name" placeholder="Seu nome completo" @blur="campo('name')" />

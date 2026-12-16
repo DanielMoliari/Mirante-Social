@@ -25,13 +25,13 @@ const salvando = ref(false)
 
 const form = reactive({
   name: '', description: '', address: '', district: '', city: '', state: '', zipCode: '', phone: '',
-  websiteUrl: '', visualColor: '#1B6B50', activityArea: '', targetAudiences: [] as string[],
+  websiteUrl: '', visualColor: '#0B6670', activityArea: '', targetAudiences: [] as string[],
   image: null as File | null, imagemAtual: null as string | null,
   instagramUrl: '', facebookUrl: '', operatingHours: '', mission: '',
 })
 const { erros, campo, validar, limpar } = useForm(form, {
-  name: [obrigatorio('Nome obrigatório')],
-  description: [obrigatorio('Descrição obrigatória')],
+  name: [obrigatorio('Escreva o nome do projeto')],
+  description: [obrigatorio('Conte o que vocês fazem')],
 })
 
 // página própria
@@ -53,7 +53,7 @@ watch(() => [props.projectId, props.modelValue] as const, async ([id, aberto_]) 
   carregando.value = true
   const r = await presenter.GetProjectById(id)
   carregando.value = false
-  if (!r?.success) { toast.erro('Não foi possível carregar os dados do projeto.'); aberto.value = false; return }
+  if (!r?.success) { toast.erro('Não conseguimos abrir os dados do projeto.'); aberto.value = false; return }
   const p = r.data
   Object.assign(form, {
     name: p.name ?? '', description: p.description ?? '', address: p.address ?? '', district: p.district ?? '',
@@ -93,8 +93,8 @@ async function salvar() {
       form.websiteUrl, form.visualColor, form.activityArea, form.targetAudiences, form.image,
       form.instagramUrl, form.facebookUrl, form.operatingHours, form.mission,
     )
-    if (r) { toast.ok('Projeto atualizado com sucesso!'); emit('updated'); aberto.value = false }
-    else toast.erro('Não foi possível salvar as alterações. Tente novamente.')
+    if (r) { toast.ok('Alterações salvas.'); emit('updated'); aberto.value = false }
+    else toast.erro('Não deu para salvar. Tente de novo.')
   } finally { salvando.value = false }
 }
 
@@ -117,33 +117,33 @@ async function salvarGaleria() {
   const r = await ppService.updateGallery(pageId.value, galeriaNovos.value)
   subindo.value = false
   if (r?.success) {
-    toast.ok('Galeria salva com sucesso!')
+    toast.ok('Fotos salvas.')
     galeriaExistente.value = r.data?.gallery_images ?? []
     galeriaPrevias.value.forEach(u => URL.revokeObjectURL(u))
     galeriaNovos.value = []; galeriaPrevias.value = []
     emit('updated')
-  } else toast.erro('Erro ao salvar galeria.')
+  } else toast.erro('Não deu para salvar as fotos. Tente de novo.')
 }
 </script>
 
 <template>
-  <UiDialogo v-model="aberto" titulo="Editar Projeto" tamanho="g">
+  <UiDialogo v-model="aberto" titulo="Editar projeto" tamanho="g">
     <template #cabecalho>
-      <div class="ed-cab"><h2 class="dlg-titulo">Editar Projeto</h2><p class="ed-sub">{{ form.name || 'Carregando...' }}</p></div>
+      <div class="ed-cab"><h2 class="dlg-titulo">Editar projeto</h2><p class="ed-sub">{{ form.name || 'Carregando...' }}</p></div>
     </template>
 
     <div class="ed-abas" role="tablist" aria-label="O que editar">
-      <button id="ed-t-dados" type="button" role="tab" class="ed-aba" :class="{ on: aba === 'dados' }" :aria-selected="aba === 'dados'" aria-controls="ed-p-dados" @click="aba = 'dados'"><PhFileText :size="20" weight="duotone" aria-hidden="true" />Dados do Projeto</button>
-      <button v-if="hasPersonalizedPage" id="ed-t-pagina" type="button" role="tab" class="ed-aba" :class="{ on: aba === 'pagina' }" :aria-selected="aba === 'pagina'" aria-controls="ed-p-pagina" @click="aba = 'pagina'"><PhImages :size="20" weight="duotone" aria-hidden="true" />Página Personalizada</button>
+      <button id="ed-t-dados" type="button" role="tab" class="ed-aba" :class="{ on: aba === 'dados' }" :aria-selected="aba === 'dados'" aria-controls="ed-p-dados" @click="aba = 'dados'"><PhFileText :size="20" weight="duotone" aria-hidden="true" />Dados do projeto</button>
+      <button v-if="hasPersonalizedPage" id="ed-t-pagina" type="button" role="tab" class="ed-aba" :class="{ on: aba === 'pagina' }" :aria-selected="aba === 'pagina'" aria-controls="ed-p-pagina" @click="aba = 'pagina'"><PhImages :size="20" weight="duotone" aria-hidden="true" />Página do projeto</button>
     </div>
 
     <div v-if="carregando" class="ed-carrega" role="status"><PhSpinnerGap :size="28" class="gira" aria-hidden="true" />Carregando os dados…</div>
 
     <form v-show="aba === 'dados' && !carregando" id="ed-p-dados" role="tabpanel" aria-labelledby="ed-t-dados" class="ed-form" novalidate @submit.prevent="salvar">
       <UiCampo v-slot="{ aria }" rotulo="Nome" nome="name" :erro="erros.name"><input v-bind="aria" v-model="form.name" class="input" data-foco-inicial @blur="campo('name')" /></UiCampo>
-      <UiCampo v-slot="{ aria }" rotulo="Descrição" nome="description" :erro="erros.description"><textarea v-bind="aria" v-model="form.description" class="textarea" rows="4" @blur="campo('description')"></textarea></UiCampo>
-      <UiCampo v-slot="{ aria }" rotulo="Frase de Missão" opcional><input v-bind="aria" v-model="form.mission" class="input" maxlength="300" placeholder="Em uma frase, qual é o propósito do projeto?" /></UiCampo>
-      <UiCampo v-slot="{ aria }" rotulo="Imagem de Capa"><CampoImagem v-model="form.image" :aria="aria" :atual="form.imagemAtual" /></UiCampo>
+      <UiCampo v-slot="{ aria }" rotulo="O que vocês fazem" nome="description" :erro="erros.description"><textarea v-bind="aria" v-model="form.description" class="textarea" rows="4" @blur="campo('description')"></textarea></UiCampo>
+      <UiCampo v-slot="{ aria }" rotulo="Em uma frase" opcional><input v-bind="aria" v-model="form.mission" class="input" maxlength="300" placeholder="Por que o projeto existe?" /></UiCampo>
+      <UiCampo v-slot="{ aria }" rotulo="Foto do projeto"><CampoImagem v-model="form.image" :aria="aria" :atual="form.imagemAtual" /></UiCampo>
       <div class="duas">
         <UiCampo v-slot="{ aria }" rotulo="Endereço"><input v-bind="aria" v-model="form.address" class="input" /></UiCampo>
         <UiCampo v-slot="{ aria }" rotulo="Bairro"><input v-bind="aria" v-model="form.district" class="input" /></UiCampo>
@@ -155,27 +155,27 @@ async function salvarGaleria() {
       </div>
       <div class="duas">
         <UiCampo v-slot="{ aria }" rotulo="Telefone"><input v-bind="aria" v-model="form.phone" class="input num" inputmode="tel" /></UiCampo>
-        <UiCampo v-slot="{ aria }" rotulo="Website"><input v-bind="aria" v-model="form.websiteUrl" class="input" inputmode="url" /></UiCampo>
+        <UiCampo v-slot="{ aria }" rotulo="Site"><input v-bind="aria" v-model="form.websiteUrl" class="input" inputmode="url" /></UiCampo>
       </div>
       <div class="duas">
         <UiCampo v-slot="{ aria }" rotulo="Instagram"><input v-bind="aria" v-model="form.instagramUrl" class="input" inputmode="url" placeholder="https://instagram.com/..." /></UiCampo>
         <UiCampo v-slot="{ aria }" rotulo="Facebook"><input v-bind="aria" v-model="form.facebookUrl" class="input" inputmode="url" placeholder="https://facebook.com/..." /></UiCampo>
       </div>
-      <UiCampo v-slot="{ aria }" rotulo="Horários de Funcionamento"><textarea v-bind="aria" v-model="form.operatingHours" class="textarea" rows="2" placeholder="Ex: Seg, Qua e Sex das 14h às 17h"></textarea></UiCampo>
+      <UiCampo v-slot="{ aria }" rotulo="Dias e horários"><textarea v-bind="aria" v-model="form.operatingHours" class="textarea" rows="2" placeholder="Ex: Seg, Qua e Sex das 14h às 17h"></textarea></UiCampo>
       <div class="campo" role="group" aria-labelledby="ed-area">
-        <span id="ed-area" class="rotulo">Área de Atuação</span>
+        <span id="ed-area" class="rotulo">Assunto principal</span>
         <div class="chips">
           <button v-for="a in AREAS" :key="a.nome" type="button" class="chip" :aria-pressed="form.activityArea === a.nome" @click="form.activityArea = a.nome"><component :is="a.icone" :size="20" weight="duotone" class="ic" aria-hidden="true" />{{ a.nome }}</button>
           <button v-for="x in areasExtras" :key="x" type="button" class="chip" aria-pressed="true">{{ x }}</button>
         </div>
       </div>
       <div class="campo" role="group" aria-labelledby="ed-pub">
-        <span id="ed-pub" class="rotulo">Públicos-Alvo</span>
+        <span id="ed-pub" class="rotulo">Quem vocês atendem</span>
         <div class="chips">
           <button v-for="q in PUBLICOS" :key="q.nome" type="button" class="chip" :aria-pressed="form.targetAudiences.includes(q.nome)" @click="alternar(q.nome)"><component :is="q.icone" :size="20" weight="duotone" class="ic" aria-hidden="true" />{{ q.nome }}</button>
         </div>
       </div>
-      <UiCampo v-slot="{ aria }" rotulo="Cor Visual">
+      <UiCampo v-slot="{ aria }" rotulo="Cor do projeto">
         <div class="cor"><input v-bind="aria" v-model="form.visualColor" type="color" class="cor-input" /><span class="num cor-v">{{ form.visualColor }}</span></div>
       </UiCampo>
     </form>
@@ -185,8 +185,8 @@ async function salvarGaleria() {
       <template v-else>
         <a v-if="paginaUrl" :href="paginaUrl" target="_blank" rel="noopener" class="ed-link"><PhLinkSimple :size="20" weight="bold" aria-hidden="true" /><span>{{ paginaUrl }}</span></a>
         <div class="campo">
-          <h3 class="ed-h3">Galeria de Fotos</h3>
-          <p class="dica">Até 6 fotos exibidas na página personalizada do projeto.</p>
+          <h3 class="ed-h3">Fotos da página</h3>
+          <p class="dica">Até 6 fotos.</p>
           <div class="galeria">
             <div v-for="(img, i) in galeriaExistente" :key="'e' + i" class="gal-i"><img :src="imagemUrl(img)" :alt="`Foto ${i + 1} da galeria`" /><button type="button" class="gal-x" :aria-label="`Remover a foto ${i + 1}`" @click="tirarExistente(i)"><PhX :size="16" weight="bold" aria-hidden="true" /></button></div>
             <div v-for="(p, i) in galeriaPrevias" :key="'n' + i" class="gal-i nova"><img :src="p" :alt="`Nova foto ${i + 1}`" /><button type="button" class="gal-x" :aria-label="`Remover a nova foto ${i + 1}`" @click="tirarNova(i)"><PhX :size="16" weight="bold" aria-hidden="true" /></button></div>
@@ -200,7 +200,7 @@ async function salvarGaleria() {
 
     <template #rodape>
       <UiButton variante="claro" @click="aberto = false">Fechar</UiButton>
-      <UiButton v-if="aba === 'dados'" :carregando="salvando" @click="salvar">Salvar Alterações</UiButton>
+      <UiButton v-if="aba === 'dados'" :carregando="salvando" @click="salvar">Salvar</UiButton>
     </template>
   </UiDialogo>
 </template>
@@ -226,7 +226,7 @@ async function salvarGaleria() {
 .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin: 6px 0; }
 .gal-i { position: relative; aspect-ratio: 1; border-radius: var(--r-s); overflow: hidden; } .gal-i img { width: 100%; height: 100%; object-fit: cover; }
 .gal-i.nova { outline: 3px solid var(--ipe); }
-.gal-x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 50%; background: rgba(14, 42, 37, .85); color: #fff; display: grid; place-items: center; }
+.gal-x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 50%; background: rgba(15, 47, 61, .85); color: #fff; display: grid; place-items: center; }
 .gal-add { aspect-ratio: 1; border-radius: var(--r-s); border: 2px dashed var(--linha-forte); display: grid; place-content: center; justify-items: center; gap: 4px; color: var(--tinta-2); font-weight: 650; cursor: pointer; background: var(--bruma); }
 .gal-add:hover { border-color: var(--mata); color: var(--serra); }
 .gal-add:has(:focus-visible) { outline: 3px solid var(--ipe); outline-offset: 2px; }

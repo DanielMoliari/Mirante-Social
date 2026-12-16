@@ -42,12 +42,12 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
 
     <div class="t2-wrap t2-corpo">
       <div class="t2-col">
-        <section class="t2-card"><h2><span class="barra"></span>Sobre o Projeto</h2><p class="desc">{{ project.description }}</p>
+        <section class="t2-card"><h2><span class="barra"></span>Sobre o projeto</h2><p class="desc">{{ project.description }}</p>
           <div v-if="p.publicos.value.length" class="t2-quem"><b>Atende:</b><ul role="list"><li v-for="t in p.publicos.value" :key="t">{{ t }}</li></ul></div>
         </section>
         <section v-if="project.mission" class="t2-card t2-missao"><blockquote>{{ project.mission }}</blockquote></section>
-        <section v-if="project.needs" class="t2-card"><h2><span class="barra"></span>Como Ajudar</h2><p class="desc">{{ project.needs }}</p><a v-if="p.zap.value" :href="p.zap.value" target="_blank" rel="noopener noreferrer" class="t2-btn t2-btn-ac">Entrar em contato</a></section>
-        <section v-if="p.galeria.value.length" class="t2-card"><h2><span class="barra"></span>Galeria de Fotos</h2><GaleriaProjeto :fotos="p.galeria.value" :nome="project.name" /></section>
+        <section v-if="project.needs" class="t2-card"><h2><span class="barra"></span>Como ajudar</h2><p class="desc">{{ project.needs }}</p><a v-if="p.zap.value" :href="p.zap.value" target="_blank" rel="noopener noreferrer" class="t2-btn t2-btn-ac">Entrar em contato</a></section>
+        <section v-if="p.galeria.value.length" class="t2-card"><h2><span class="barra"></span>Fotos</h2><GaleriaProjeto :fotos="p.galeria.value" :nome="project.name" /></section>
       </div>
 
       <div class="t2-col t2-lado">
@@ -75,18 +75,18 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
           <a v-if="p.rota.value" :href="p.rota.value" target="_blank" rel="noopener noreferrer" class="t2-btn t2-btn-escuro bloco">Ver no Google Maps<PhArrowUpRight :size="18" weight="bold" aria-hidden="true" /></a>
         </section>
 
-        <section v-if="project.hours" class="t2-card"><h2><span class="barra"></span>Horários de Atendimento</h2><p class="horas"><PhClock :size="24" weight="duotone" aria-hidden="true" /><span class="pre">{{ project.hours }}</span></p></section>
+        <section v-if="project.hours" class="t2-card"><h2><span class="barra"></span>Dias e horários</h2><p class="horas"><PhClock :size="24" weight="duotone" aria-hidden="true" /><span class="pre">{{ project.hours }}</span></p></section>
 
         <section v-if="project.area" class="t2-card t2-area">
           <component :is="areaDe(project.area).icone" :size="36" weight="duotone" aria-hidden="true" />
-          <div><small>Área de atuação</small><b>{{ project.area }}</b></div>
+          <div><small>Assunto</small><b>{{ project.area }}</b></div>
         </section>
       </div>
     </div>
 
     <section v-if="p.zap.value || p.rota.value" class="t2-barra">
       <div class="t2-wrap t2-barra-in">
-        <div><h2>Quer fazer parte desta iniciativa?</h2><p>Entre em contato e saiba como contribuir com {{ project.name }}.</p></div>
+        <div><h2>Quer participar ou ajudar?</h2><p>Fale direto com quem toca o projeto.</p></div>
         <div class="t2-barra-acoes">
           <a v-if="p.zap.value" :href="p.zap.value" target="_blank" rel="noopener noreferrer" class="t2-btn t2-btn-claro">WhatsApp</a>
           <a v-if="p.rota.value" :href="p.rota.value" target="_blank" rel="noopener noreferrer" class="t2-btn t2-btn-vidro">Localização</a>
@@ -115,7 +115,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
 .t2-cab-txt { display: grid; gap: 18px; justify-items: start; max-width: 62ch; }
 .t2-selo { padding: 6px 14px; border-radius: 999px; background: var(--ac); color: var(--ac-sobre); font-weight: 800; font-size: .85rem; }
 .t2-cab h1 { font-size: clamp(2.2rem, 1.2rem + 4.6vw, 4.8rem); line-height: 1; letter-spacing: -.035em; overflow-wrap: anywhere; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
-.t2-cab-txt > p { font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); color: #F1F4EE; overflow-wrap: anywhere; }
+.t2-cab-txt > p { font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); color: #EEF4F7; overflow-wrap: anywhere; }
 .t2-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; } .t2-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28); font-weight: 650; font-size: .92rem; }
 .t2-cab-acoes { display: grid; gap: 10px; }
 .t2-corpo { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); padding-block: clamp(24px, 4vw, 56px); align-items: start; }

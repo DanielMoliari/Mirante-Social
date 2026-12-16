@@ -140,7 +140,7 @@ onMounted(async () => {
   if (projetos.value.length > 1) mapa.fitBounds(L.latLngBounds(pontos.value), { padding: [60, 60], maxZoom: 15 })
   else if (!projetos.value.length) {
     // mapa vazio: o anel tracejado do marco zero, no centro da cidade
-    L.circle(CENTRO, { radius: 450, color: '#F2BE1A', weight: 3, dashArray: '2 10', lineCap: 'round', fill: true, fillColor: '#F2BE1A', fillOpacity: .12, interactive: false }).addTo(mapa)
+    L.circle(CENTRO, { radius: 450, color: '#FFC21A', weight: 3, dashArray: '2 10', lineCap: 'round', fill: true, fillColor: '#FFC21A', fillOpacity: .12, interactive: false }).addTo(mapa)
   }
   setTimeout(() => mapa?.invalidateSize(), 200)
 })
@@ -157,14 +157,14 @@ onUnmounted(() => { saiu = true; encerrarMapa(mapa); mapa = null; marcadores.cle
       </button>
       <div id="painel-corpo" class="painel-corpo">
         <header class="painel-cab">
-          <h1>Projetos Sociais</h1>
+          <h1>Projetos no mapa</h1>
           <p class="painel-conta num" role="status" aria-live="polite">{{ filtrados.length }} projeto{{ filtrados.length !== 1 ? 's' : '' }}</p>
         </header>
 
         <div class="busca">
           <PhMagnifyingGlass :size="20" aria-hidden="true" />
           <label class="sr-only" for="busca-mapa">Buscar projeto ou bairro</label>
-          <input id="busca-mapa" v-model="busca" type="search" class="input" placeholder="Buscar projeto ou bairro..." autocomplete="off" />
+          <input id="busca-mapa" v-model="busca" type="search" class="input" placeholder="Nome do projeto ou bairro" autocomplete="off" />
         </div>
 
         <div class="chips" role="group" aria-label="Filtrar por área">
@@ -177,10 +177,10 @@ onUnmounted(() => { saiu = true; encerrarMapa(mapa); mapa = null; marcadores.cle
         <div v-else-if="!projetos.length" class="lista-vaz txt vazio">
           <PhMapPin :size="40" weight="duotone" aria-hidden="true" />
           <b>Ainda não há projetos no mapa.</b>
-          <span>Cadastre o primeiro e ele aparece aqui, no centro de Nova Friburgo.</span>
-          <UiButton to="/createSocialProject" variante="ipe" tamanho="p">Cadastrar o primeiro<PhArrowRight :size="16" weight="bold" aria-hidden="true" /></UiButton>
+          <span>O site é novo. Conhece um projeto? Ele pode ser o primeiro.</span>
+          <UiButton to="/createSocialProject" variante="ipe" tamanho="p">Colocar o primeiro<PhArrowRight :size="16" weight="bold" aria-hidden="true" /></UiButton>
         </div>
-        <div v-else-if="!filtrados.length" class="lista-vaz txt"><b>Nenhum projeto encontrado</b><span>Tente ajustar os filtros</span></div>
+        <div v-else-if="!filtrados.length" class="lista-vaz txt"><b>Nenhum projeto encontrado</b><span>Tente outra palavra ou outro assunto.</span></div>
         <ul v-else class="lista" role="list">
           <li v-for="p in filtrados" :key="p.id">
             <button type="button" class="item" :class="{ sel: selecionadoId === p.id }" :aria-current="selecionadoId === p.id || undefined" :style="{ '--cor': areaDe(p.activity_area).cor, '--fundo': areaDe(p.activity_area).fundo }" @click="aoClicarLista(p)">
@@ -202,12 +202,12 @@ onUnmounted(() => { saiu = true; encerrarMapa(mapa); mapa = null; marcadores.cle
       </div>
 
       <div v-if="modo === 'calor'" class="legenda-calor" role="note">
-        <b>Concentração de projetos</b>
+        <b>Onde há mais projetos</b>
         <span class="barra" aria-hidden="true"></span>
-        <span class="legenda-fim"><span>Baixa</span><span>Alta</span></span>
+        <span class="legenda-fim"><span>Menos</span><span>Mais</span></span>
       </div>
 
-      <div v-if="!carregando && !projetos.length && !falhou" class="mapa-vazio folha" role="note"><b>Nenhum projeto no mapa ainda.</b><span>O anel tracejado marca o centro da cidade, onde o primeiro projeto pode entrar.</span></div>
+      <div v-if="!carregando && !projetos.length && !falhou" class="mapa-vazio folha" role="note"><b>Ninguém no mapa ainda.</b><span>O círculo amarelo marca o Centro de Nova Friburgo.</span></div>
     </section>
 
     <ProjectDetailsModal v-model="detalhes" :project="projetoAberto" />
@@ -243,7 +243,7 @@ onUnmounted(() => { saiu = true; encerrarMapa(mapa); mapa = null; marcadores.cle
 .modos button { min-height: 44px; padding: 0 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--tinta-2); transition: background var(--t-1), color var(--t-1); }
 .modos button:hover { color: var(--serra); } .modos button.on { background: var(--serra); color: var(--sobre-escuro); } .modos button.on svg { color: var(--ipe); }
 .legenda-calor { position: absolute; z-index: 500; left: 16px; bottom: 28px; padding: 12px 16px; background: var(--papel); border-radius: var(--r-m); box-shadow: var(--sombra-2); display: grid; gap: 6px; min-width: 210px; font-size: .9rem; }
-.barra { height: 10px; border-radius: 10px; background: linear-gradient(90deg, #2A6A8C, #1B6B50, #F2BE1A, #D9480F); }
+.barra { height: 10px; border-radius: 10px; background: linear-gradient(90deg, #2A6A8C, #0B6670, #FFC21A, #D9480F); }
 .legenda-fim { display: flex; justify-content: space-between; color: var(--tinta-2); font-weight: 600; }
 .mapa-vazio { position: absolute; z-index: 500; left: 50%; bottom: 40px; transform: translateX(-50%); padding: 14px 18px; display: grid; gap: 2px; width: min(420px, calc(100% - 32px)); text-align: center; }
 .mapa-vazio span { color: var(--tinta-2); font-size: .95rem; }
@@ -253,7 +253,7 @@ onUnmounted(() => { saiu = true; encerrarMapa(mapa); mapa = null; marcadores.cle
   .mapa-area { position: absolute; inset: 0; }
   .modos { top: 12px; width: max-content; }
   #map-container :deep(.leaflet-bottom) { bottom: 62px; }
-  .painel { position: absolute; z-index: 600; left: 0; right: 0; bottom: 0; border: 0; border-radius: var(--r-xl) var(--r-xl) 0 0; box-shadow: 0 -12px 40px -16px rgba(8, 28, 24, .5); max-height: 74%; transition: transform var(--t-3) var(--ease); transform: translateY(calc(100% - 62px)); }
+  .painel { position: absolute; z-index: 600; left: 0; right: 0; bottom: 0; border: 0; border-radius: var(--r-xl) var(--r-xl) 0 0; box-shadow: 0 -12px 40px -16px rgba(8, 30, 40, .5); max-height: 74%; transition: transform var(--t-3) var(--ease); transform: translateY(calc(100% - 62px)); }
   .painel.aberta { transform: none; height: 74%; }
   .alca { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0 0; min-height: 62px; width: 100%; flex: none; }
   .alca-barra { width: 44px; height: 5px; border-radius: 5px; background: var(--linha-forte); }

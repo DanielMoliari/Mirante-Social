@@ -38,9 +38,7 @@ const lugar = computed(() => [props.projeto.district, props.projeto.city || 'Nov
 .cart { position: relative; display: flex; flex-direction: column; background: var(--papel); border: 1px solid var(--linha); border-radius: var(--r-l); overflow: hidden; box-shadow: var(--sombra-1); transition: transform var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease), border-color var(--t-2); }
 @media (hover: hover) { .cart:hover { transform: translateY(-4px); box-shadow: var(--sombra-2); border-color: var(--linha-forte); } .cart:hover .cart-foto img { transform: scale(1.05); } .cart:hover .cart-ver { background: var(--serra); color: #fff; } }
 .cart:active { transform: scale(.99); }
-.cart-foto { aspect-ratio: 16 / 10; position: relative; overflow: hidden; display: grid; place-items: center; background:
-  repeating-radial-gradient(circle at 28% 38%, transparent 0 16px, color-mix(in srgb, var(--cor) 16%, transparent) 16px 17px),
-  repeating-radial-gradient(circle at 78% 70%, transparent 0 22px, color-mix(in srgb, var(--cor) 12%, transparent) 22px 23px), var(--fundo); }
+.cart-foto { aspect-ratio: 16 / 10; position: relative; overflow: hidden; display: grid; place-items: center; background: var(--fundo); }
 .cart-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-3) var(--ease); }
 .cart-ic { color: var(--cor); opacity: .9; }
 .cart-corpo { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 18px; flex: 1; align-items: flex-start; }

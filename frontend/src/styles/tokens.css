@@ -1,46 +1,46 @@
 /*
-  Mirante Social: sistema visual "carta do mirante".
-  A cidade lida de cima: papel de neblina da serra, tinta verde-serra, curvas de nível
-  como textura e o amarelo do ipê para marcar onde as coisas acontecem.
+  Mirante Social: "a vista é de todo mundo".
+  Manhã na serra: névoa azulada, azul das montanhas como tinta e o amarelo do sol (e da pessoa da marca)
+  só onde algo pede atenção. Os mesmos tons do horizonte visto do Morro da Cruz.
 */
 :root {
   /* superfícies */
-  --bruma: #F1F4EE;
-  --bruma-2: #E6ECE4;
-  --papel: #FBFCF9;
-  --serra: #0E2A25;
-  --serra-2: #163D36;
-  --serra-3: #1F544A;
+  --bruma: #EEF4F7;
+  --bruma-2: #DEE9EF;
+  --papel: #FCFEFF;
+  --serra: #0F2F3D;
+  --serra-2: #17414F;
+  --serra-3: #23596A;
 
   /* texto */
-  --tinta: #0E2A25;
-  --tinta-2: #3F5A53;   /* 6,6:1 sobre a bruma */
-  --tinta-3: #5B736C;   /* 4,6:1 sobre a bruma: só texto auxiliar grande */
-  --sobre-escuro: #F1F4EE;
-  --sobre-escuro-2: #B9CCC4;
+  --tinta: #0F2F3D;
+  --tinta-2: #3A5866;   /* 6,6:1 sobre a bruma */
+  --tinta-3: #567080;   /* 4,6:1 sobre a bruma: só texto auxiliar grande */
+  --sobre-escuro: #EEF4F7;
+  --sobre-escuro-2: #B7CDD6;
 
   /* marca */
-  --mata: #1B6B50;      /* ação principal; branco sobre ela: 6,2:1 */
-  --mata-2: #14523D;
-  --mata-3: #0F4331;
-  --ipe: #F2BE1A;       /* o amarelo do ipê: pins e destaques; tinta sobre ele: 10:1 */
-  --ipe-2: #FFE08A;
-  --ipe-3: #FFF3CC;
+  --mata: #0B6670;      /* ação principal; branco sobre ela: 6,2:1 */
+  --mata-2: #084F58;
+  --mata-3: #063F47;
+  --ipe: #FFC21A;       /* o amarelo do sol e da marca; tinta sobre ele: 9:1 */
+  --ipe-2: #FFDF85;
+  --ipe-3: #FFF2CC;
   --ceu: #D3E5EC;
   --lago: #2A6A8C;
 
   /* estados */
   --erro: #B3261E;
   --erro-fundo: #FBE9E7;
-  --ok: #1B6B50;
+  --ok: #0B6670;
   --ok-fundo: #DDEFE6;
-  --aviso-fundo: #FFF3CC;
+  --aviso-fundo: #FFF2CC;
 
   /* linhas */
-  --linha: rgba(14, 42, 37, .14);
-  --linha-forte: rgba(14, 42, 37, .28);
-  --curva: rgba(27, 107, 80, .22);       /* curvas de nível sobre a bruma */
-  --curva-mestra: rgba(27, 107, 80, .42);
+  --linha: rgba(15, 47, 61, .14);
+  --linha-forte: rgba(15, 47, 61, .28);
+  --curva: rgba(11, 102, 112, .22);       
+  --curva-mestra: rgba(11, 102, 112, .42);
 
   /* tipografia */
   --f-titulo: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
@@ -51,9 +51,9 @@
   --r-m: 16px;
   --r-l: 24px;
   --r-xl: 32px;
-  --sombra-1: 0 1px 2px rgba(14, 42, 37, .06), 0 6px 18px -10px rgba(14, 42, 37, .22);
-  --sombra-2: 0 2px 4px rgba(14, 42, 37, .06), 0 22px 44px -22px rgba(14, 42, 37, .38);
-  --sombra-3: 0 30px 80px -30px rgba(8, 28, 24, .55);
+  --sombra-1: 0 1px 2px rgba(15, 47, 61, .06), 0 6px 18px -10px rgba(15, 47, 61, .22);
+  --sombra-2: 0 2px 4px rgba(15, 47, 61, .06), 0 22px 44px -22px rgba(15, 47, 61, .38);
+  --sombra-3: 0 30px 80px -30px rgba(8, 30, 40, .55);
 
   /* movimento */
   --ease: cubic-bezier(.22, 1, .36, 1);

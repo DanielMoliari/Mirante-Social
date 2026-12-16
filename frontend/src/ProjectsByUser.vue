@@ -7,7 +7,7 @@ import { PresenterSocialProject } from '@/Presenters/PresenterSocialProject'
 import EditSocialProject from '@/EditSocialProject.vue'
 import AreaSelo from '@/components/AreaSelo.vue'
 import UiButton from '@/components/ui/UiButton.vue'
-import CurvasDeNivel from '@/components/ui/CurvasDeNivel.vue'
+import SerraHorizonte from '@/components/ui/SerraHorizonte.vue'
 import { areaDe } from '@/data/areas'
 import { imagemUrl } from '@/utils/texto'
 import { confirmar } from '@/composables/useConfirm'
@@ -38,13 +38,13 @@ onMounted(async () => {
 })
 
 async function apagar(p: ProjetoApi) {
-  const ok = await confirmar({ titulo: 'Apagar este projeto?', texto: `“${p.name}” sai da lista e do mapa. Essa ação não pode ser desfeita.`, confirmar: 'Apagar', perigo: true })
+  const ok = await confirmar({ titulo: 'Apagar este projeto?', texto: `“${p.name}” sai da lista e do mapa, e não dá para desfazer.`, confirmar: 'Apagar', perigo: true })
   if (!ok) return
   apagando.value = p.id
   try {
     const r = await presenter.DeleteProject(p.id)
-    if (r?.success) { projetos.value = projetos.value.filter(x => x.id !== p.id); toast.ok('Projeto removido com sucesso.') }
-    else toast.erro('Não foi possível remover o projeto. Tente novamente.')
+    if (r?.success) { projetos.value = projetos.value.filter(x => x.id !== p.id); toast.ok('Projeto apagado.') }
+    else toast.erro('Não deu para apagar agora. Tente de novo.')
   } finally { apagando.value = null }
 }
 </script>
@@ -55,11 +55,10 @@ async function apagar(p: ProjetoApi) {
 
     <header class="meus-cab">
       <div>
-        <p class="sobretitulo">Sua conta</p>
-        <h1 class="t-secao">Meus Projetos</h1>
-        <p class="lide">Gerencie e acompanhe os projetos sociais cadastrados</p>
+        <h1 class="t-secao">Meus projetos</h1>
+        <p class="lide">Mude o que quiser, quando quiser. A alteração vale na hora para todo mundo.</p>
       </div>
-      <UiButton v-if="carregando || falhou || projetos.length" to="/createSocialProject" tamanho="g"><PhPlus :size="20" weight="bold" aria-hidden="true" />Criar Novo Projeto</UiButton>
+      <UiButton v-if="carregando || falhou || projetos.length" to="/createSocialProject" tamanho="g"><PhPlus :size="20" weight="bold" aria-hidden="true" />Cadastrar projeto</UiButton>
     </header>
 
     <div v-if="carregando" class="grade" aria-busy="true" aria-label="Carregando seus projetos">
@@ -67,17 +66,17 @@ async function apagar(p: ProjetoApi) {
     </div>
 
     <div v-else-if="falhou" class="folha estado" role="alert">
-      <h2>Não foi possível carregar seus projetos.</h2>
+      <h2>Não conseguimos carregar seus projetos.</h2>
       <p>Confira sua internet e tente de novo.</p>
       <UiButton variante="claro" @click="$router.go(0)">Tentar de novo</UiButton>
     </div>
 
     <div v-else-if="!projetos.length" class="folha estado vazio">
-      <CurvasDeNivel :animado="false" :semente="5" />
+      <SerraHorizonte />
       <PhFolderOpen :size="56" weight="duotone" class="vazio-ic" aria-hidden="true" />
-      <h2>Nenhum projeto cadastrado ainda</h2>
-      <p>Clique em “Criar Novo Projeto” para começar!</p>
-      <UiButton to="/createSocialProject" variante="ipe"><PhPlus :size="20" weight="bold" aria-hidden="true" />Criar Novo Projeto</UiButton>
+      <h2>Você ainda não cadastrou nenhum projeto</h2>
+      <p>São quatro etapas. Dá para corrigir tudo depois.</p>
+      <UiButton to="/createSocialProject" variante="ipe"><PhPlus :size="20" weight="bold" aria-hidden="true" />Cadastrar projeto</UiButton>
     </div>
 
     <ul v-else class="grade" role="list">
@@ -90,7 +89,7 @@ async function apagar(p: ProjetoApi) {
           <div class="meu-selos">
             <AreaSelo v-if="p.activity_area" :area="p.activity_area" />
             <span v-else class="selo">Área não informada</span>
-            <span v-if="p.has_personalized_page" class="selo pagina"><PhLinkSimple :size="14" weight="bold" aria-hidden="true" />Página ativa</span>
+            <span v-if="p.has_personalized_page" class="selo pagina"><PhLinkSimple :size="14" weight="bold" aria-hidden="true" />Tem página própria</span>
           </div>
           <h2 class="meu-nome">{{ p.name }}</h2>
           <div class="meu-acoes">

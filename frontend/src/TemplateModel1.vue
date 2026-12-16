@@ -47,11 +47,11 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
             <h2>Sobre o projeto</h2>
             <blockquote v-if="project.mission" class="t1-missao">{{ project.mission }}</blockquote>
             <p class="t1-desc">{{ project.description }}</p>
-            <div v-if="p.publicos.value.length" class="t1-quem"><b>Quem atendemos</b><ul role="list"><li v-for="t in p.publicos.value" :key="t">{{ t }}</li></ul></div>
+            <div v-if="p.publicos.value.length" class="t1-quem"><b>Para quem é</b><ul role="list"><li v-for="t in p.publicos.value" :key="t">{{ t }}</li></ul></div>
           </div>
           <div class="t1-lado">
             <div class="t1-cartao">
-              <h3>Contato rápido</h3>
+              <h3>Contato</h3>
               <ul role="list">
                 <li v-if="p.tel.value"><a :href="`tel:${p.tel.value}`"><PhPhone :size="22" weight="duotone" aria-hidden="true" /><span class="num">{{ project.phone }}</span></a></li>
                 <li v-if="project.email"><a :href="`mailto:${project.email}`"><PhEnvelopeSimple :size="22" weight="duotone" aria-hidden="true" /><span>{{ project.email }}</span></a></li>
@@ -77,7 +77,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
 
       <section v-if="p.galeria.value.length" class="t1-sec t1-galeria">
         <div class="t1-wrap">
-          <h2>Momentos do projeto</h2>
+          <h2>Fotos</h2>
           <GaleriaProjeto :fotos="p.galeria.value" :nome="project.name" />
         </div>
       </section>
@@ -113,7 +113,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
 <style scoped>
 .t1 { background: var(--papel); color: var(--tinta); min-height: 100dvh; }
 .t1-wrap { width: min(1280px, 100% - 2 * clamp(20px, 4vw, 56px)); margin-inline: auto; }
-.t1-nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 16px; padding: 10px clamp(16px, 3vw, 40px); background: rgba(251, 252, 249, .92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
+.t1-nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 16px; padding: 10px clamp(16px, 3vw, 40px); background: rgba(252, 254, 255, .92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
 .t1-marca { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--f-titulo); font-weight: 700; margin-right: auto; }
 .t1-area { font-weight: 800; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ac-tinta); }
 .t1-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1.5px solid transparent; transition: transform var(--t-1) var(--ease), box-shadow var(--t-2), background var(--t-1); }
@@ -128,7 +128,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
 .t1-hero-in { width: min(1280px, 100% - 2 * clamp(20px, 4vw, 56px)); margin-inline: auto; padding: clamp(60px, 12vw, 160px) 0 clamp(40px, 6vw, 80px); display: grid; gap: 22px; justify-items: start; }
 .t1-selo { padding: 6px 14px; border-radius: 999px; background: var(--ac); color: var(--ac-sobre); font-weight: 800; font-size: .85rem; }
 .t1-hero h1 { font-size: clamp(2.4rem, 1.2rem + 6vw, 6rem); line-height: .98; letter-spacing: -.035em; max-width: 16ch; overflow-wrap: anywhere; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
-.t1-hero-txt { font-size: clamp(1.1rem, 1rem + .6vw, 1.5rem); max-width: 52ch; color: #F1F4EE; overflow-wrap: anywhere; }
+.t1-hero-txt { font-size: clamp(1.1rem, 1rem + .6vw, 1.5rem); max-width: 52ch; color: #EEF4F7; overflow-wrap: anywhere; }
 .t1-hero-acoes { display: flex; gap: 12px; flex-wrap: wrap; }
 .t1-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; }
 .t1-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .16); backdrop-filter: blur(6px); font-weight: 650; font-size: .92rem; border: 1px solid rgba(255, 255, 255, .28); }

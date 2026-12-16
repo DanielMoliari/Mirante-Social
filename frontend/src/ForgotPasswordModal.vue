@@ -18,12 +18,12 @@ const aberto = computed({ get: () => props.modelValue, set: v => emit('update:mo
 const enviando = ref(false)
 
 const f1 = reactive({ email: '' })
-const v1 = useForm(f1, { email: [obrigatorio('E-mail é obrigatório'), email('E-mail inválido')] })
+const v1 = useForm(f1, { email: [obrigatorio('Digite seu e-mail'), email('Digite um e-mail válido')] })
 
 const f2 = reactive({ email: '', code: '', password: '', confirmPassword: '' })
 const v2 = useForm(f2, {
-  code: [obrigatorio('Código obrigatório')],
-  password: [obrigatorio('Nova senha obrigatória'), minimo(6, 'A senha deve ter pelo menos 6 caracteres')],
+  code: [obrigatorio('Digite o código')],
+  password: [obrigatorio('Crie uma senha nova'), minimo(6, 'Use pelo menos 6 caracteres')],
   confirmPassword: [obrigatorio('Confirme a nova senha'), (v, f) => (v !== f.password ? 'As senhas não conferem' : null)],
 })
 
@@ -38,9 +38,9 @@ async function pedirCodigo() {
   enviando.value = true
   try {
     const r = await presenter.sendPasswordResetEmail(f1.email.trim())
-    if (r?.success) { f2.email = f1.email.trim(); passo.value = 'reset'; toast.ok('Código enviado! Verifique sua caixa de entrada.') }
-    else toast.erro('Não encontramos esse e-mail. Verifique e tente novamente.')
-  } catch { toast.erro('Ocorreu um erro ao enviar o código. Tente novamente em instantes.') }
+    if (r?.success) { f2.email = f1.email.trim(); passo.value = 'reset'; toast.ok('Código enviado. Olhe sua caixa de entrada.') }
+    else toast.erro('Não encontramos esse e-mail. Confira e tente de novo.')
+  } catch { toast.erro('Não deu para enviar o código. Tente de novo daqui a pouco.') }
   finally { enviando.value = false }
 }
 
@@ -49,9 +49,9 @@ async function trocarSenha() {
   enviando.value = true
   try {
     const r = await presenter.resetPassword(f2.email, f2.code.trim(), f2.password)
-    if (r?.success) { toast.ok('Senha alterada com sucesso! Já pode fazer login.'); aberto.value = false }
-    else toast.erro('Código inválido ou expirado. Solicite um novo código.')
-  } catch { toast.erro('Ocorreu um erro ao alterar a senha. Tente novamente em instantes.') }
+    if (r?.success) { toast.ok('Senha trocada. Já pode entrar.'); aberto.value = false }
+    else toast.erro('Esse código não vale mais. Peça outro.')
+  } catch { toast.erro('Não deu para trocar a senha. Tente de novo daqui a pouco.') }
   finally { enviando.value = false }
 }
 </script>
