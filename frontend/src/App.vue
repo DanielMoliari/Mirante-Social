@@ -19,7 +19,8 @@ const semBarra = computed(() => soConteudo.value || !!route.meta.foco)
   <main id="conteudo" tabindex="-1">
     <RouterView v-slot="{ Component, route: r }">
       <Transition name="pag" mode="out-in">
-        <component :is="Component" :key="r.path" />
+        <!-- A animação só aceita um elemento. Este invólucro garante isso mesmo quando a página tem mais de um na raiz. -->
+        <div :key="r.path" class="pag"><component :is="Component" /></div>
       </Transition>
     </RouterView>
   </main>

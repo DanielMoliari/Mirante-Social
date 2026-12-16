@@ -1,0 +1,135 @@
+// Navegação de verdade: abre a Início uma vez e depois só clica, como uma pessoa. Nunca usa goto para trocar de tela.
+// Uso: node docs/redesign/navegacao.mjs [--base URL] [--motor chrome|webkit] [--celular]
+// Login de exemplo nas variáveis MIRANTE_PREVIEW_DEMO_EMAIL e MIRANTE_PREVIEW_DEMO_SENHA.
+import { createRequire } from 'node:module'
+import { homedir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+const { chromium, webkit } = createRequire(homedir() + '/Apex/package.json')('playwright')
+const aqui = dirname(fileURLToPath(import.meta.url))
+const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > -1 ? process.argv[i + 1] : d }
+const BASE = arg('base', 'http://127.0.0.1:47812'), motor = arg('motor', 'chrome'), celular = process.argv.includes('--celular'), fotos = arg('fotos', '')
+const FOTO = join(aqui, '../../frontend/public/og.png')
+let falhas = 0
+const ok = (nome, cond, extra = '') => { if (!cond) falhas++; console.log((cond ? 'OK     ' : 'FALHOU ') + nome + (extra ? ' | ' + extra : '')) }
+
+const b = motor === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chrome' })
+const ctx = await b.newContext({ viewport: celular ? { width: 390, height: 844 } : { width: 1440, height: 900 }, hasTouch: celular, locale: 'pt-BR' })
+const p = await ctx.newPage()
+p.setDefaultTimeout(8000)
+const erros = []
+p.on('console', m => { if (m.type() === 'error') erros.push(m.text().slice(0, 200)) })
+p.on('pageerror', e => erros.push('pageerror: ' + e.message.slice(0, 200)))
+const foto = async n => { if (fotos) await p.screenshot({ path: join(fotos, `${motor}${celular ? '-cel' : ''}-${n}.png`) }) }
+
+const TITULOS = { '/': /Os projetos sociais/, '/map': /Projetos Sociais/, '/about': /O que é o Mirante/, '/login': /Bem-vindo de volta/, '/mySocialProjects': /Meus Projetos/, '/createSocialProject': /Cadastr/i }
+async function chegou(caminho, nome) {
+  try {
+    await p.waitForFunction(([c, re]) => {
+      const t = document.querySelector('#conteudo h1')
+      const pag = document.querySelector('#conteudo > .pag')
+      return location.pathname === c && t && new RegExp(re, 'i').test(t.textContent.replace(/\s+/g, ' ')) && pag.offsetHeight > 200 && getComputedStyle(pag).opacity === '1'
+    }, [caminho, TITULOS[caminho].source], { timeout: 12000 })
+    ok(nome, true)
+  } catch { ok(nome, false, 'ficou em ' + p.url() + ', título: ' + await p.evaluate(() => document.querySelector('#conteudo h1')?.textContent ?? 'TELA EM BRANCO')) }
+}
+// No celular, a barra de baixo; o Entrar só existe no cabeçalho.
+const menu = h => p.locator(celular ? `nav.baixo a[href="${h}"]:visible, header a[href="${h}"]:visible` : `header a[href="${h}"]:visible`).first()
+
+try {
+  await p.goto(BASE + '/'); await chegou('/', 'abre a Início')
+  // 1. Todo par de telas, sem login
+  const telas = ['/', '/map', '/about', '/login']
+  for (const de of telas) for (const para of telas) {
+    if (de === para) continue
+    if (new URL(p.url()).pathname !== de) { await menu(de).click(); await p.waitForURL(BASE + de); await p.waitForTimeout(350) }
+    await menu(para).click(); await chegou(para, `${de} → ${para}`)
+  }
+  // 2. Botões grandes da Início, voltar e avançar do navegador
+  await menu('/').click(); await chegou('/', 'volta à Início')
+  await p.getByRole('link', { name: 'Ver o mapa' }).click(); await chegou('/map', 'botão "Ver o mapa"')
+  await p.goBack(); await chegou('/', 'voltar do navegador')
+  await p.goForward(); await chegou('/map', 'avançar do navegador')
+  // 3. Cliques em sequência, sem esperar
+  for (const h of ['/', '/map', '/about', '/map', '/', '/map', '/about']) { await menu(h).click(); await p.waitForTimeout(40) }
+  await chegou('/about', 'cliques rápidos em sequência')
+  // 4. Mapa
+  await menu('/map').click(); await chegou('/map', 'abre o mapa')
+  await p.locator('.leaflet-marker-icon').first().waitFor()
+  await p.waitForTimeout(1200)
+  ok('mapa com pinos e ruas carregadas', await p.locator('.leaflet-tile-loaded').count() > 3, await p.locator('.leaflet-marker-icon').count() + ' pinos')
+  await foto('mapa')
+  const abrirLista = async () => { if (celular) { await p.locator('.alca').click(); await p.waitForTimeout(500) } }
+  await abrirLista()
+  const total = await p.locator('.lista .item').count()
+  await p.locator('#busca-mapa').fill((await p.locator('.lista .item b').first().innerText()).slice(0, 12)); await p.waitForTimeout(200)
+  const menos = await p.locator('.lista .item').count()
+  ok('busca do mapa filtra', menos > 0 && menos < total, `${total} → ${menos}`)
+  await p.locator('#busca-mapa').fill('')
+  await p.locator('.chips .chip').nth(1).click(); await p.waitForTimeout(200)
+  ok('filtro por área mexe na lista e nos pinos', await p.locator('.lista .item').count() === await p.locator('.leaflet-marker-icon').count())
+  await p.locator('.chips .chip').first().click()
+  await p.locator('.lista .item').first().click()
+  await p.locator('.leaflet-popup .pop').waitFor(); await p.waitForTimeout(700)
+  ok('clicar na lista abre o balão do projeto', true); await foto('balao')
+  await p.locator('.leaflet-popup button', { hasText: 'Ver detalhes' }).click()
+  await p.getByRole('dialog').waitFor(); ok('"Ver detalhes" abre a janela', true)
+  for (const aba of [/Localização/, /Contato/]) await p.getByRole('tab', { name: aba }).click()
+  await p.keyboard.press('Escape'); await p.getByRole('dialog').waitFor({ state: 'detached' }); ok('janela fecha', true)
+  await p.getByRole('button', { name: 'Calor' }).click(); await p.waitForTimeout(400)
+  const manchas = await p.evaluate(() => {
+    const c = document.querySelector('canvas.camada-calor'); if (!c || c.getBoundingClientRect().width < 100) return 0
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0
+    for (let i = 3; i < d.length; i += 4) if (d[i]) n++
+    return n
+  })
+  ok('manchas de calor visíveis', manchas > 1000, manchas + ' px')
+  ok('modo calor', await p.getByText('Concentração de projetos').isVisible() && await p.locator('.leaflet-marker-icon').count() === 0)
+  await p.getByRole('button', { name: 'Pins' }).click()
+  // 5. Cadastrar sem login → login → volta ao formulário
+  await menu('/').click(); await chegou('/', 'do mapa para a Início')
+  await p.getByRole('link', { name: 'Cadastrar meu projeto' }).first().click(); await chegou('/login', 'Cadastrar sem login pede para entrar')
+  await p.getByPlaceholder(/e-mail/i).first().fill(process.env.MIRANTE_PREVIEW_DEMO_EMAIL)
+  await p.getByPlaceholder(/senha/i).first().fill(process.env.MIRANTE_PREVIEW_DEMO_SENHA)
+  await p.getByRole('button', { name: /^Entrar$/ }).last().click()
+  await chegou('/createSocialProject', 'depois de entrar, cai no cadastro'); await foto('cadastro-1')
+  // 6. Cadastro inteiro
+  const nome = 'Teste de navegação ' + Date.now() % 100000
+  const prox = () => p.getByRole('button', { name: /Próxima etapa/ }).first().click()
+  await p.getByPlaceholder(/Como o projeto/i).fill(nome)
+  await p.getByPlaceholder(/Conte sobre o projeto/i).fill('Criado pelo teste de navegação, apagado no fim.')
+  await p.locator('input[type=file]').first().setInputFiles(FOTO); await prox()
+  await p.getByPlaceholder('00000-000').fill('28600-000')
+  await p.getByPlaceholder(/Rua e número/i).fill('Rua do Teste, 10')
+  await p.getByPlaceholder(/^Cidade/).fill('Nova Friburgo'); await p.getByPlaceholder('RJ').fill('RJ'); await p.waitForTimeout(600); await foto('cadastro-2'); await prox()
+  await p.getByPlaceholder(/99999-0000/).fill('(22) 99999-0000')
+  await p.getByRole('button', { name: /^Educação$/ }).first().click(); await p.getByRole('button', { name: /^Crianças$/ }).first().click(); await foto('cadastro-3'); await prox()
+  await p.getByText(/Deseja uma página pública/i).first().click(); await p.waitForTimeout(500); await foto('cadastro-4')
+  await p.getByRole('button', { name: /Salvar Projeto/ }).click()
+  await chegou('/mySocialProjects', 'salvar leva a Meus Projetos')
+  await p.getByText(nome).first().waitFor(); ok('projeto novo aparece na lista', true); await foto('meus')
+  // 7. Logado, pelo menu
+  for (const h of ['/map', '/createSocialProject', '/', '/mySocialProjects', '/about', '/mySocialProjects']) {
+    if (await menu(h).count()) { await menu(h).click(); await chegou(h, 'logado → ' + h) }
+    else { await p.goBack(); await p.waitForTimeout(500); await menu(h).click(); await chegou(h, 'logado (voltando) → ' + h) }
+  }
+  // 8. Página pública e volta
+  const cartao = p.locator('article, li').filter({ hasText: nome }).last()
+  const link = cartao.getByRole('link', { name: /Ver página/ })
+  const [nova] = await Promise.all([ctx.waitForEvent('page', { timeout: 3000 }).catch(() => null), link.click()])
+  const q = nova ?? p
+  await q.getByRole('heading', { level: 1, name: new RegExp(nome) }).waitFor(); ok('página pública do projeto abre', true)
+  if (nova) await nova.close(); else { await p.goBack(); await chegou('/mySocialProjects', 'voltar da página pública') }
+  // 9. Editar e apagar só o projeto deste teste
+  await cartao.getByRole('button', { name: /Editar/ }).click(); await p.getByRole('dialog').getByLabel(/^Nome/).first().waitFor(); ok('editar abre', true)
+  await p.keyboard.press('Escape'); await p.getByRole('dialog').waitFor({ state: 'detached' })
+  await cartao.getByRole('button', { name: /Apagar/ }).click()
+  await p.getByRole('dialog').getByRole('button', { name: /Apagar/ }).click()
+  await p.getByRole('heading', { name: nome }).waitFor({ state: 'detached' }); ok('apagar remove o projeto do teste', true)
+  // 10. Sair
+  await p.locator('header .usuario').click(); await p.getByRole('menuitem', { name: /Sair/ }).click()
+  await chegou('/login', 'sair leva ao login'); await menu('/').click(); await chegou('/', 'termina na Início')
+} catch (e) { ok('interrompido', false, e.message.split('\n').slice(0, 5).join(' ') + ' em ' + p.url()); await foto('falha') }
+ok('zero erros de console', !erros.length, erros.slice(0, 4).join(' || '))
+console.log(falhas ? `\n${falhas} falha(s)` : '\ntudo certo')
+await b.close(); process.exit(falhas ? 1 : 0)

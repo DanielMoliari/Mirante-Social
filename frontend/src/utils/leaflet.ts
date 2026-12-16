@@ -11,6 +11,13 @@ export function carregarLeaflet(): Promise<typeof Leaflet> {
   return promessa
 }
 
+/** Remove o mapa sem deixar a animação de zoom em andamento disparar depois, quando ele já não existe. */
+export function encerrarMapa(mapa: Leaflet.Map | null) {
+  if (!mapa) return
+  ;(mapa as unknown as { _animatingZoom: boolean })._animatingZoom = false
+  mapa.remove()
+}
+
 export const TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 export const ATRIBUICAO = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
 

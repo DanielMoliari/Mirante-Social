@@ -8,7 +8,7 @@ import AreaSelo from '@/components/AreaSelo.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import { AREAS, TODAS, areaDe, CENTRO } from '@/data/areas'
 import { normalizar, listaDePublicos, imagemUrl, zapLink, rotaLink } from '@/utils/texto'
-import { carregarLeaflet, coordenadasDe, TILES, ATRIBUICAO } from '@/utils/leaflet'
+import { carregarLeaflet, encerrarMapa, coordenadasDe, TILES, ATRIBUICAO } from '@/utils/leaflet'
 import { criarPin } from '@/utils/pin'
 import { criarCamadaCalor } from '@/utils/calor'
 
@@ -93,11 +93,14 @@ function aplicar() {
 }
 watch([busca, area, modo], aplicar)
 
-function selecionar(p: ProjetoApi, abrirPopup = true) {
+function marcarSelecionado(p: ProjetoApi) {
   const anterior = selecionadoId.value
   selecionadoId.value = p.id
   if (anterior != null && anterior !== p.id) marcadores.get(anterior)?.setIcon(iconeDe(projetos.value.find(x => x.id === anterior) ?? ({} as ProjetoApi), false))
   marcadores.get(p.id)?.setIcon(iconeDe(p, true))
+}
+function selecionar(p: ProjetoApi, abrirPopup = true) {
+  marcarSelecionado(p)
   if (!mapa) return
   if (modo.value !== 'pins') modo.value = 'pins'
   const c = coordenadasDe(p, CENTRO)
@@ -110,6 +113,7 @@ const detalhes = ref(false)
 const projetoAberto = ref<ProjetoApi | null>(null)
 function abrirDetalhes(p: ProjetoApi) { projetoAberto.value = p; detalhes.value = true }
 
+let saiu = false // a pessoa pode trocar de tela antes de o mapa terminar de carregar
 onMounted(async () => {
   try {
     const r = await new PresenterSocialProject().GetAllProjects()
@@ -120,6 +124,7 @@ onMounted(async () => {
   await nextTick()
 
   L = await carregarLeaflet()
+  if (saiu) return
   mapa = L.map('map-container', { zoomControl: false, attributionControl: true }).setView(CENTRO, 13)
   L.tileLayer(TILES, { attribution: ATRIBUICAO, maxZoom: 19 }).addTo(mapa)
   L.control.zoom({ position: 'bottomright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(mapa)
@@ -127,7 +132,7 @@ onMounted(async () => {
   for (const p of projetos.value) {
     const m = L.marker(coordenadasDe(p, CENTRO), { icon: iconeDe(p, false), title: p.name, keyboard: true })
       .bindPopup(montarPopup(p), { maxWidth: 300, minWidth: 280, autoPanPadding: [24, 80] })
-    m.on('click', () => { selecionadoId.value = p.id })
+    m.on('click', () => marcarSelecionado(p))
     marcadores.set(p.id, m)
   }
   calor = new (criarCamadaCalor(L))(pontos.value)
@@ -140,7 +145,7 @@ onMounted(async () => {
   setTimeout(() => mapa?.invalidateSize(), 200)
 })
 
-onUnmounted(() => { mapa?.remove(); mapa = null; marcadores.clear() })
+onUnmounted(() => { saiu = true; encerrarMapa(mapa); mapa = null; marcadores.clear() })
 </script>
 
 <template>
@@ -232,7 +237,7 @@ onUnmounted(() => { mapa?.remove(); mapa = null; marcadores.clear() })
 .item-txt b { overflow-wrap: anywhere; line-height: 1.2; }
 .item-txt small { display: inline-flex; gap: 4px; align-items: center; color: var(--tinta-2); font-weight: 600; }
 .item-seta { color: var(--tinta-2); flex: none; transition: transform var(--t-2) var(--ease); } .item:hover .item-seta { transform: translateX(3px); }
-.mapa-area { position: relative; min-height: 0; }
+.mapa-area { position: relative; min-height: 0; isolation: isolate; }
 #map-container { position: absolute; inset: 0; }
 .modos { position: absolute; z-index: 500; top: 16px; left: 50%; transform: translateX(-50%); display: flex; padding: 4px; gap: 4px; background: var(--papel); border-radius: 999px; box-shadow: var(--sombra-2); border: 1px solid var(--linha); }
 .modos button { min-height: 44px; padding: 0 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--tinta-2); transition: background var(--t-1), color var(--t-1); }
@@ -246,7 +251,8 @@ onUnmounted(() => { mapa?.remove(); mapa = null; marcadores.clear() })
 @media (max-width: 859px) {
   .mapa-pg { display: block; position: relative; height: calc(100dvh - var(--cab) - var(--nav-baixo)); }
   .mapa-area { position: absolute; inset: 0; }
-  .modos { top: 12px; }
+  .modos { top: 12px; width: max-content; }
+  #map-container :deep(.leaflet-bottom) { bottom: 62px; }
   .painel { position: absolute; z-index: 600; left: 0; right: 0; bottom: 0; border: 0; border-radius: var(--r-xl) var(--r-xl) 0 0; box-shadow: 0 -12px 40px -16px rgba(8, 28, 24, .5); max-height: 74%; transition: transform var(--t-3) var(--ease); transform: translateY(calc(100% - 62px)); }
   .painel.aberta { transform: none; height: 74%; }
   .alca { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0 0; min-height: 62px; width: 100%; flex: none; }
@@ -262,7 +268,10 @@ onUnmounted(() => { mapa?.remove(); mapa = null; marcadores.clear() })
 </style>
 
 <style>
-/* popup do mapa */
+/* popup do mapa (o seletor longo vence o CSS do Leaflet) */
+.leaflet-container .pop p.pop-desc { margin: 0; }
+.leaflet-container .pop a.btn { color: var(--serra); }
+.leaflet-container .leaflet-popup a.leaflet-popup-close-button { top: 8px; right: 8px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--papel); color: var(--serra); font-size: 22px; line-height: 1; box-shadow: var(--sombra-1); }
 .pop { width: 290px; font-family: var(--f-texto); }
 .pop-foto { height: 128px; overflow: hidden; } .pop-foto img { width: 100%; height: 100%; object-fit: cover; }
 .pop-corpo { padding: 14px 16px 16px; display: grid; gap: 8px; justify-items: start; }

@@ -16,6 +16,7 @@ export function criarCamadaCalor(L: any) {
       this._mapa = mapa
       this._cv = L.DomUtil.create('canvas', 'camada-calor')
       this._cv.style.pointerEvents = 'none'
+      this._cv.style.maxWidth = 'none' // o painel do Leaflet tem largura zero: o max-width geral do site sumia com a camada
       mapa.getPanes().overlayPane.appendChild(this._cv)
       mapa.on('moveend zoomend resize', this._desenhar, this)
       this._desenhar()
@@ -23,11 +24,13 @@ export function criarCamadaCalor(L: any) {
     onRemove(this: any, mapa: any) {
       mapa.getPanes().overlayPane.removeChild(this._cv)
       mapa.off('moveend zoomend resize', this._desenhar, this)
+      this._mapa = null
     },
     setLatLngs(this: any, pontos: Array<[number, number]>) { this._pontos = pontos; if (this._mapa) this._desenhar() },
     _desenhar(this: any) {
       const m = this._mapa, tam = m.getSize(), cv = this._cv as HTMLCanvasElement
       cv.width = tam.x; cv.height = tam.y
+      cv.style.width = tam.x + 'px'; cv.style.height = tam.y + 'px'
       L.DomUtil.setPosition(cv, m.containerPointToLayerPoint([0, 0]))
       const cx = cv.getContext('2d')!
       const r = this._raio

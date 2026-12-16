@@ -5,9 +5,9 @@ import { useAuth } from '@/stores/auth'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior(to, _from, salvo) {
-    if (salvo) return salvo
+    if (salvo) return { ...salvo, behavior: 'instant' }
     if (to.hash) return { el: to.hash, behavior: 'smooth', top: 80 }
-    return { top: 0 }
+    return { top: 0, behavior: 'instant' }
   },
   routes: [
     { path: '/', name: 'home', component: HomePage, meta: { titulo: 'Projetos sociais de Nova Friburgo' } },
@@ -31,7 +31,18 @@ router.beforeEach(async (to) => {
   return true
 })
 
-router.afterEach((to) => {
+// Aba aberta durante uma publicação pede blocos que já não existem: recarrega uma vez, direto no destino.
+const CHAVE_RECARGA = 'mirante:recarga'
+router.onError((erro, to) => {
+  if (!/dynamically imported module|Importing a module script failed|error loading dynamically|preload CSS/i.test(String(erro?.message))) return
+  if (sessionStorage.getItem(CHAVE_RECARGA) === to.fullPath) return
+  sessionStorage.setItem(CHAVE_RECARGA, to.fullPath)
+  window.location.assign(to.fullPath)
+})
+
+router.afterEach((to, _from, falha) => {
+  if (falha) return
+  sessionStorage.removeItem(CHAVE_RECARGA)
   const t = to.meta.titulo as string | undefined
   if (to.name !== 'personalized-page') document.title = t ? `${t} · Mirante Social` : 'Mirante Social'
 })

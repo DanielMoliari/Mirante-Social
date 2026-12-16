@@ -62,3 +62,6 @@ ul[role=list], ol[role=list] { list-style: none; padding: 0; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0ms !important; }
   .rev { opacity: 1; transform: none; }
 }
+
+/* Ícone nunca encolhe quando falta espaço ao lado do texto. */
+svg { flex-shrink: 0; }

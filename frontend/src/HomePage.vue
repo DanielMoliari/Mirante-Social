@@ -53,8 +53,9 @@ const pontos = computed(() => {
   if (!com.length) return []
   const lats = com.map(p => Number(p.lat)), lngs = com.map(p => Number(p.lng))
   const [a, b] = [Math.min(...lats), Math.max(...lats)], [c, d] = [Math.min(...lngs), Math.max(...lngs)]
-  const mx = (v: number, lo: number, hi: number) => (hi - lo < 1e-6 ? 0.5 : 0.14 + 0.72 * (v - lo) / (hi - lo))
-  return com.map(p => ({ p, x: mx(Number(p.lng), c, d), y: 1 - mx(Number(p.lat), a, b) }))
+  const frac = (v: number, lo: number, hi: number) => (hi - lo < 1e-6 ? 0.5 : (v - lo) / (hi - lo))
+  // A faixa de baixo da carta fica livre para a legenda: nenhum ponto cai sobre o texto.
+  return com.map(p => ({ p, x: 0.14 + 0.72 * frac(Number(p.lng), c, d), y: 0.72 - 0.56 * frac(Number(p.lat), a, b) }))
 })
 const picos = computed<Array<[number, number, number]>>(() => pontos.value.map(q => [q.x, q.y, 0.85]))
 
