@@ -330,7 +330,7 @@ async function salvar() {
 .passos::before { bottom: 24px; background: var(--linha-forte); }
 .passos::after { height: calc((100% - 48px) * var(--p)); background: var(--ipe); transition: height var(--t-3) var(--ease); }
 .passo { position: relative; display: flex; gap: 14px; align-items: center; padding: 10px 0; z-index: 1; }
-.passo-ponto { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 800; background: var(--bruma); border: 2px solid var(--linha-forte); color: var(--tinta-2); transition: all var(--t-2) var(--ease); }
+.passo-ponto { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 800; background: var(--bruma); border: 2px solid var(--linha-forte); color: var(--tinta-2); transition: background-color var(--t-2), border-color var(--t-2), color var(--t-2), transform var(--t-2); }
 .passo.ativo .passo-ponto { background: var(--serra); border-color: var(--serra); color: var(--ipe); transform: scale(1.1); }
 .passo.feito .passo-ponto { background: var(--ipe); border-color: var(--ipe); color: var(--serra); }
 .passo-txt { display: grid; } .passo-txt b { font-weight: 800; } .passo-txt small { color: var(--tinta-2); font-size: .9rem; }

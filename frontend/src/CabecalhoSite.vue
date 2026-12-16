@@ -85,7 +85,7 @@ async function sair() {
 .cab { position: sticky; top: 0; z-index: 1000; background: rgba(241, 244, 238, .9); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); transition: box-shadow var(--t-2), border-color var(--t-2); border-bottom: 1px solid transparent; }
 .cab.rolou { border-bottom-color: var(--linha); box-shadow: 0 10px 30px -22px rgba(14, 42, 37, .6); }
 .cab-in { width: var(--largura); margin-inline: auto; height: var(--cab); display: flex; align-items: center; gap: 24px; }
-.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; border-radius: 12px; }
+.marca { display: flex; align-items: center; min-height: 44px; gap: 12px; text-decoration: none; flex: none; border-radius: 12px; }
 .marca-nome { font-family: var(--f-titulo); font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
 .marca-nome b { font-weight: 800; color: var(--mata); }
 .marca :deep(svg) { transition: transform var(--t-3) var(--ease); }

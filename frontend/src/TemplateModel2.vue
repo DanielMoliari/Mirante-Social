@@ -40,7 +40,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
       </div>
     </header>
 
-    <main class="t2-wrap t2-corpo">
+    <div class="t2-wrap t2-corpo">
       <div class="t2-col">
         <section class="t2-card"><h2><span class="barra"></span>Sobre o Projeto</h2><p class="desc">{{ project.description }}</p>
           <div v-if="p.publicos.value.length" class="t2-quem"><b>Atende:</b><ul role="list"><li v-for="t in p.publicos.value" :key="t">{{ t }}</li></ul></div>
@@ -50,7 +50,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
         <section v-if="p.galeria.value.length" class="t2-card"><h2><span class="barra"></span>Galeria de Fotos</h2><GaleriaProjeto :fotos="p.galeria.value" :nome="project.name" /></section>
       </div>
 
-      <aside class="t2-col t2-lado">
+      <div class="t2-col t2-lado">
         <section id="contato" class="t2-card t2-contato">
           <h2 class="t2-card-topo">Contato</h2>
           <ul role="list">
@@ -81,8 +81,8 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
           <component :is="areaDe(project.area).icone" :size="36" weight="duotone" aria-hidden="true" />
           <div><small>Área de atuação</small><b>{{ project.area }}</b></div>
         </section>
-      </aside>
-    </main>
+      </div>
+    </div>
 
     <section v-if="p.zap.value || p.rota.value" class="t2-barra">
       <div class="t2-wrap t2-barra-in">
@@ -110,7 +110,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
 .t2-cab-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .t2-cab-fundo { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 20, 18, .4), rgba(8, 20, 18, .85)); }
 .t2-nav { display: flex; justify-content: space-between; align-items: center; padding-block: 16px; }
-.t2-marca { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-family: var(--f-titulo); font-weight: 700; }
+.t2-marca { min-height: 44px; display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-family: var(--f-titulo); font-weight: 700; }
 .t2-cab-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; padding-block: clamp(48px, 9vw, 120px) clamp(36px, 5vw, 64px); }
 .t2-cab-txt { display: grid; gap: 18px; justify-items: start; max-width: 62ch; }
 .t2-selo { padding: 6px 14px; border-radius: 999px; background: var(--ac); color: var(--ac-sobre); font-weight: 800; font-size: .85rem; }
@@ -135,7 +135,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
 .t2-mapa-card { width: 100%; justify-items: stretch; } .t2-mapa { height: 240px; border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--linha); }
 address { font-style: normal; display: grid; gap: 6px; } address p { display: flex; gap: 8px; align-items: flex-start; overflow-wrap: anywhere; } address svg { color: var(--ac-tinta); margin-top: 3px; flex: none; }
 .horas { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-m); background: var(--ac-palido); font-weight: 600; overflow-wrap: anywhere; } .horas svg { color: var(--ac-tinta); flex: none; }
-.t2-area { background: var(--ac); color: var(--ac-sobre); border-color: transparent; grid-auto-flow: column; justify-content: start; align-items: center; gap: 16px; } .t2-area small { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .85; } .t2-area b { font-family: var(--f-titulo); font-size: 1.4rem; }
+.t2-area { background: var(--ac); color: var(--ac-sobre); border-color: transparent; grid-auto-flow: column; justify-content: start; align-items: center; gap: 16px; } .t2-area small { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; } .t2-area b { font-family: var(--f-titulo); font-size: 1.4rem; }
 .t2-barra { background: var(--ac-escuro); color: #fff; padding-block: clamp(28px, 5vw, 56px); } .t2-barra-in { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; } .t2-barra h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); margin-bottom: 6px; } .t2-barra p { color: rgba(255, 255, 255, .85); } .t2-barra-acoes { display: flex; gap: 12px; flex-wrap: wrap; }
 .t2-rod { background: var(--ac-escuro); color: rgba(255, 255, 255, .85); border-top: 1px solid rgba(255, 255, 255, .15); padding-block: 22px; font-size: .95rem; } .t2-rod-in { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .t2-rod a { color: #fff; font-weight: 700; }
 @media (max-width: 899px) { .t2-corpo { grid-template-columns: minmax(0, 1fr); } .t2-lado { position: static; } .t2-cab-in { grid-template-columns: minmax(0, 1fr); } .t2-cab-acoes .t2-btn { width: 100%; } }

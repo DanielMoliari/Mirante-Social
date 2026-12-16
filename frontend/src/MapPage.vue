@@ -219,7 +219,7 @@ onUnmounted(() => { mapa?.remove(); mapa = null; marcadores.clear() })
 .painel-conta { color: var(--tinta-2); font-weight: 650; }
 .busca { position: relative; } .busca svg { position: absolute; left: 14px; top: 14px; color: var(--tinta-2); z-index: 1; pointer-events: none; } .busca .input { padding-left: 44px; border-radius: 999px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips .chip { min-height: 40px; padding: 0 .85em; font-size: .88rem; }
+.chips .chip { min-height: 44px; padding: 0 .85em; font-size: .88rem; }
 .lista { list-style: none; padding: 0 0 20px; margin: 4px -8px 0; display: grid; gap: 4px; overflow-y: auto; min-height: 0; flex: 1; overscroll-behavior: contain; align-content: start; }
 .lista-vaz { display: grid; gap: 10px; padding: 8px 0 20px; align-content: start; }
 .lista-vaz.txt { justify-items: start; padding: 24px 4px; color: var(--tinta-2); } .lista-vaz.txt b { color: var(--serra); font-size: 1.1rem; }
@@ -256,7 +256,7 @@ onUnmounted(() => { mapa?.remove(); mapa = null; marcadores.clear() })
   .painel-cab { display: none; }
   .painel-corpo { padding: 0 16px 0; }
   .legenda-calor { bottom: 80px; left: 12px; }
-  .mapa-vazio { bottom: 90px; }
+  .mapa-vazio { bottom: auto; top: 84px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; padding-bottom: 2px; }
 }
 </style>

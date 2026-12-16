@@ -59,7 +59,7 @@ async function apagar(p: ProjetoApi) {
         <h1 class="t-secao">Meus Projetos</h1>
         <p class="lide">Gerencie e acompanhe os projetos sociais cadastrados</p>
       </div>
-      <UiButton to="/createSocialProject" tamanho="g"><PhPlus :size="20" weight="bold" aria-hidden="true" />Criar Novo Projeto</UiButton>
+      <UiButton v-if="carregando || falhou || projetos.length" to="/createSocialProject" tamanho="g"><PhPlus :size="20" weight="bold" aria-hidden="true" />Criar Novo Projeto</UiButton>
     </header>
 
     <div v-if="carregando" class="grade" aria-busy="true" aria-label="Carregando seus projetos">

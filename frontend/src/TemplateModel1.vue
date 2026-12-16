@@ -40,17 +40,16 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
       <a href="#sobre" class="t1-desce" aria-label="Ir para a seção sobre o projeto"><PhArrowDown :size="22" weight="bold" aria-hidden="true" /></a>
     </header>
 
-    <main>
+    <div class="t1-principal">
       <section id="sobre" class="t1-sec t1-sobre">
         <div class="t1-wrap t1-grade">
           <div class="t1-txt">
-            <p class="t1-eyebrow">Sobre o projeto</p>
-            <h2>Conheça nossa missão</h2>
+            <h2>Sobre o projeto</h2>
             <blockquote v-if="project.mission" class="t1-missao">{{ project.mission }}</blockquote>
             <p class="t1-desc">{{ project.description }}</p>
             <div v-if="p.publicos.value.length" class="t1-quem"><b>Quem atendemos</b><ul role="list"><li v-for="t in p.publicos.value" :key="t">{{ t }}</li></ul></div>
           </div>
-          <aside class="t1-lado">
+          <div class="t1-lado">
             <div class="t1-cartao">
               <h3>Contato rápido</h3>
               <ul role="list">
@@ -66,19 +65,18 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
             <div v-if="p.endereco.value || p.cidade.value" class="t1-local">
               <div v-if="p.temCoord.value" class="t1-mapa"><MapaLocal :lat="project.lat!" :lng="project.lng!" :area="project.area" :rotulo="`Mapa com a localização de ${project.name}`" /></div>
               <div class="t1-local-txt">
-                <p class="t1-eyebrow">Localização</p>
+                <h3 class="t1-sub">Localização</h3>
                 <p v-if="p.endereco.value">{{ p.endereco.value }}</p>
                 <p v-if="p.cidade.value">{{ p.cidade.value }}<template v-if="project.zip"> · CEP <span class="num">{{ project.zip }}</span></template></p>
                 <a v-if="p.rota.value" :href="p.rota.value" target="_blank" rel="noopener noreferrer" class="t1-lk">Ver no mapa<PhArrowUpRight :size="16" weight="bold" aria-hidden="true" /></a>
               </div>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
 
       <section v-if="p.galeria.value.length" class="t1-sec t1-galeria">
         <div class="t1-wrap">
-          <p class="t1-eyebrow">Galeria de fotos</p>
           <h2>Momentos do projeto</h2>
           <GaleriaProjeto :fotos="p.galeria.value" :nome="project.name" />
         </div>
@@ -87,7 +85,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
       <section v-if="project.needs" class="t1-sec t1-ajuda">
         <div class="t1-wrap t1-ajuda-in">
           <span class="t1-ajuda-ic"><PhHandHeart :size="48" weight="duotone" aria-hidden="true" /></span>
-          <div><p class="t1-eyebrow">Como ajudar</p><h2>Precisamos de você</h2><p class="t1-desc">{{ project.needs }}</p></div>
+          <div><h2>Como ajudar</h2><p class="t1-desc">{{ project.needs }}</p></div>
           <a v-if="p.zap.value" :href="p.zap.value" target="_blank" rel="noopener noreferrer" class="t1-btn t1-btn-ac g">Entrar em contato</a>
         </div>
       </section>
@@ -101,7 +99,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
           </div>
         </div>
       </section>
-    </main>
+    </div>
 
     <footer class="t1-rod">
       <div class="t1-wrap t1-rod-in">
@@ -116,7 +114,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
 .t1 { background: var(--papel); color: var(--tinta); min-height: 100dvh; }
 .t1-wrap { width: min(1280px, 100% - 2 * clamp(20px, 4vw, 56px)); margin-inline: auto; }
 .t1-nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 16px; padding: 10px clamp(16px, 3vw, 40px); background: rgba(251, 252, 249, .92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
-.t1-marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--f-titulo); font-weight: 700; margin-right: auto; }
+.t1-marca { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--f-titulo); font-weight: 700; margin-right: auto; }
 .t1-area { font-weight: 800; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ac-tinta); }
 .t1-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1.5px solid transparent; transition: transform var(--t-1) var(--ease), box-shadow var(--t-2), background var(--t-1); }
 .t1-btn.g { min-height: 56px; padding: 0 28px; font-size: 1.05rem; } .t1-btn.bloco { width: 100%; }
@@ -137,7 +135,7 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
 .t1-desce { position: absolute; right: clamp(16px, 3vw, 40px); bottom: 28px; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .6); display: grid; place-items: center; color: #fff; animation: desce 2s var(--ease-io) infinite; }
 @keyframes desce { 50% { transform: translateY(6px); } }
 .t1-sec { padding-block: clamp(48px, 8vw, 112px) 0; scroll-margin-top: 70px; }
-.t1-eyebrow { font-size: .8125rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ac-tinta); margin-bottom: 8px; }
+.t1-sub { font-size: 1.05rem; color: var(--ac-tinta); }
 .t1 h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.2rem); margin-bottom: 20px; }
 .t1-grade { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
 .t1-desc { white-space: pre-line; font-size: 1.125rem; max-width: 62ch; overflow-wrap: anywhere; }
@@ -159,6 +157,6 @@ const p = usarProjeto(() => props.project, () => props.personalizedPageData)
 .t1-faixa-acoes { display: flex; gap: 12px; flex-wrap: wrap; }
 .t1-rod { background: var(--ac-escuro); color: rgba(255, 255, 255, .85); border-top: 1px solid rgba(255, 255, 255, .15); padding-block: 22px; font-size: .95rem; }
 .t1-rod-in { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .t1-rod a { color: #fff; font-weight: 700; }
-@media (max-width: 859px) { .t1-grade { grid-template-columns: minmax(0, 1fr); } .t1-lado { position: static; } .t1-ajuda-in { grid-template-columns: minmax(0, 1fr); } .t1-area { display: none; } .t1-hero-acoes .t1-btn { width: 100%; } }
+@media (max-width: 859px) { .t1-grade { grid-template-columns: minmax(0, 1fr); } .t1-lado { position: static; } .t1-ajuda-in { grid-template-columns: minmax(0, 1fr); } .t1-area, .t1-desce { display: none; } .t1-hero-acoes .t1-btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .t1-desce { animation: none; } }
 </style>

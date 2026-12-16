@@ -37,7 +37,7 @@ const ano = new Date().getFullYear()
 .rod-marca p, .rod-sobre p { color: var(--sobre-escuro-2); max-width: 36ch; }
 .rod h2 { font-family: var(--f-texto); font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ipe); margin-bottom: 14px; font-weight: 800; }
 .rod-nav { display: grid; gap: 2px; align-content: start; }
-.rod-nav a { display: block; width: fit-content; padding: 10px 0; text-decoration: none; font-weight: 600; color: var(--sobre-escuro); background: linear-gradient(var(--ipe), var(--ipe)) 0 100% / 0 2px no-repeat; transition: background-size var(--t-2) var(--ease); }
+.rod-nav a { display: block; width: fit-content; min-width: 44px; padding: 12px 0; text-decoration: none; font-weight: 600; color: var(--sobre-escuro); background: linear-gradient(var(--ipe), var(--ipe)) 0 100% / 0 2px no-repeat; transition: background-size var(--t-2) var(--ease); }
 .rod-nav a:hover { background-size: 100% 2px; }
 .rod-fim { padding-block: 20px calc(28px + var(--nav-baixo) * .3); border-top: 1px solid rgba(241, 244, 238, .14); color: var(--sobre-escuro-2); font-size: .9rem; position: relative; }
 @media (max-width: 859px) { .rod-in { grid-template-columns: 1fr; gap: 32px; } }

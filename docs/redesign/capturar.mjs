@@ -67,7 +67,8 @@ async function entrarDeVerdade(page) {
   await page.getByPlaceholder(/e-mail/i).first().fill(EMAIL)
   await page.getByPlaceholder(/senha/i).first().fill(SENHA)
   await page.getByRole('button', { name: /^Entrar$/ }).last().click()
-  await page.waitForTimeout(1500)
+  await page.waitForURL(u => !u.pathname.startsWith('/login'), { timeout: 8000 }).catch(() => { throw new Error('login de teste não funcionou em ' + page.url()) })
+  await page.waitForTimeout(800)
 }
 
 const estados = {
@@ -175,5 +176,10 @@ for (const w of LARGURAS) {
     await c.ctx.close()
   }
 }
-writeFileSync(join(OUT, 'relatorio.json'), JSON.stringify(relatorio, null, 2))
+// Junta com o relatório anterior (rodar só alguns estados ou larguras não apaga o resto).
+let anterior = []
+try { anterior = JSON.parse(readFileSync(join(OUT, 'relatorio.json'), 'utf8')) } catch {}
+const chave = r => r.nome + '@' + r.w
+const novos = new Set(relatorio.map(chave))
+writeFileSync(join(OUT, 'relatorio.json'), JSON.stringify([...anterior.filter(r => !novos.has(chave(r))), ...relatorio], null, 2))
 await browser.close()
