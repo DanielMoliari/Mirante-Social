@@ -1,0 +1,67 @@
+[
+  {
+    "nome": "cadastro abre a verificação de e-mail",
+    "ok": true,
+    "extra": ""
+  },
+  {
+    "nome": "código de 6 dígitos achado no log",
+    "ok": true,
+    "extra": ""
+  },
+  {
+    "nome": "código aceito, vai para o login",
+    "ok": true,
+    "extra": ""
+  },
+  {
+    "nome": "login mostra o nome no cabeçalho",
+    "ok": true,
+    "extra": ""
+  },
+  {
+    "nome": "projeto criado aparece em Meus Projetos",
+    "ok": true,
+    "extra": ""
+  },
+  {
+    "nome": "projeto criado com página ativa",
+    "ok": true,
+    "extra": ""
+  },
+  {
+    "nome": "edição salva o nome e mantém a foto",
+    "ok": true,
+    "extra": "http://127.0.0.1:47811/storage/projectsImages/RxZeT2UrNhpfg1jfabg5Q6vzEaBxYJDzD7gdYcyr.png"
+  },
+  {
+    "nome": "mapa mostra pins",
+    "ok": true,
+    "extra": "14 pins"
+  },
+  {
+    "nome": "página personalizada abre com o nome do projeto",
+    "ok": true,
+    "extra": "Projeto de fluxo 4684 (editado)"
+  },
+  {
+    "nome": "apagar remove o projeto",
+    "ok": true,
+    "extra": ""
+  },
+  {
+    "nome": "sair leva ao login",
+    "ok": true,
+    "extra": ""
+  },
+  {
+    "nome": "sem login, Meus Projetos manda para o login",
+    "ok": true,
+    "extra": "http://127.0.0.1:47812/login?next=/mySocialProjects"
+  },
+  {
+    "nome": "zero erros de console",
+    "ok": true,
+    "extra": ""
+  }
+]
