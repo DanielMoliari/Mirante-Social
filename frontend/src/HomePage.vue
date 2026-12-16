@@ -186,7 +186,7 @@ function abrir(p: ProjetoApi) { selecionado.value = p; detalhesAbertos.value = t
 /* ----- hero ----- */
 .hero { position: relative; overflow: hidden; isolation: isolate; padding-block: clamp(28px, 5vw, 72px) clamp(40px, 6vw, 88px); }
 .hero-fundo { position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
-.hero-grade { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.hero-grade { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
 .hero-txt { display: grid; gap: clamp(18px, 2.2vw, 28px); justify-items: start; }
 .hero .t-grande { display: grid; gap: .04em; }
 .lin { display: block; }

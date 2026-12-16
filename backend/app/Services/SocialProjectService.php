@@ -112,7 +112,7 @@ class SocialProjectService
             $data['image_path'] = $path;
         }
 
-        // Geocoding via CEP (BrasilAPI)
+        // Geocoding via CEP (BrasilAPI). Se falhar, mantém as coordenadas que o projeto já tinha.
         $coords = (new GeocodingService())->geocode($data['zipCode'] ?? null);
 
         // Normalizar nomes de campos para o Banco
@@ -133,9 +133,10 @@ class SocialProjectService
             'visual_color'     => $data['visualColor'] ?? null,
             'activity_area'    => $data['activityArea'] ?? null,
             'target_audiences' => json_encode($data['targetAudiences'] ?? []),
-            'image_path'       => $data['image_path'] ?? null,
-            'lat'              => $coords['lat'] ?? null,
-            'lng'              => $coords['lng'] ?? null,
+            // Sem imagem nova, mantém a que já existe (antes ela era apagada a cada edição).
+            'image_path'       => $data['image_path'] ?? $project->image_path,
+            'lat'              => $coords['lat'] ?? $project->lat,
+            'lng'              => $coords['lng'] ?? $project->lng,
         ];
 
         $project = $this->repository->updateProject($id, $normalized);

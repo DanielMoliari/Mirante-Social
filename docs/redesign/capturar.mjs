@@ -45,6 +45,15 @@ async function novoContexto(browser, w, storageState) {
   return { ctx, page, erros, w, h }
 }
 
+// Rola a página inteira para disparar as animações de entrada (v-reveal) antes de fotografar.
+async function rolar(page) {
+  await page.evaluate(async () => {
+    const h = document.documentElement.scrollHeight
+    for (let y = 0; y < h; y += Math.max(300, innerHeight * 0.6)) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 120)) }
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }).catch(() => {})
+  await page.waitForTimeout(700)
+}
 async function assentar(page, ms = 700) {
   await page.waitForLoadState('networkidle').catch(() => {})
   await page.waitForTimeout(ms)
@@ -90,8 +99,8 @@ const estados = {
     await page.waitForTimeout(1500)
   },
   'detalhes-sobre': async ({ page }) => { await page.goto(BASE + '/'); await assentar(page, 600); await page.getByText('Ver detalhes').first().click(); await page.waitForTimeout(900) },
-  'detalhes-local': async ({ page }) => { await page.goto(BASE + '/'); await assentar(page, 600); await page.getByText('Ver detalhes').first().click(); await page.waitForTimeout(600); await page.getByRole('button', { name: /Localização/ }).first().click(); await assentar(page, 2200) },
-  'detalhes-contato': async ({ page }) => { await page.goto(BASE + '/'); await assentar(page, 600); await page.getByText('Ver detalhes').first().click(); await page.waitForTimeout(600); await page.getByRole('button', { name: /Contato/ }).first().click(); await page.waitForTimeout(700) },
+  'detalhes-local': async ({ page }) => { await page.goto(BASE + '/'); await assentar(page, 600); await page.getByText('Ver detalhes').first().click(); await page.waitForTimeout(600); await page.getByRole('tab', { name: /Localização/ }).first().click(); await assentar(page, 2200) },
+  'detalhes-contato': async ({ page }) => { await page.goto(BASE + '/'); await assentar(page, 600); await page.getByText('Ver detalhes').first().click(); await page.waitForTimeout(600); await page.getByRole('tab', { name: /Contato/ }).first().click(); await page.waitForTimeout(700) },
   'pagina-modelo1': async ({ page }) => { await page.goto(BASE + '/personalizedPages/exemplo-1'); await assentar(page, 1200) },
   'pagina-modelo2': async ({ page }) => { await page.goto(BASE + '/personalizedPages/exemplo-4'); await assentar(page, 1500) },
   'pagina-inexistente': async ({ page }) => { await page.goto(BASE + '/personalizedPages/nao-existe'); await assentar(page) },
@@ -101,7 +110,7 @@ const estados = {
   'meus-projetos': async ({ page }) => { await entrar(page); await page.goto(BASE + '/mySocialProjects'); await assentar(page, 900) },
   'meus-projetos-vazio': async ({ page }) => { await entrar(page); await page.route('**/api/socialProjectsByLoggedUser', r => r.fulfill({ json: vazio })); await page.goto(BASE + '/mySocialProjects'); await assentar(page, 900) },
   'editar-dados': async ({ page }) => { await entrar(page); await page.goto(BASE + '/mySocialProjects'); await assentar(page, 600); await page.getByRole('button', { name: /Editar/ }).first().click(); await assentar(page, 900) },
-  'editar-pagina': async ({ page }) => { await entrar(page); await page.goto(BASE + '/mySocialProjects'); await assentar(page, 600); await page.getByRole('button', { name: /Editar/ }).first().click(); await assentar(page, 700); await page.getByRole('button', { name: /Página/ }).first().click(); await assentar(page, 900) },
+  'editar-pagina': async ({ page }) => { await entrar(page); await page.goto(BASE + '/mySocialProjects'); await assentar(page, 600); await page.getByRole('button', { name: /Editar/ }).first().click(); await assentar(page, 700); await page.getByRole('tab', { name: /Página/ }).first().click(); await assentar(page, 900) },
   'apagar-confirma': async ({ page }) => { await entrar(page); await page.goto(BASE + '/mySocialProjects'); await assentar(page, 600); await page.getByRole('button', { name: /Apagar/ }).first().click(); await page.waitForTimeout(700) },
   'cadastrar-1': async ({ page }) => { await entrar(page); await page.goto(BASE + '/createSocialProject'); await assentar(page, 900) },
 }
@@ -156,6 +165,7 @@ for (const w of LARGURAS) {
     try {
       await fn(c)
       const full = !nome.startsWith('detalhes') && !nome.startsWith('editar') && !nome.startsWith('esqueci') && !nome.startsWith('validar') && !nome.startsWith('apagar')
+      if (full) await rolar(c.page)
       await c.page.screenshot({ path: arquivo, fullPage: full && w < 3000 ? true : full })
       const over = await c.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
       if (over > 1) nota = `overflow horizontal ${over}px`

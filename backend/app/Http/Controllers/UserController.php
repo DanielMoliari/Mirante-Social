@@ -120,10 +120,7 @@ class UserController extends Controller
         try {
             $result = $this->userService->verifyIfIsLogged();
 
-            if (!$result['authenticated']) {
-                return response()->json($result, 401);
-            }
-
+            // Visitante sem login não é erro: responde 200 com authenticated=false (evita 401 no console de toda página).
             return response()->json($result, 200);
 
         } catch (\Exception $e) {

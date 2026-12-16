@@ -20,10 +20,13 @@ class PersonalizedPageService
      * @param string $slug
      * @return array
      */
-    public function getPageBySlug(string $slug): array
+    public function getPageBySlug(string $slug): ?array
     {
         // Buscar página personalizada
         $page = $this->personalizedPageRepository->findBySlug($slug);
+        if (! $page) {
+            return null;
+        }
 
         // Buscar dados completos do projeto social
         $project = $this->socialProjectService->findById($page->social_project_id);
@@ -58,6 +61,8 @@ class PersonalizedPageService
                 'hours'     => $project->operating_hours,
                 'mission'   => $project->mission,
                 'image'     => $project->image_path,
+                'lat'       => $project->lat,
+                'lng'       => $project->lng,
             ],
         ];
     }

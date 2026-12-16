@@ -77,7 +77,7 @@
 /* ---------- tipos de texto ---------- */
 .sobretitulo { font-family: var(--f-texto); font-size: .8125rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mata); display: inline-flex; align-items: center; gap: .6em; }
 .sobretitulo::before { content: ''; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
-.t-grande { font-size: clamp(2.5rem, 1.2rem + 5.4vw, 6.25rem); line-height: .98; letter-spacing: -.035em; }
+.t-grande { font-size: clamp(2.5rem, 1.2rem + 3.5vw, 5.75rem); line-height: .98; letter-spacing: -.035em; }
 .t-secao { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.25rem); }
 .lide { font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); color: var(--tinta-2); max-width: 46ch; line-height: 1.5; }
 .link-seta { display: inline-flex; align-items: center; gap: .4em; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--ipe); padding-bottom: 1px; }

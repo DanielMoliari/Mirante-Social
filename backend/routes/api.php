@@ -22,7 +22,7 @@ Route::middleware(['app.token'])->group(function () {
 
     Route::middleware('throttle:api')->group(function () {
         Route::get('/personalized-page/{slug}', [PersonalizedPageController::class, 'getPersonalizedPage']);
-        Route::get('/socialProjects', [SocialProjectController::class, 'getAllProjects']);
+        Route::get('/socialProjects', [SocialProjectController::class, 'getAllProjects'])->middleware('cache.headers:public;max_age=20;etag');
         Route::get('personalized-page/slug-by-project/{projectId}', [PersonalizedPageController::class, 'getSlugByProjectId']);
     });
 

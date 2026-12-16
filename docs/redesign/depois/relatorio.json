@@ -1,0 +1,50 @@
+[
+  {
+    "nome": "home-cheia",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "sobre",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "pagina-modelo1",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "pagina-modelo2",
+    "w": 1440,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "home-cheia",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "sobre",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "pagina-modelo1",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  },
+  {
+    "nome": "pagina-modelo2",
+    "w": 390,
+    "nota": "ok",
+    "erros": []
+  }
+]
