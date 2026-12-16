@@ -88,7 +88,22 @@ class PersonalizedPageController extends Controller
                 ], 422);
             }
 
-            $page = PersonalizedPage::findOrFail($pageId);
+            $page = PersonalizedPage::with('socialProject')->find($pageId);
+
+            if (!$page) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Página personalizada não encontrada'
+                ], 404);
+            }
+
+            // Só o dono do projeto pode trocar a galeria da página
+            if ((int) ($page->socialProject?->user_id) !== (int) auth()->id()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Ação não autorizada'
+                ], 403);
+            }
 
             $paths = [];
             if ($request->hasFile('images')) {

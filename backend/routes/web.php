@@ -21,9 +21,9 @@ Route::get('/', function () {
 // Route::post('/api/resetPassword', [UserController::class, 'resetPassword']);
 // Route::get('/api/personalized-page/slug-by-project/{projectId}', [PersonalizedPageController::class, 'getSlugByProjectId']);
 // ⚙️ Rotas que precisam gravar e ler sessão — força o middleware 'web'
-Route::middleware(['web'])->group(function () {
+Route::middleware(['web', 'app.token'])->group(function () {
     // Route::post('/api/socialProject', [SocialProjectController::class, 'create']);
-    Route::post('/api/login', [UserController::class, 'login']);
+    Route::post('/api/login', [UserController::class, 'login'])->middleware('throttle:login');
     // Route::get('/api/verifyIfIsLogged', [UserController::class, 'verifyIfIsLogged']);
     // Route::post('/api/logout', [UserController::class, 'logout']);
     // Route::get('/api/socialProjectsByLoggedUser', [SocialProjectController::class, 'getProjectsByLoggedUser']);

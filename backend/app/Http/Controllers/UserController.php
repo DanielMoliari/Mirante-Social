@@ -59,9 +59,10 @@ class UserController extends Controller
     public function login(Request $request): JsonResponse
     {
         try {
+            // Sem "exists": não revela se o e-mail está cadastrado.
             $validator = Validator::make($request->all(), [
-                'email' => 'required|email|exists:users,email',
-                'password' => 'required|string|min:6',
+                'email' => 'required|email',
+                'password' => 'required|string|min:6|max:255',
             ]);
 
             if ($validator->fails()) {
@@ -78,6 +79,11 @@ class UserController extends Controller
                 $validator->validated()['password']
             );
 
+            // Novo ID de sessão após o login (evita fixação de sessão)
+            if ($request->hasSession()) {
+                $request->session()->regenerate();
+            }
+
             // 🔥 Garante que o cookie da sessão seja enviado
             $response = response()->json([
                 'success' => true,
@@ -93,10 +99,18 @@ class UserController extends Controller
             return $response;
 
         } catch (\Exception $e) {
+            if ($e->getMessage() === 'Credenciais inválidas') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Credenciais inválidas'
+                ], 401);
+            }
+
+            // Não devolve $e->getMessage() ao cliente (pode vazar detalhes internos)
+            Log::error('Falha no login', ['erro' => $e->getMessage()]);
             return response()->json([
                 'success' => false,
-                'message' => 'Erro interno do servidor',
-                'error' => $e->getMessage()
+                'message' => 'Erro interno do servidor'
             ], 500);
         }
     }
@@ -124,6 +138,10 @@ class UserController extends Controller
     {
         try {
             $this->userService->logout();
+            if ($request->hasSession()) {
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+            }
             return response()->json([
                 'success' => true,
                 'message' => 'Logout realizado com sucesso'
