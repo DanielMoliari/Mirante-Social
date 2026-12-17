@@ -77,6 +77,12 @@ try {
   if (novo) ok('nada vem do servidor do OpenStreetMap dentro da cidade', !externos.size, [...externos].join(' '))
   await foto('mapa')
   ok('a página do mapa não rola', await p.evaluate(() => document.documentElement.scrollHeight <= innerHeight))
+  const livre = await p.evaluate(sel => { // um pino que não esteja coberto por outro
+    for (const e of document.querySelectorAll(sel)) { const r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + 20; if (e.contains(document.elementFromPoint(x, y))) return { x, y } }
+  }, PINO)
+  await p.mouse.click(livre.x, livre.y); await p.waitForTimeout(900)
+  ok('clicar direto no pino abre o balão', await p.locator(BALAO).locator('.pop').isVisible())
+  await p.locator('.maplibregl-popup-close-button, .leaflet-popup-close-button').click()
   const abrirLista = async () => { if (celular) { await p.locator('.alca').click(); await p.waitForTimeout(500) } }
   await abrirLista()
   const total = await p.locator('.lista .item').count()

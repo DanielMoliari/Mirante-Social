@@ -75,7 +75,8 @@ export async function criar(el: HTMLElement, o: Required<OpcoesMapa>): Promise<M
 
   let balao: Popup | null = null, dono: HTMLElement | null = null
   const fechar = () => { balao?.remove(); balao = null; dono = null }
-  const foraDoPin = (e: { originalEvent: Event }) => !(e.originalEvent.target as Element).closest('.pin-wrap')
+  // composedPath e não closest: ao ser selecionado, o pino troca de desenho no meio do clique e o alvo original sai da página
+  const foraDoPin = (e: { originalEvent: Event }) => !e.originalEvent.composedPath().some(n => (n as Element).classList?.contains('pin-wrap'))
   m.on('click', e => { if (foraDoPin(e)) fechar() })
   el.addEventListener('keydown', e => { if (e.key === 'Escape' && balao) { e.stopPropagation(); const d = dono; fechar(); d?.focus() } })
 
