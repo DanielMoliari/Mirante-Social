@@ -1,27 +1,20 @@
 <script setup lang="ts">
-import { ref, reactive } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { PhArrowSquareOut, PhLockKey } from '@phosphor-icons/vue'
 import LayoutAcesso from '@/components/LayoutAcesso.vue'
 import UiButton from '@/components/ui/UiButton.vue'
-import UiCampo from '@/components/ui/UiCampo.vue'
-import UiSenha from '@/components/ui/UiSenha.vue'
-import ForgotPasswordModal from './ForgotPasswordModal.vue'
 import { PresenterUsuario } from './Presenters/PresenterUsuario'
-import { useForm, obrigatorio, email, minimo } from '@/composables/useForm'
 import { useAuth } from '@/stores/auth'
 import { toast } from '@/composables/useToast'
+import { botaoGoogle, dentroDeApp } from '@/utils/google'
 
 const router = useRouter()
 const route = useRoute()
 const auth = useAuth()
-const presenter = new PresenterUsuario()
-const form = reactive({ email: '', password: '' })
-const { erros, campo, validar } = useForm(form, {
-  email: [obrigatorio('Digite seu e-mail'), email('Digite um e-mail válido')],
-  password: [obrigatorio('Digite sua senha'), minimo(6, 'A senha tem pelo menos 6 caracteres')],
-})
-const enviando = ref(false)
-const esqueci = ref(false)
+const alvo = ref<HTMLElement | null>(null)
+const estado = ref<'carregando' | 'pronto' | 'entrando' | 'falhou'>('carregando')
+const embutido = dentroDeApp()
 
 // só volta para caminhos internos
 const destino = () => {
@@ -29,44 +22,47 @@ const destino = () => {
   return typeof n === 'string' && n.startsWith('/') && !n.startsWith('//') ? n : '/'
 }
 
-async function entrar() {
-  if (!(await validar())) { toast.erro('Confira o e-mail e a senha.'); return }
-  enviando.value = true
-  try {
-    const r = await presenter.login(form.email.trim(), form.password)
-    if (r && r.success) {
-      auth.entrou(r.data?.name ?? null)
-      toast.ok('Pronto, você entrou.')
-      router.push(destino())
-    } else {
-      toast.erro('E-mail ou senha não conferem. Tente de novo.')
-    }
-  } finally { enviando.value = false }
+async function entrar(credencial: string) {
+  estado.value = 'entrando'
+  const r = await new PresenterUsuario().loginGoogle(credencial)
+  if (r?.success) {
+    auth.entrou(r.data?.name ?? null)
+    toast.ok('Pronto, você entrou.')
+    router.push(destino())
+    return
+  }
+  estado.value = 'pronto'
+  toast.erro('Não deu para entrar. Tente de novo.')
 }
+async function mostrarBotao() {
+  estado.value = 'carregando'
+  try { if (alvo.value) await botaoGoogle(alvo.value, entrar); estado.value = 'pronto' } catch { estado.value = 'falhou' }
+}
+onMounted(mostrarBotao)
 </script>
 
 <template>
-  <LayoutAcesso titulo="Entrar" texto="Para cadastrar um projeto ou mudar algo nos seus.">
-    <form class="form" novalidate @submit.prevent="entrar">
-      <UiCampo v-slot="{ aria }" rotulo="E-mail" nome="email" :erro="erros.email">
-        <input v-bind="aria" v-model="form.email" class="input" type="email" inputmode="email" autocomplete="email" placeholder="Digite seu e-mail" @blur="campo('email')" />
-      </UiCampo>
-      <UiCampo v-slot="{ aria }" rotulo="Senha" nome="password" :erro="erros.password">
-        <UiSenha v-model="form.password" :aria="aria" autocomplete="current-password" placeholder="Digite sua senha" @blur="campo('password')" />
-      </UiCampo>
-      <div class="links">
-        <button type="button" class="lk" @click="esqueci = true">Esqueci minha senha</button>
-        <RouterLink class="lk" to="/createUser">Criar uma conta</RouterLink>
+  <LayoutAcesso titulo="Entrar" texto="Para cadastrar um projeto ou mudar algo nos seus. Na primeira vez, sua conta é criada na hora.">
+    <div class="g" :aria-busy="estado === 'carregando' || estado === 'entrando'">
+      <p v-if="embutido" class="g-app"><PhArrowSquareOut :size="22" weight="bold" aria-hidden="true" /><span>Se o Google não deixar entrar por aqui, abra esta página no navegador do celular (Chrome ou Safari).</span></p>
+      <div v-show="estado !== 'falhou'" class="g-bt" :class="{ esq: estado === 'carregando', fraco: estado === 'entrando' }"><div ref="alvo"></div></div>
+      <p v-if="estado === 'entrando'" role="status" class="g-msg">Entrando…</p>
+      <div v-if="estado === 'falhou'" role="alert" class="g-falha">
+        <p>O botão do Google não carregou. Confira sua internet ou se algum bloqueador está ligado.</p>
+        <UiButton variante="claro" @click="mostrarBotao">Tentar de novo</UiButton>
       </div>
-      <UiButton type="submit" tamanho="g" bloco :carregando="enviando">Entrar</UiButton>
-    </form>
-    <ForgotPasswordModal v-model="esqueci" />
+      <p class="g-nota"><PhLockKey :size="20" weight="duotone" aria-hidden="true" /><span>O Google nos passa só o seu nome, o seu e-mail e a sua foto. Guardamos o nome e o e-mail, e o e-mail não aparece no site.</span></p>
+    </div>
   </LayoutAcesso>
 </template>
 
 <style scoped>
-.form { display: grid; gap: 18px; }
-.links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.lk { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; color: var(--mata); text-decoration: underline; text-decoration-color: var(--ipe); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.lk:hover { color: var(--serra); }
+.g { display: grid; gap: 18px; }
+.g-bt { min-height: 44px; border-radius: 999px; transition: opacity var(--t-2); }
+.g-bt > div { display: grid; min-height: 44px; color-scheme: light; }
+.g-bt.fraco { opacity: .5; pointer-events: none; }
+.g-msg { font-weight: 700; }
+.g-falha { display: grid; gap: 12px; justify-items: start; padding: 16px 18px; border-radius: var(--r-m); background: var(--ipe-3); }
+.g-app { display: flex; gap: 10px; padding: 14px 16px; border-radius: var(--r-m); background: var(--ipe-3); font-weight: 600; } .g-app svg { flex: none; }
+.g-nota { display: flex; gap: 10px; color: var(--tinta-2); font-size: .95rem; } .g-nota svg { flex: none; color: var(--mata); margin-top: 2px; }
 </style>

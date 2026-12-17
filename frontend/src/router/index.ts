@@ -12,7 +12,7 @@ const router = createRouter({
   routes: [
     { path: '/', name: 'home', component: HomePage, meta: { titulo: 'Projetos sociais de Nova Friburgo' } },
     { path: '/login', name: 'login', component: () => import('@/LoginPage.vue'), meta: { titulo: 'Entrar', semRodape: true } },
-    { path: '/createUser', name: 'createUser', component: () => import('@/CreateUserPage.vue'), meta: { titulo: 'Criar conta', semRodape: true } },
+    { path: '/createUser', redirect: to => ({ path: '/login', query: to.query }) },
     { path: '/about', name: 'about', component: () => import('@/AboutPage.vue'), meta: { titulo: 'Sobre' } },
     { path: '/personalizedPages/:slug', name: 'personalized-page', component: () => import('@/PersonalizedPage.vue'), meta: { titulo: 'Projeto' } },
     { path: '/createSocialProject', name: 'createSocialProject', component: () => import('@/CreateSocialProjectPage.vue'), meta: { titulo: 'Cadastrar projeto', auth: true, foco: true, semRodape: true } },

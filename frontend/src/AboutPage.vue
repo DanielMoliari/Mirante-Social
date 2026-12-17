@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhMagnifyingGlass, PhMapTrifold, PhClipboardText, PhArrowRight, PhUserPlus, PhEnvelopeSimpleOpen, PhFilePlus, PhMapPinArea } from '@phosphor-icons/vue'
+import { PhMagnifyingGlass, PhMapTrifold, PhClipboardText, PhArrowRight, PhUserPlus, PhFilePlus, PhMapPinArea } from '@phosphor-icons/vue'
 import SerraHorizonte from '@/components/ui/SerraHorizonte.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 
@@ -14,8 +14,7 @@ const recursos = [
   { icone: PhClipboardText, titulo: 'Cadastrar', texto: 'O projeto de que você participa, com foto, contato e, se quiser, uma página só dele.' },
 ]
 const etapas = [
-  { icone: PhUserPlus, titulo: 'Crie sua conta', texto: 'Nome, e-mail e uma senha.' },
-  { icone: PhEnvelopeSimpleOpen, titulo: 'Confirme o e-mail', texto: 'Mandamos um código de 6 números. É só digitar aqui.' },
+  { icone: PhUserPlus, titulo: 'Entre com o Google', texto: 'Um toque e pronto. Não precisa inventar senha.' },
   { icone: PhFilePlus, titulo: 'Conte sobre o projeto', texto: 'O que fazem, onde, para quem e como entrar em contato.' },
   { icone: PhMapPinArea, titulo: 'Pronto, está no mapa', texto: 'Assim que você salva, qualquer pessoa já encontra o projeto.' },
 ]
@@ -59,7 +58,7 @@ const etapas = [
             <p>{{ e.texto }}</p>
           </li>
         </ol>
-        <div class="s-cta" v-reveal="2"><UiButton to="/createUser" variante="ipe" tamanho="g">Criar conta grátis<PhArrowRight :size="20" weight="bold" aria-hidden="true" /></UiButton><p>O site é novo e o mapa ainda tem muito espaço.</p></div>
+        <div class="s-cta" v-reveal="2"><UiButton to="/createSocialProject" variante="ipe" tamanho="g">Cadastrar meu projeto<PhArrowRight :size="20" weight="bold" aria-hidden="true" /></UiButton><p>O site é novo e o mapa ainda tem muito espaço.</p></div>
       </div>
     </section>
 
@@ -81,7 +80,7 @@ const etapas = [
 .rec { padding: clamp(24px, 3vw, 44px); display: grid; gap: 10px; align-content: start; } .rec + .rec { border-left: 1px solid var(--linha); }
 .rec svg { color: var(--mata); margin-bottom: 8px; } .rec h3 { font-size: 1.4rem; }
 .s-etapas { margin-top: clamp(64px, 9vw, 130px); background: var(--serra); color: var(--sobre-escuro); padding-block: clamp(48px, 7vw, 104px); }
-.et-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: clamp(28px, 4vw, 56px); }
+.et-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); margin-top: clamp(28px, 4vw, 56px); }
 .et { display: grid; gap: 10px; align-content: start; }
 .et-topo { display: flex; align-items: center; gap: 14px; color: var(--ipe); margin-bottom: 8px; }
 .et-topo::after { content: ''; flex: 1; height: 2px; background: rgba(238, 244, 247, .22); } .et:last-child .et-topo::after { display: none; }
