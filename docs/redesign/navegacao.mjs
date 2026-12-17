@@ -1,14 +1,15 @@
 // Navegação de verdade: abre a Início uma vez e depois só clica, como uma pessoa. Nunca usa goto para trocar de tela.
 // Uso: node docs/redesign/navegacao.mjs [--base URL] [--motor chrome|webkit] [--celular] [--sem-webgl]
-// Login de exemplo nas variáveis MIRANTE_PREVIEW_DEMO_EMAIL e MIRANTE_PREVIEW_DEMO_SENHA.
+// Login: um Google de mentira, que só a API deste Mac aceita (google-falso.php). E-mail em MIRANTE_PREVIEW_DEMO_EMAIL.
 import { createRequire } from 'node:module'
+import { execFileSync } from 'node:child_process'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const { chromium, webkit } = createRequire(homedir() + '/Apex/package.json')('playwright')
 const aqui = dirname(fileURLToPath(import.meta.url))
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > -1 ? process.argv[i + 1] : d }
-const BASE = arg('base', 'http://127.0.0.1:47812'), motor = arg('motor', 'chrome'), celular = process.argv.includes('--celular'), fotos = arg('fotos', ''), semGl = process.argv.includes('--sem-webgl')
+const BASE = arg('base', 'http://localhost:47812'), motor = arg('motor', 'chrome'), celular = process.argv.includes('--celular'), fotos = arg('fotos', ''), semGl = process.argv.includes('--sem-webgl')
 const PINO = '#map-container .pin', BALAO = '.maplibregl-popup, .leaflet-popup'
 const FOTO = join(aqui, '../../frontend/public/og.png')
 let falhas = 0
@@ -16,6 +17,9 @@ const ok = (nome, cond, extra = '') => { if (!cond) falhas++; console.log((cond 
 
 const b = motor === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chrome', args: semGl ? ['--disable-3d-apis'] : ['--ignore-gpu-blocklist'] })
 const ctx = await b.newContext({ viewport: celular ? { width: 390, height: 844 } : { width: 1440, height: 900 }, hasTouch: celular, locale: 'pt-BR' })
+const credencial = execFileSync('php', [join(aqui, 'google-falso.php'), process.env.MIRANTE_PREVIEW_DEMO_EMAIL]).toString()
+await ctx.route('https://accounts.google.com/gsi/client', r => r.fulfill({ contentType: 'text/javascript', body: `window.google = { accounts: { id: {
+  initialize(o) { this.o = o }, renderButton(el) { const b = document.createElement('button'); b.id = 'google-falso'; b.type = 'button'; b.textContent = 'Continuar com o Google'; b.onclick = () => this.o.callback({ credential: ${JSON.stringify(credencial)} }); el.replaceChildren(b) } } } }` }))
 const p = await ctx.newPage()
 p.setDefaultTimeout(8000)
 const erros = []
@@ -122,9 +126,7 @@ try {
   // 5. Cadastrar sem login → login → volta ao formulário
   await menu('/').click(); await chegou('/', 'do mapa para a Início')
   await p.getByRole('link', { name: 'Cadastrar meu projeto' }).first().click(); await chegou('/login', 'Cadastrar sem login pede para entrar')
-  await p.getByPlaceholder(/e-mail/i).first().fill(process.env.MIRANTE_PREVIEW_DEMO_EMAIL)
-  await p.getByPlaceholder(/senha/i).first().fill(process.env.MIRANTE_PREVIEW_DEMO_SENHA)
-  await p.getByRole('button', { name: /^Entrar$/ }).last().click()
+  await p.locator('#google-falso').waitFor(); await foto('login'); await p.locator('#google-falso').click()
   await chegou('/createSocialProject', 'depois de entrar, cai no cadastro'); await foto('cadastro-1')
   // 6. Cadastro inteiro
   const nome = 'Teste de navegação ' + Date.now() % 100000

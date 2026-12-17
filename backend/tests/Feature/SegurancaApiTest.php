@@ -6,12 +6,11 @@ use App\Models\PersonalizedPage;
 use App\Models\SocialProject;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class SegurancaApiTest extends TestCase
 {
-    use RefreshDatabase;
+    use GoogleFalso, RefreshDatabase;
 
     private const ORIGEM = 'https://mirante.example.org';
 
@@ -23,18 +22,7 @@ class SegurancaApiTest extends TestCase
             'mirante.cors_allowed_origins' => self::ORIGEM,
             'mirante.app_token' => '',
         ]);
-
-        // As migrations do projeto não criam `validations` (só o database.sql).
-        if (! Schema::hasTable('validations')) {
-            Schema::create('validations', function ($t) {
-                $t->id();
-                $t->string('type');
-                $t->unsignedBigInteger('user_id');
-                $t->string('code', 6);
-                $t->string('time')->nullable();
-                $t->timestamps();
-            });
-        }
+        $this->prepararGoogle();
     }
 
     private function h(array $extra = []): array
@@ -70,27 +58,79 @@ class SegurancaApiTest extends TestCase
         $this->assertDatabaseHas('social_projects', ['id' => $p->id]);
     }
 
-    public function test_login_cria_sessao_e_libera_as_rotas(): void
+    public function test_login_com_google_cria_a_conta_uma_vez_e_libera_as_rotas(): void
     {
-        $this->usuario();
-
-        $this->postJson('/api/login', ['email' => 'a@example.org', 'password' => 'segredo123'], $this->h())
-            ->assertOk()->assertJsonPath('data.email', 'a@example.org');
-
+        $this->entrar()->assertOk()->assertJsonPath('data.name', 'Ana Teste')->assertJsonMissingPath('data.email');
         $this->getJson('/api/socialProjectsByLoggedUser', $this->h())->assertOk();
         $this->getJson('/api/verifyIfIsLogged', $this->h())->assertOk()->assertJsonPath('authenticated', true);
+
+        $this->entrar(['name' => 'Outro nome'])->assertOk();
+        $this->assertSame(1, User::count());
     }
 
-    public function test_login_errado_da_401_sem_revelar_se_o_email_existe(): void
+    public function test_credencial_que_nao_vale_da_401(): void
     {
-        $this->usuario();
+        $casos = [
+            'de outro aplicativo' => ['aud' => 'outro.apps.googleusercontent.com'],
+            'de outro emissor' => ['iss' => 'https://malicioso.example'],
+            'vencida' => ['exp' => time() - 3600],
+            'do futuro' => ['iat' => time() + 3600],
+            'sem e-mail confirmado' => ['email_verified' => false],
+            'sem número da conta' => ['sub' => ''],
+        ];
+        foreach ($casos as $nome => $troca) {
+            $this->assertSame(401, $this->entrar($troca)->status(), $nome);
+        }
+        $this->assertSame(0, User::count());
+        $this->getJson('/api/socialProjectsByLoggedUser', $this->h())->assertStatus(401);
+    }
 
-        $erradoSenha = $this->postJson('/api/login', ['email' => 'a@example.org', 'password' => 'errada1'], $this->h());
-        $erradoEmail = $this->postJson('/api/login', ['email' => 'nao@example.org', 'password' => 'errada1'], $this->h());
+    public function test_assinatura_falsa_da_401(): void
+    {
+        $bom = explode('.', $this->credencial());
+        $outro = explode('.', $this->credencial(['sub' => '999']));
+        $b64 = fn (array $x) => rtrim(strtr(base64_encode(json_encode($x)), '+/', '-_'), '=');
 
-        $erradoSenha->assertStatus(401);
-        $erradoEmail->assertStatus(401);
-        $this->assertSame($erradoSenha->json(), $erradoEmail->json());
+        $falsas = [
+            'dados trocados' => "{$bom[0]}.{$outro[1]}.{$bom[2]}",
+            'sem algoritmo' => $b64(['alg' => 'none', 'kid' => 'teste']) . ".{$bom[1]}.",
+            'assinada com o certificado como senha' => (function () use ($b64, $bom) {
+                $c = $b64(['alg' => 'HS256', 'kid' => 'teste']);
+                return "$c.{$bom[1]}." . rtrim(strtr(base64_encode(hash_hmac('sha256', "$c.{$bom[1]}", $this->certificadoGoogle, true)), '+/', '-_'), '=');
+            })(),
+            'outra chave' => $this->credencial([], openssl_pkey_new(['private_key_bits' => 2048])),
+            'chave desconhecida' => $this->credencial([], null, 'nao-existe'),
+            'lixo' => 'a.b.c',
+        ];
+        foreach ($falsas as $nome => $t) {
+            $this->assertSame(401, $this->postJson('/api/login/google', ['credential' => $t], $this->h())->status(), $nome);
+        }
+        $this->postJson('/api/login/google', [], $this->h())->assertStatus(422);
+        $this->assertSame(0, User::count());
+    }
+
+    public function test_sem_client_id_configurado_ninguem_entra(): void
+    {
+        config(['mirante.google_client_id' => '']);
+        $this->entrar(['aud' => ''])->assertStatus(401);
+    }
+
+    public function test_usuario_antigo_com_o_mesmo_email_e_ligado_a_conta_google(): void
+    {
+        $antigo = $this->usuario('ana@example.org');
+        $this->entrar()->assertOk()->assertJsonPath('data.id', $antigo->id);
+        $this->assertFalse(password_verify('segredo123', $antigo->refresh()->password));
+
+        // o mesmo e-mail numa outra conta Google não toma a conta da primeira
+        $this->postJson('/api/logout', [], $this->h())->assertOk();
+        $this->entrar(['sub' => '777'])->assertStatus(401);
+    }
+
+    public function test_login_por_senha_nao_existe_mais(): void
+    {
+        foreach (['login', 'users', 'verifyEmail', 'resetPassword', 'sendPasswordResetEmail'] as $rota) {
+            $this->postJson("/api/$rota", ['email' => 'a@example.org', 'password' => 'segredo123'], $this->h())->assertStatus(404);
+        }
     }
 
     public function test_usuario_nao_mexe_em_projeto_de_outro(): void
@@ -123,8 +163,7 @@ class SegurancaApiTest extends TestCase
 
     public function test_logout_encerra_a_sessao(): void
     {
-        $this->usuario();
-        $this->postJson('/api/login', ['email' => 'a@example.org', 'password' => 'segredo123'], $this->h())->assertOk();
+        $this->entrar()->assertOk();
         $this->postJson('/api/logout', [], $this->h())->assertOk();
         $this->getJson('/api/socialProjectsByLoggedUser', $this->h())->assertStatus(401);
     }
@@ -145,12 +184,12 @@ class SegurancaApiTest extends TestCase
 
     public function test_preflight_so_para_origem_autorizada(): void
     {
-        $this->call('OPTIONS', '/api/login', [], [], [], [
+        $this->call('OPTIONS', '/api/login/google', [], [], [], [
             'HTTP_ORIGIN' => self::ORIGEM,
             'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => 'POST',
         ])->assertStatus(204)->assertHeader('Access-Control-Allow-Origin', self::ORIGEM);
 
-        $this->call('OPTIONS', '/api/login', [], [], [], [
+        $this->call('OPTIONS', '/api/login/google', [], [], [], [
             'HTTP_ORIGIN' => 'https://malicioso.example',
             'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => 'POST',
         ])->assertStatus(403);
@@ -158,12 +197,11 @@ class SegurancaApiTest extends TestCase
 
     public function test_escrita_de_origem_estranha_ou_sem_origin_e_bloqueada(): void
     {
-        $this->usuario();
-        $corpo = ['email' => 'a@example.org', 'password' => 'segredo123'];
+        $corpo = ['credential' => $this->credencial()];
 
-        $this->postJson('/api/login', $corpo, ['Origin' => 'https://malicioso.example'])->assertStatus(403);
-        $this->postJson('/api/login', $corpo)->assertStatus(403);
-        $this->postJson('/api/login', $corpo, $this->h())->assertOk();
+        $this->postJson('/api/login/google', $corpo, ['Origin' => 'https://malicioso.example'])->assertStatus(403);
+        $this->postJson('/api/login/google', $corpo)->assertStatus(403);
+        $this->postJson('/api/login/google', $corpo, $this->h())->assertOk();
     }
 
     // ---------- Token do app (filtro) ----------
@@ -177,7 +215,7 @@ class SegurancaApiTest extends TestCase
         $this->getJson('/api/socialProjects', $this->h())->assertStatus(403);
         $this->getJson('/api/socialProjects', $this->h(['X-App-Key' => 'errado']))->assertStatus(403);
         $this->getJson('/api/socialProjects', $this->h(['X-App-Key' => 'token-de-teste']))->assertOk();
-        $this->postJson('/api/login', ['email' => 'a@example.org', 'password' => 'segredo123'], $this->h())->assertStatus(403);
+        $this->entrar()->assertStatus(403);
     }
 
     public function test_token_nao_substitui_o_login(): void
@@ -191,40 +229,9 @@ class SegurancaApiTest extends TestCase
 
     public function test_login_tem_limite_de_tentativas(): void
     {
-        $this->usuario();
-        $corpo = ['email' => 'a@example.org', 'password' => 'errada1'];
-
-        for ($i = 0; $i < 5; $i++) {
-            $this->postJson('/api/login', $corpo, $this->h())->assertStatus(401);
+        for ($i = 0; $i < 30; $i++) {
+            $this->postJson('/api/login/google', ['credential' => 'x'], $this->h())->assertStatus(401);
         }
-        $this->postJson('/api/login', $corpo, $this->h())->assertStatus(429);
-        // até a senha certa fica bloqueada durante a janela
-        $this->postJson('/api/login', ['email' => 'a@example.org', 'password' => 'segredo123'], $this->h())->assertStatus(429);
-    }
-
-    public function test_codigo_de_seis_digitos_nao_aceita_forca_bruta(): void
-    {
-        $u = $this->usuario();
-        $corpo = ['email' => $u->email, 'code' => '000000', 'password' => 'novasenha1'];
-
-        $statuses = [];
-        for ($i = 0; $i < 12; $i++) {
-            $statuses[] = $this->postJson('/api/resetPassword', $corpo, $this->h())->status();
-        }
-
-        $this->assertContains(429, $statuses);
-        $this->assertSame(5, count(array_filter($statuses, fn ($s) => $s !== 429)));
-    }
-
-    public function test_envio_de_email_de_recuperacao_tem_limite(): void
-    {
-        $u = $this->usuario();
-
-        $statuses = [];
-        for ($i = 0; $i < 5; $i++) {
-            $statuses[] = $this->postJson('/api/sendPasswordResetEmail', ['email' => $u->email], $this->h())->status();
-        }
-
-        $this->assertSame([200, 200, 200, 429, 429], $statuses);
+        $this->entrar()->assertStatus(429);
     }
 }

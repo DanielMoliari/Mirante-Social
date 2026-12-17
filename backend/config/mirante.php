@@ -17,6 +17,9 @@ return [
     // Vazio = filtro desligado.
     'app_token' => env('APP_CLIENT_TOKEN'),
 
+    // Login com Google: o "Client ID" do aplicativo. É público (o navegador também usa); a chave secreta do Google não é necessária.
+    'google_client_id' => env('GOOGLE_CLIENT_ID'),
+
     // Origens (https://dominio) autorizadas a chamar a API a partir do navegador.
     // CORS_ALLOWED_ORIGINS aceita várias, separadas por vírgula. FRONTEND_URL e
     // APP_URL (se https) entram automaticamente.

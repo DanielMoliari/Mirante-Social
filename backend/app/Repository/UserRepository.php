@@ -2,11 +2,9 @@
 
 namespace App\Repository;
 
+use App\Models\User;
+
 interface UserRepository
 {
-    function create($user);
-    function findByEmail($email);
-    function validateUserByEmail($email);
-    function validateUserCredentials($email, $password);
-    function updatePassword($id, $newPassword);
+    public function porContaGoogle(string $googleId, string $email, string $nome): ?User;
 }

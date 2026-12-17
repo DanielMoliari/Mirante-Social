@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\ValidationController;
 use App\Http\Controllers\PersonalizedPageController;
 use App\Http\Controllers\SocialProjectController;
 use Illuminate\Support\Facades\Route;
@@ -15,11 +14,6 @@ Route::get('/', function () {
 Route::middleware(['app.token'])->group(function () {
 
     // ---- Públicas (limite de requisições por rota) ----
-    Route::post('/users', [UserController::class, 'create'])->middleware('throttle:cadastro');
-    Route::post('/verifyEmail', [ValidationController::class, 'verifyCode'])->middleware('throttle:codigo');
-    Route::post('sendPasswordResetEmail', [UserController::class, 'sendPasswordResetEmail'])->middleware('throttle:envia-email');
-    Route::post('resetPassword', [UserController::class, 'resetPassword'])->middleware('throttle:codigo');
-
     Route::middleware('throttle:api')->group(function () {
         Route::get('/personalized-page/{slug}', [PersonalizedPageController::class, 'getPersonalizedPage']);
         Route::get('/socialProjects', [SocialProjectController::class, 'getAllProjects'])->middleware('cache.headers:public;max_age=20;etag');
@@ -30,6 +24,9 @@ Route::middleware(['app.token'])->group(function () {
     Route::middleware(['web', 'throttle:api'])->group(function () {
         Route::get('/verifyIfIsLogged', [UserController::class, 'verifyIfIsLogged']);
         Route::post('/logout', [UserController::class, 'logout']);
+    });
+    Route::middleware(['web', 'throttle:login'])->group(function () {
+        Route::post('/login/google', [UserController::class, 'loginGoogle']);
     });
 
     // ---- Exigem usuário logado (401 sem sessão válida) ----
