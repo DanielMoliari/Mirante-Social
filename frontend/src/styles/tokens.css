@@ -1,0 +1,84 @@
+/*
+  Mirante Social: "a vista é de todo mundo".
+  Manhã na serra: névoa azulada, azul das montanhas como tinta e o amarelo do sol (e da pessoa da marca)
+  só onde algo pede atenção. Os mesmos tons do horizonte visto do Morro da Cruz.
+*/
+:root {
+  /* superfícies */
+  --bruma: #EEF4F7;
+  --bruma-2: #DEE9EF;
+  --papel: #FCFEFF;
+  --serra: #0F2F3D;
+  --serra-2: #17414F;
+  --serra-3: #23596A;
+
+  /* texto */
+  --tinta: #0F2F3D;
+  --tinta-2: #3A5866;   /* 6,6:1 sobre a bruma */
+  --tinta-3: #567080;   /* 4,6:1 sobre a bruma: só texto auxiliar grande */
+  --sobre-escuro: #EEF4F7;
+  --sobre-escuro-2: #B7CDD6;
+
+  /* marca */
+  --mata: #0B6670;      /* ação principal; branco sobre ela: 6,2:1 */
+  --mata-2: #084F58;
+  --mata-3: #063F47;
+  --ipe: #FFC21A;       /* o amarelo do sol e da marca; tinta sobre ele: 9:1 */
+  --ipe-2: #FFDF85;
+  --ipe-3: #FFF2CC;
+  --ceu: #D3E5EC;
+  --lago: #2A6A8C;
+
+  /* estados */
+  --erro: #B3261E;
+  --erro-fundo: #FBE9E7;
+  --ok: #0B6670;
+  --ok-fundo: #DDEFE6;
+  --aviso-fundo: #FFF2CC;
+
+  /* linhas */
+  --linha: rgba(15, 47, 61, .14);
+  --linha-forte: rgba(15, 47, 61, .28);
+  --curva: rgba(11, 102, 112, .22);       
+  --curva-mestra: rgba(11, 102, 112, .42);
+
+  /* tipografia */
+  --f-titulo: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --f-texto: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+  /* forma */
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-l: 24px;
+  --r-xl: 32px;
+  --sombra-1: 0 1px 2px rgba(15, 47, 61, .06), 0 6px 18px -10px rgba(15, 47, 61, .22);
+  --sombra-2: 0 2px 4px rgba(15, 47, 61, .06), 0 22px 44px -22px rgba(15, 47, 61, .38);
+  --sombra-3: 0 30px 80px -30px rgba(8, 30, 40, .55);
+
+  /* movimento */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --t-1: 140ms;
+  --t-2: 240ms;
+  --t-3: 460ms;
+
+  /* layout */
+  --cab: 68px;                     /* altura do cabeçalho */
+  --nav-baixo: 0px;                /* altura da barra inferior do celular */
+  --largura: min(1680px, 100% - 2 * clamp(20px, 4vw, 72px));
+  --largura-texto: 68ch;
+}
+
+@media (max-width: 859px) {
+  :root { --cab: 60px; --nav-baixo: calc(68px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* cores por área de atuação (chip, pin, selo): tinta sobre fundo claro >= 4,5:1 */
+:root {
+  --a-educacao: #2A6A8C;    --a-educacao-bg: #E1EEF4;
+  --a-saude: #A33A5B;       --a-saude-bg: #F6E4EA;
+  --a-cultura: #6B4FA0;     --a-cultura-bg: #ECE6F5;
+  --a-esporte: #7A4F00;     --a-esporte-bg: #F7EBCF;
+  --a-ambiente: #1B6B50;    --a-ambiente-bg: #DDEFE6;
+  --a-assistencia: #A24A14; --a-assistencia-bg: #F8E6DA;
+}

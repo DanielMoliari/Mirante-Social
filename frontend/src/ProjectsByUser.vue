@@ -1,347 +1,125 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import { ElMessageBox, ElMessage } from "element-plus";
-import { useRouter } from "vue-router";
-import { PresenterSocialProject } from "@/Presenters/PresenterSocialProject";
-import EditSocialProject from "@/EditSocialProject.vue";
+import type { ProjetoApi } from '@/types/projeto'
+import { ref, onMounted } from 'vue'
+import { RouterLink } from 'vue-router'
+import { PhPlus, PhPencilSimple, PhTrash, PhArrowUpRight, PhFolderOpen, PhLinkSimple } from '@phosphor-icons/vue'
+import { PresenterSocialProject } from '@/Presenters/PresenterSocialProject'
+import EditSocialProject from '@/EditSocialProject.vue'
+import AreaSelo from '@/components/AreaSelo.vue'
+import UiButton from '@/components/ui/UiButton.vue'
+import SerraHorizonte from '@/components/ui/SerraHorizonte.vue'
+import { areaDe } from '@/data/areas'
+import { imagemUrl } from '@/utils/texto'
+import { confirmar } from '@/composables/useConfirm'
+import { toast } from '@/composables/useToast'
 
-const router = useRouter();
-const presenter = new PresenterSocialProject();
+const presenter = new PresenterSocialProject()
+const carregando = ref(true)
+const falhou = ref(false)
+const projetos = ref<ProjetoApi[]>([])
+const editando = ref(false)
+const editId = ref<number | null>(null)
+const editTemPagina = ref(false)
+const apagando = ref<number | null>(null)
 
-const loading = ref(true);
-const projects = ref<any[]>([]);
+function editar(p: ProjetoApi) { editId.value = p.id; editTemPagina.value = !!p.has_personalized_page; editando.value = true }
 
-const showModal = ref(false);
-const editId = ref<number | null>(null);
-const editHasPage = ref(false);
-
-function editProject(project: any) {
-  editId.value = project.id;
-  editHasPage.value = !!project.has_personalized_page;
-  showModal.value = true;
+async function recarregar() {
+  const r = await presenter.GetProjectsByLoggedUser()
+  if (r?.success) projetos.value = r.data
 }
-
-const reloadProjects = async () => {
-  const response = await presenter.GetProjectsByLoggedUser();
-  if (response?.success) projects.value = response.data;
-};
-
-const imageUrl = (path: string | null) => {
-  if (!path) return null;
-  return `${import.meta.env.VITE_API_URL}/storage/${path}`;
-};
-
 onMounted(async () => {
-  const response = await presenter.GetProjectsByLoggedUser();
-  if (response?.success) projects.value = response.data;
-  loading.value = false;
-});
-
-async function deleteProject(id: number) {
   try {
-    await ElMessageBox.confirm(
-      "Tem certeza que deseja apagar este projeto? Essa ação não pode ser desfeita.",
-      "Atenção",
-      {
-        type: "warning",
-        confirmButtonText: "Apagar",
-        cancelButtonText: "Cancelar",
-      }
-    );
-    const result = await presenter.DeleteProject(id);
-    if (result?.success) {
-      projects.value = projects.value.filter(p => p.id !== id);
-      ElMessage.success("Projeto removido com sucesso.");
-    } else {
-      ElMessage.error("Não foi possível remover o projeto. Tente novamente.");
-    }
-  } catch {}
+    const r = await presenter.GetProjectsByLoggedUser()
+    if (r?.success) projetos.value = r.data
+    else falhou.value = true
+  } catch { falhou.value = true }
+  carregando.value = false
+})
+
+async function apagar(p: ProjetoApi) {
+  const ok = await confirmar({ titulo: 'Apagar este projeto?', texto: `“${p.name}” sai da lista e do mapa, e não dá para desfazer.`, confirmar: 'Apagar', perigo: true })
+  if (!ok) return
+  apagando.value = p.id
+  try {
+    const r = await presenter.DeleteProject(p.id)
+    if (r?.success) { projetos.value = projetos.value.filter(x => x.id !== p.id); toast.ok('Projeto apagado.') }
+    else toast.erro('Não deu para apagar agora. Tente de novo.')
+  } finally { apagando.value = null }
 }
 </script>
 
 <template>
-  <div class="page">
-    <EditSocialProject
-      v-model="showModal"
-      :project-id="editId"
-      :has-personalized-page="editHasPage"
-      @updated="reloadProjects"
-    />
+  <div class="meus cont">
+    <EditSocialProject v-model="editando" :project-id="editId" :has-personalized-page="editTemPagina" @updated="recarregar" />
 
-    <!-- Cabeçalho -->
-    <div class="page-header">
-      <div class="page-header-text">
-        <h1 class="page-title">Meus Projetos</h1>
-        <p class="page-subtitle">Gerencie e acompanhe os projetos sociais cadastrados</p>
+    <header class="meus-cab">
+      <div>
+        <h1 class="t-secao">Meus projetos</h1>
+        <p class="lide">Mude o que quiser, quando quiser. A alteração vale na hora para todo mundo.</p>
       </div>
-      <button class="btn-new" @click="router.push('/createSocialProject')">
-        ＋ Criar Novo Projeto
-      </button>
+      <UiButton v-if="carregando || falhou || projetos.length" to="/createSocialProject" tamanho="g"><PhPlus :size="20" weight="bold" aria-hidden="true" />Cadastrar projeto</UiButton>
+    </header>
+
+    <div v-if="carregando" class="grade" aria-busy="true" aria-label="Carregando seus projetos">
+      <div v-for="i in 3" :key="i" class="esq-c"><div class="esq" style="aspect-ratio:16/9;border-radius:0"></div><div class="esq" style="height:22px;margin:16px 20px 0;width:40%"></div><div class="esq" style="height:28px;margin:0 20px"></div></div>
     </div>
 
-    <!-- Loading -->
-    <el-skeleton v-if="loading" animated :count="3" />
-
-    <!-- Estado vazio -->
-    <div v-else-if="projects.length === 0" class="empty-state">
-      <img src="/MiranteSocial.png" alt="Mirante Social" class="empty-logo" />
-      <p class="empty-title">Nenhum projeto cadastrado ainda</p>
-      <p class="empty-sub">Clique em "Criar Novo Projeto" para começar!</p>
+    <div v-else-if="falhou" class="folha estado" role="alert">
+      <h2>Não conseguimos carregar seus projetos.</h2>
+      <p>Confira sua internet e tente de novo.</p>
+      <UiButton variante="claro" @click="$router.go(0)">Tentar de novo</UiButton>
     </div>
 
-    <!-- Cards -->
-    <div v-else class="cards-grid">
-      <div
-        v-for="project in projects"
-        :key="project.id"
-        class="myp-card"
-      >
-        <!-- Imagem topo -->
-        <img
-          v-if="imageUrl(project.image_path)"
-          :src="imageUrl(project.image_path) as string"
-          class="myp-card-top"
-        />
-        <div v-else class="myp-card-top myp-card-no-image">
-          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    <div v-else-if="!projetos.length" class="folha estado vazio">
+      <SerraHorizonte />
+      <PhFolderOpen :size="56" weight="duotone" class="vazio-ic" aria-hidden="true" />
+      <h2>Você ainda não cadastrou nenhum projeto</h2>
+      <p>São quatro etapas. Dá para corrigir tudo depois.</p>
+      <UiButton to="/createSocialProject" variante="ipe"><PhPlus :size="20" weight="bold" aria-hidden="true" />Cadastrar projeto</UiButton>
+    </div>
+
+    <ul v-else class="grade" role="list">
+      <li v-for="(p, i) in projetos" :key="p.id" v-reveal="(i % 3) + 1" class="meu folha">
+        <div class="meu-foto" :style="{ '--fundo': areaDe(p.activity_area).fundo, '--cor': areaDe(p.activity_area).cor }">
+          <img v-if="p.image_path" :src="imagemUrl(p.image_path)" :alt="`Foto do projeto ${p.name}`" loading="lazy" decoding="async" width="640" height="360" />
+          <component :is="areaDe(p.activity_area).icone" v-else :size="48" weight="duotone" aria-hidden="true" />
         </div>
-
-        <!-- Corpo do card -->
-        <div class="myp-card-body">
-          <div class="myp-card-top-row">
-            <span class="myp-badge">{{ project.activity_area || "Área não informada" }}</span>
-            <span v-if="project.has_personalized_page" class="myp-badge-page">
-              <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              Página ativa
-            </span>
+        <div class="meu-corpo">
+          <div class="meu-selos">
+            <AreaSelo v-if="p.activity_area" :area="p.activity_area" />
+            <span v-else class="selo">Área não informada</span>
+            <span v-if="p.has_personalized_page" class="selo pagina"><PhLinkSimple :size="14" weight="bold" aria-hidden="true" />Tem página própria</span>
           </div>
-          <p class="myp-card-name">{{ project.name }}</p>
-
-          <div class="myp-card-actions">
-            <button class="btn-edit" @click="editProject(project)">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-              Editar
-            </button>
-            <button class="btn-danger" @click="deleteProject(project.id)">Apagar</button>
+          <h2 class="meu-nome">{{ p.name }}</h2>
+          <div class="meu-acoes">
+            <UiButton variante="claro" tamanho="p" @click="editar(p)"><PhPencilSimple :size="18" weight="bold" aria-hidden="true" />Editar<span class="sr-only">: {{ p.name }}</span></UiButton>
+            <RouterLink v-if="p.personalized_slug" :to="`/personalizedPages/${p.personalized_slug}`" class="btn fantasma p">Ver página<PhArrowUpRight :size="16" weight="bold" aria-hidden="true" /></RouterLink>
+            <UiButton variante="perigo-claro" tamanho="p" :carregando="apagando === p.id" @click="apagar(p)"><PhTrash :size="18" weight="bold" aria-hidden="true" />Apagar<span class="sr-only">: {{ p.name }}</span></UiButton>
           </div>
         </div>
-      </div>
-    </div>
+      </li>
+    </ul>
   </div>
 </template>
 
 <style scoped>
-.page {
-  padding: 100px 32px 60px;
-  min-height: 100vh;
-  background: #F0FDF4;
-  font-family: 'Nunito', sans-serif;
-}
-
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  max-width: 1200px;
-  margin: 0 auto 36px;
-}
-
-.page-title {
-  font-size: 28px;
-  font-weight: 900;
-  color: #022C22;
-  margin: 0 0 4px;
-}
-
-.page-subtitle {
-  font-size: 15px;
-  color: #065F46;
-  margin: 0;
-}
-
-.btn-new {
-  background: #059669;
-  color: #fff;
-  border: none;
-  border-radius: 14px;
-  padding: 14px 24px;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 4px 16px rgba(5, 150, 105, 0.30);
-  transition: background 0.2s, transform 0.15s;
-  font-family: 'Nunito', sans-serif;
-}
-
-.btn-new:hover {
-  background: #047857;
-  transform: translateY(-1px);
-}
-
-.empty-logo {
-  height: 72px;
-  width: auto;
-  border-radius: 14px;
-  opacity: 0.5;
-  margin-bottom: 8px;
-}
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-@media (max-width: 900px) {
-  .cards-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 580px) {
-  .cards-grid { grid-template-columns: 1fr; }
-}
-
-.myp-card {
-  background: #fff;
-  border: 2px solid #F0FDF4;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.08);
-  transition: box-shadow 0.2s, transform 0.2s;
-  display: flex;
-  flex-direction: column;
-}
-
-.myp-card:hover {
-  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.16);
-  transform: translateY(-2px);
-}
-
-.myp-card-top {
-  width: 100%;
-  height: 116px;
-  object-fit: cover;
-  display: block;
-}
-
-.myp-card-no-image {
-  background: #D1FAE5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #059669;
-}
-
-.myp-card-body {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-}
-
-.myp-card-top-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.myp-badge {
-  display: inline-block;
-  background: #D1FAE5;
-  color: #065F46;
-  font-size: 12px;
-  font-weight: 800;
-  border-radius: 20px;
-  padding: 3px 10px;
-}
-
-.myp-badge-page {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: #EFF6FF;
-  color: #2563EB;
-  font-size: 11px;
-  font-weight: 800;
-  border-radius: 20px;
-  padding: 3px 9px;
-}
-
-.myp-card-name {
-  font-size: 15px;
-  font-weight: 800;
-  color: #022C22;
-  margin: 0;
-  line-height: 1.4;
-  flex: 1;
-}
-
-.myp-card-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: auto;
-}
-
-.btn-edit {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px;
-  border-radius: 9px;
-  border: none;
-  background: #F0FDF4;
-  color: #065F46;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  font-family: 'Nunito', sans-serif;
-  transition: background 0.2s, color 0.2s;
-}
-
-.btn-edit:hover {
-  background: #059669;
-  color: #fff;
-}
-
-.btn-danger {
-  padding: 9px 14px;
-  border-radius: 9px;
-  background: rgba(239, 68, 68, 0.08);
-  color: #DC2626;
-  font-size: 13px;
-  font-weight: 800;
-  border: none;
-  cursor: pointer;
-  font-family: 'Nunito', sans-serif;
-  transition: background 0.2s;
-}
-
-.btn-danger:hover {
-  background: rgba(239, 68, 68, 0.18);
-}
-
-.empty-state {
-  text-align: center;
-  padding: 80px 24px;
-}
-
-.empty-title {
-  font-size: 20px;
-  font-weight: 800;
-  color: #022C22;
-  margin: 0 0 8px;
-}
-
-.empty-sub {
-  font-size: 15px;
-  color: #065F46;
-  margin: 0;
-}
+.meus { padding-block: clamp(24px, 4vw, 56px) 0; display: grid; gap: clamp(20px, 3vw, 40px); }
+.meus-cab { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+.meus-cab h1 { margin: 6px 0 8px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(16px, 2vw, 28px); padding: 0; }
+.meu { overflow: hidden; display: flex; flex-direction: column; transition: box-shadow var(--t-2) var(--ease), transform var(--t-2) var(--ease); }
+@media (hover: hover) { .meu:hover { box-shadow: var(--sombra-2); transform: translateY(-3px); } }
+.meu-foto { aspect-ratio: 16 / 9; display: grid; place-items: center; color: var(--cor); background: repeating-radial-gradient(circle at 25% 40%, transparent 0 16px, color-mix(in srgb, var(--cor) 16%, transparent) 16px 17px), var(--fundo); overflow: hidden; }
+.meu-foto img { width: 100%; height: 100%; object-fit: cover; }
+.meu-corpo { padding: 18px 20px 20px; display: grid; gap: 12px; flex: 1; align-content: start; }
+.meu-selos { display: flex; gap: 8px; flex-wrap: wrap; }
+.selo.pagina { --bg: var(--ipe-3); --fg: #6B4400; }
+.meu-nome { font-size: 1.35rem; overflow-wrap: anywhere; }
+.meu-acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.esq-c { background: var(--papel); border-radius: var(--r-l); overflow: hidden; border: 1px solid var(--linha); padding-bottom: 20px; display: grid; gap: 12px; }
+.estado { padding: clamp(36px, 6vw, 72px) 20px; display: grid; gap: 12px; justify-items: center; text-align: center; position: relative; overflow: hidden; isolation: isolate; }
+.estado.vazio > :first-child { position: absolute; inset: 0; z-index: -1; opacity: .8; -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent); mask-image: radial-gradient(closest-side, #000 30%, transparent); }
+.vazio-ic { color: var(--mata); }
+.estado p { color: var(--tinta-2); }
 </style>

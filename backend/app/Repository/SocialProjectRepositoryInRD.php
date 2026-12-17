@@ -19,18 +19,33 @@ class SocialProjectRepositoryInRD implements SocialProjectRepository
     {   
         return SocialProject::create($data);
     }
+    /**
+     * Lista pública: só as colunas que a tela usa (sem user_id nem e-mail de contato)
+     * e o endereço da página personalizada numa subconsulta, para o front não fazer uma chamada por projeto.
+     */
     public function allProjects()
     {
-        return SocialProject::all();
+        return SocialProject::query()
+            ->select([
+                'social_projects.id', 'name', 'description', 'address', 'district', 'city', 'state', 'zip_code',
+                'phone', 'website_url', 'instagram_url', 'facebook_url', 'operating_hours', 'mission', 'needs',
+                'visual_color', 'activity_area', 'target_audiences', 'image_path', 'lat', 'lng',
+            ])
+            ->selectSub(
+                PersonalizedPage::query()->select('url')->whereColumn('social_project_id', 'social_projects.id')->limit(1),
+                'personalized_slug'
+            )
+            ->orderBy('social_projects.id')
+            ->get();
     }
     public function projectsByUserId(int $userId)
     {
         $projects = SocialProject::where('user_id', $userId)->get();
-        $pageIds = PersonalizedPage::whereIn('social_project_id', $projects->pluck('id'))
-            ->pluck('social_project_id')
-            ->flip();
-        return $projects->map(function ($p) use ($pageIds) {
-            $p->has_personalized_page = $pageIds->has($p->id);
+        $slugs = PersonalizedPage::whereIn('social_project_id', $projects->pluck('id'))
+            ->pluck('url', 'social_project_id');
+        return $projects->map(function ($p) use ($slugs) {
+            $p->has_personalized_page = $slugs->has($p->id);
+            $p->personalized_slug = $slugs->get($p->id);
             return $p;
         });
     }
