@@ -45,6 +45,8 @@ export function rotaLink(p: { address?: string | null; district?: string | null;
 }
 
 export const apiUrl = (import.meta.env.VITE_API_URL as string) ?? ''
+/** Logo vindo da foto de perfil pública do projeto (carga de projetos reais): mostrado em círculo. */
+export const ehLogo = (caminho?: string | null) => !!caminho && caminho.includes('projectsImages/logos/')
 export const imagemUrl = (caminho?: string | null) => (caminho ? (caminho.startsWith('http') ? caminho : `${apiUrl}/storage/${caminho}`) : '')
 
 /** Cor #rrggbb válida, senão a cor padrão da marca. */

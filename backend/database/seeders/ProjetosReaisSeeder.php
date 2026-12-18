@@ -53,6 +53,10 @@ class ProjetosReaisSeeder extends Seeder
                     'lat'              => $p['lat'] ?? null,
                     'lng'              => $p['lng'] ?? null,
                 ];
+                // imagem só quando a carga tem uma: não apaga foto enviada depois pela tela
+                if (! empty($p['image_path'])) {
+                    $dados['image_path'] = $p['image_path'];
+                }
                 $projeto = SocialProject::firstOrNew(['user_id' => $dono->id, 'name' => $p['name']]);
                 $projeto->exists ? $atualizados++ : $novos++;
                 $projeto->fill($dados)->save();

@@ -7,7 +7,7 @@ import ProjectDetailsModal from '@/ProjectDetailsModal.vue'
 import AreaSelo from '@/components/AreaSelo.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import { AREAS, TODAS, areaDe, CENTRO } from '@/data/areas'
-import { normalizar, listaDePublicos, imagemUrl, zapLink, rotaLink } from '@/utils/texto'
+import { normalizar, listaDePublicos, imagemUrl, ehLogo, zapLink, rotaLink } from '@/utils/texto'
 import { criarMapa, coordenadasDe, type MapaSite, type Marcador } from '@/utils/mapa'
 import { criarPin } from '@/utils/pin'
 
@@ -44,7 +44,12 @@ function montarPopup(p: ProjetoApi): HTMLElement {
   const a = areaDe(p.activity_area)
   const raiz = el('div', 'pop')
   if (p.image_path) {
-    const f = el('div', 'pop-foto'); const img = el('img'); img.src = imagemUrl(p.image_path); img.alt = ''; img.loading = 'lazy'; img.onerror = () => f.remove(); f.append(img); raiz.append(f)
+    const f = el('div', 'pop-foto'); const img = el('img'); img.src = imagemUrl(p.image_path); img.alt = ''; img.loading = 'lazy'; img.onerror = () => f.remove()
+    if (ehLogo(p.image_path)) {
+      // logo pequeno: círculo sobre uma cópia desfocada, como no cartão
+      f.classList.add('pop-logo'); const fundo = el('img', 'pop-logo-fundo'); fundo.src = img.src; fundo.alt = ''; fundo.loading = 'lazy'; f.append(fundo)
+    }
+    f.append(img); raiz.append(f)
   }
   const c = el('div', 'pop-corpo')
   const selo = el('span', 'selo', p.activity_area || 'Geral'); selo.style.setProperty('--bg', a.fundo); selo.style.setProperty('--fg', a.cor)
@@ -247,6 +252,9 @@ onUnmounted(() => { saiu = true; mapa?.destruir(); mapa = null; marcadores.clear
 .leaflet-container .leaflet-popup a.leaflet-popup-close-button { top: 8px; right: 8px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--papel); color: var(--serra); font-size: 22px; line-height: 1; box-shadow: var(--sombra-1); }
 .pop { width: 290px; font-family: var(--f-texto); }
 .pop-foto { height: 128px; overflow: hidden; } .pop-foto img { width: 100%; height: 100%; object-fit: cover; }
+.pop-logo { position: relative; display: grid; place-items: center; background: var(--papel); }
+.pop-logo img:not(.pop-logo-fundo) { position: relative; width: 84px; height: 84px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 8px 20px -8px rgba(8, 30, 40, .45); }
+.pop-logo .pop-logo-fundo { position: absolute; inset: -20%; width: 140%; height: 140%; filter: blur(22px) saturate(1.3); opacity: .6; }
 .pop-corpo { padding: 14px 16px 16px; display: grid; gap: 8px; justify-items: start; }
 .pop-nome { font-size: 1.2rem; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
 .pop-desc { margin: 0; font-size: .92rem; color: var(--tinta-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; line-height: 1.4; }

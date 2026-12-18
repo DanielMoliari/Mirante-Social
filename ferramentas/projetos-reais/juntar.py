@@ -225,10 +225,23 @@ def main():
             t = t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0] + '…'
         return t
 
+    # imagens baixadas por imagens.py: foto de perfil (logo, em círculo) ou capa larga do site
+    arq_mapa = Path(__file__).parent / 'imagens' / 'mapa.json'
+    imagens = json.loads(arq_mapa.read_text()) if arq_mapa.exists() else {}
+
+    def imagem(nome):
+        i = imagens.get(nome)
+        if not i or i.get('rejeitada'):  # rejeitada na revisão: placa com dado pessoal, imagem ilegível
+            return None
+        larga = i['tamanho'][0] / i['tamanho'][1] > 1.25
+        return f"projectsImages/{'fotos' if larga else 'logos'}/{i['arquivo']}"
+
     def limpo(p):
         pub = [x for x in PUBLICOS if x in (p.get('publicos') or [])]
+        nome = p['nome'].strip().replace(' | ', ' - ')
         return {
-            'name': p['nome'].strip().replace(' | ', ' - '),
+            'name': nome,
+            'image_path': imagem(nome),
             'description': p['descricao'].strip(),
             'mission': corta(p.get('missao'), 300),
             'activity_area': p['area'],

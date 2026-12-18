@@ -1,6 +1,7 @@
 [
  {
   "name": "A Árvore que Dá Livros",
+  "image_path": "projectsImages/logos/a-arvore-que-da-livros.webp",
   "description": "Campanha natalina de incentivo à leitura que acontece em Nova Friburgo desde 2012. A população doa livros em pontos de recolhimento divulgados no perfil; no evento anual, que em 2026 foi a 15ª edição (12/12, na Usina Cultural Energisa, com Café Literário), uma árvore é montada e os livros arrecadados são entregues em doação. Participar é de graça: basta doar ou comparecer.",
   "mission": "Promover o amor e o acesso à literatura junto com o espírito de partilha do Natal.",
   "activity_area": "Educação",
@@ -31,6 +32,7 @@
  },
  {
   "name": "ADINF - Associação dos Diabéticos de Nova Friburgo",
+  "image_path": "projectsImages/logos/adinf-associacao-dos-diabeticos-de-nova-friburgo.webp",
   "description": "Associação que reúne e apoia pessoas com diabetes em Nova Friburgo e atende famílias em vulnerabilidade cadastradas. Em 2024 foi parceira de projeto de extensão da UFF sobre cuidados integrados com pacientes diabéticos no SUS.",
   "mission": null,
   "activity_area": "Saúde",
@@ -63,6 +65,7 @@
  },
  {
   "name": "AFAPE - Associação Friburguense de Amigos e Pais do Educando",
+  "image_path": null,
   "description": "Entidade filantrópica pioneira na cidade no atendimento a pessoas com deficiência ou necessidades educacionais específicas. Atende cerca de 420 pessoas diretamente (crianças, jovens e adultos) com educação especial, saúde, cultura, lazer e assistência social, e recebe gente de municípios vizinhos.",
   "mission": "Atender pessoas com deficiência ou necessidades educacionais específicas, com educação, saúde, cultura, lazer e assistência social.",
   "activity_area": "Assistência Social",
@@ -97,6 +100,7 @@
  },
  {
   "name": "AFRIDEV - Associação Friburguense de Integração do Deficiente Visual",
+  "image_path": null,
   "description": "Associação sem fins lucrativos, fundada em 1990, que atende pessoas com deficiência visual e trabalha pela inclusão delas na sociedade. Promove o Dia do Bengalaço, caminhada anual que chama atenção para a acessibilidade dos espaços públicos, e participa de ações inclusivas na cidade.",
   "mission": "Promover a inclusão social das pessoas com deficiência visual.",
   "activity_area": "Assistência Social",
@@ -130,6 +134,7 @@
  },
  {
   "name": "Aldeia da Criança Alegre (Kinderdorf Rio) - núcleos de Nova Friburgo",
+  "image_path": "projectsImages/logos/aldeia-da-crianca-alegre-kinderdorf-rio-nucleos-de-nova-friburgo.webp",
   "description": "ONG fundada em 1968 que trabalha com crianças, adolescentes e famílias em situação de pobreza. Em Nova Friburgo mantém atividades no contraturno escolar nos núcleos de Centenário e Conselheiro Paulino (apoio pedagógico, capoeira, música, dança, informática, oficina das emoções), oficina de corte e costura para jovens e apoio a creches comunitárias.",
   "mission": "Garantir os direitos de crianças e adolescentes e apoiar a emancipação de famílias em vulnerabilidade social.",
   "activity_area": "Educação",
@@ -163,6 +168,7 @@
  },
  {
   "name": "Alumiar - Associação Agroecológica e de Agricultura Familiar de Lumiar e Arredores",
+  "image_path": "projectsImages/logos/alumiar-associacao-agroecologica-e-de-agricultura-familiar-de-lumiar-e.webp",
   "description": "Associação criada em 2016 que estimula a agroecologia entre agricultores familiares e artesãos de Lumiar e São Pedro da Serra. Mantém uma feira agroecológica aos domingos, onde vendem alimentos produzidos sem agrotóxicos e artesanato local, e já organizou exposições agroecológicas na praça de Lumiar.",
   "mission": "Fortalecer a agroecologia e a agricultura familiar em Lumiar, São Pedro da Serra e arredores.",
   "activity_area": "Meio Ambiente",
@@ -194,6 +200,7 @@
  },
  {
   "name": "AMA-Lumiar - Associação de Moradores e Amigos de Lumiar",
+  "image_path": null,
   "description": "Associação de moradores de Lumiar que organiza a festa de aniversário do distrito, cuida do lago da vila e leva demandas da comunidade à prefeitura. Em 2025 reuniu moradores na Ação Rural para encontros sobre prevenção de riscos e primeiros socorros em parceria com a Defesa Civil.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -225,6 +232,7 @@
  },
  {
   "name": "AMASPS - Associação de Moradores e Amigos de São Pedro da Serra",
+  "image_path": "projectsImages/logos/amasps-associacao-de-moradores-e-amigos-de-sao-pedro-da-serra.webp",
   "description": "Associação de moradores de São Pedro da Serra, uma das mais antigas da região, que reúne moradores, proprietários e veranistas do 7º distrito para defender melhorias em saúde, educação, transporte, saneamento e turismo. Mantém canais comunitários de informação e realiza eleição aberta à comunidade (a última, em dezembro de 2024, teve mais de 200 votos).",
   "mission": "Melhorar a qualidade de vida local em saúde, educação, transporte, saneamento, agricultura e turismo.",
   "activity_area": "Assistência Social",
@@ -254,6 +262,7 @@
  },
  {
   "name": "Ambulatório Bento XVI",
+  "image_path": null,
   "description": "Ambulatório gratuito mantido por voluntários ligados à Diocese de Nova Friburgo, que atende moradores de baixa renda desde 2012. Oferece consultas médicas de várias especialidades, psicologia, nutrição, fonoaudiologia, fisioterapia, odontologia, orientação a dependentes químicos e farmácia com medicamentos gratuitos. Cerca de 4,2 mil pessoas cadastradas dependem dele.",
   "mission": "Oferecer atendimento de saúde gratuito a pessoas de baixa renda.",
   "activity_area": "Saúde",
@@ -284,6 +293,7 @@
  },
  {
   "name": "AMMA - Associação das Mulheres Mastectomizadas de Nova Friburgo",
+  "image_path": "projectsImages/logos/amma-associacao-das-mulheres-mastectomizadas-de-nova-friburgo.webp",
   "description": "Associação de apoio a mulheres que passaram por mastectomia em Nova Friburgo. Distribui informação e acolhe em campanhas como o Outubro Rosa e o Dia da Mulher, e em 2026 recebeu oferta gratuita de micropigmentação de aréolas para suas assistidas.",
   "mission": null,
   "activity_area": "Saúde",
@@ -313,6 +323,7 @@
  },
  {
   "name": "APAC - Associação dos Pais e Amigos da Criança de Nova Friburgo",
+  "image_path": "projectsImages/logos/apac-associacao-dos-pais-e-amigos-da-crianca-de-nova-friburgo.webp",
   "description": "Associação que atende crianças, adolescentes e famílias com psicologia, fonoaudiologia, psicopedagogia e outros serviços, parte gratuita por convênios com o poder público e parte a preços populares no Centro de Apoio Social. Também tem convivência e fortalecimento de vínculos e grupos de apoio às famílias.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -340,6 +351,7 @@
  },
  {
   "name": "APAE de Nova Friburgo",
+  "image_path": "projectsImages/logos/apae-de-nova-friburgo.webp",
   "description": "Associação de pais e amigos de pessoas com deficiência intelectual e múltipla. Mantém o Centro Educacional Rafael Mello Pacheco e o Centro Dia Especializado, com atendimento multidisciplinar, atividades culturais e esportivas (Olimpíadas, Festival Nossa Arte) e apoio a famílias, incluindo pessoas com autismo.",
   "mission": "Promover a atenção integral à pessoa com deficiência intelectual e múltipla e a defesa de seus direitos.",
   "activity_area": "Assistência Social",
@@ -376,6 +388,7 @@
  },
  {
   "name": "Aprosol - Associação dos Pequenos Produtores Rurais da Comunidade de São Lourenço",
+  "image_path": "projectsImages/logos/aprosol-associacao-dos-pequenos-produtores-rurais-da-comunidade-de-sao.webp",
   "description": "Associação de pequenos agricultores familiares de Campo do Coelho. Organiza a Festa do Produtor Rural, em que o público é convidado a levar 1 kg de alimento não perecível, repassado a instituições da cidade que atendem pessoas necessitadas. Também serve de ponto de encontro com órgãos federais para mutirão de documentação de trabalhadoras rurais e regularização de crédito fundiário para famílias.",
   "mission": "Fortalecer a agricultura familiar e ajudar famílias rurais e instituições da cidade.",
   "activity_area": "Assistência Social",
@@ -403,6 +416,7 @@
  },
  {
   "name": "ASSAMAM - Associação dos Amigos e Moradores do Amparo",
+  "image_path": null,
   "description": "Associação de moradores do distrito de Amparo que organiza o Festival Cultural de Amparo, com música, dança e apresentações gratuitas na Rua dos Guarda-Chuvas Coloridos, e cuida de ações comunitárias na praça. Sua sede recebe cursos para a comunidade, como o treinamento de voluntários do núcleo comunitário de Defesa Civil em agosto de 2025.",
   "mission": null,
   "activity_area": "Cultura",
@@ -433,6 +447,7 @@
  },
  {
   "name": "Associação Caminho Azul",
+  "image_path": null,
   "description": "Associação filantrópica e assistencial de Nova Friburgo voltada a crianças com autismo de famílias de baixa renda e aos seus familiares. Atua com atendimento multiprofissional, ações socioculturais, orientação jurídica, esporte, formação de profissionais e pesquisa. Apoiou o 6º Simpósio sobre Autismo da UFF, realizado na cidade em abril de 2025.",
   "mission": "Dar assistência a crianças autistas carentes e às suas famílias.",
   "activity_area": "Saúde",
@@ -462,6 +477,7 @@
  },
  {
   "name": "Associação Cultural Viva Lumiar",
+  "image_path": null,
   "description": "Associação cultural de Lumiar, fundada em 2008, que apoia projetos de arte e cultura para a comunidade. Apoiou a oficina gratuita de percussão Entrando no Samba, para crianças de 8 a 12 anos, e a mostra de música e arte Pintando Sons, em São Pedro da Serra.",
   "mission": null,
   "activity_area": "Cultura",
@@ -493,6 +509,7 @@
  },
  {
   "name": "Associação de Capoeira Nativos da Serra",
+  "image_path": "projectsImages/logos/associacao-de-capoeira-nativos-da-serra.webp",
   "description": "Grupo de capoeira de Nova Friburgo, com mais de 20 anos, liderado pelo Mestre Caroço. Dá aulas na Sociedade Esportiva Friburguense e leva a capoeira a escolas, projetos e campanhas sociais, com núcleos coordenados por alunos, inclusive para crianças pequenas aos sábados. Faz batizados anuais com centenas de participantes.",
   "mission": null,
   "activity_area": "Cultura",
@@ -523,6 +540,7 @@
  },
  {
   "name": "Associação de Moradores de Macaé de Cima",
+  "image_path": null,
   "description": "Associação de moradores de Macaé de Cima, na área de proteção ambiental do mesmo nome, que organiza mutirões de moradores para conservar a estrada de acesso, reúne doações de sócios e não sócios para contratar pedra e máquinas e cobra manutenção preventiva do poder público. Divulga prestação de contas e notícias da comunidade em site próprio.",
   "mission": "Proteger as águas, a floresta e as pessoas da região de Macaé de Cima.",
   "activity_area": "Meio Ambiente",
@@ -552,6 +570,7 @@
  },
  {
   "name": "Associação de Moradores do Cordoeira",
+  "image_path": null,
   "description": "Associação de moradores do bairro Cordoeira, em Nova Friburgo, que mantém ações para a comunidade: aulas gratuitas de jiu-jitsu, treino funcional e capoeira na sede, Projeto Sopão, doação de roupas e campanhas de doação. Para participar das aulas basta comparecer à associação nos dias e horários do cronograma divulgado no perfil.",
   "mission": "Buscar melhorias para a comunidade do Cordoeira por meio da ação coletiva.",
   "activity_area": "Assistência Social",
@@ -582,6 +601,7 @@
  },
  {
   "name": "Associação de Moradores e Amigos de Riograndina / Ponto de Cultura de Riograndina",
+  "image_path": "projectsImages/fotos/associacao-de-moradores-e-amigos-de-riograndina-ponto-de-cultura-de-ri.webp",
   "description": "Casarão de 1873 em Riograndina que funciona como centro cultural do distrito e abriga a associação de moradores. Oferece aulas gratuitas de teatro, artesanato, dança, percussão, canto coral e reorganização corporal para idosos, além de biblioteca de empréstimo, e recebe usuários do CAPS com acompanhamento de terapeuta ocupacional. Em 2024 sediou curso gratuito de corte industrial.",
   "mission": null,
   "activity_area": "Cultura",
@@ -612,6 +632,7 @@
  },
  {
   "name": "Associação dos Grupos de Folias de Reis de Nova Friburgo",
+  "image_path": "projectsImages/logos/associacao-dos-grupos-de-folias-de-reis-de-nova-friburgo.webp",
   "description": "Associação criada em 1997 que reúne grupos de Folia de Reis de bairros e distritos de Nova Friburgo. Organiza com a Prefeitura o Festival de Folias de Reis no presépio de Conselheiro Paulino, de 24 de dezembro a 23 de janeiro, com apresentações aos sábados e grande encontro de encerramento. Mantém viva uma tradição reconhecida como patrimônio imaterial do estado do Rio de Janeiro.",
   "mission": "Preservar e divulgar a tradição das folias de reis na cidade.",
   "activity_area": "Cultura",
@@ -644,6 +665,7 @@
  },
  {
   "name": "Associação Friburguense de Surdos (AFS)",
+  "image_path": "projectsImages/logos/associacao-friburguense-de-surdos-afs.webp",
   "description": "Associação da comunidade surda de Nova Friburgo. Reúne surdos e familiares em eventos, palestras, aulas de Libras e esporte (futebol, jiu-jitsu e jogos amistosos), e em 2026 foi chamada pela Prefeitura para uma parceria que leva comunicação em Libras a hospitais, consultas e outros serviços. Custos e horários de atividades não aparecem no perfil; o contato é pelo WhatsApp divulgado nos destaques.",
   "mission": "Defender a autonomia e a acessibilidade das pessoas surdas em Nova Friburgo.",
   "activity_area": "Assistência Social",
@@ -674,6 +696,7 @@
  },
  {
   "name": "Associação Pestalozzi de Nova Friburgo",
+  "image_path": "projectsImages/logos/associacao-pestalozzi-de-nova-friburgo.webp",
   "description": "Associação que atende pessoas com deficiência intelectual em Nova Friburgo, dentro da rede de apoio ao lado da APAE e da AFAPE. Tem equipe de assistência social e participa dos desfiles e ações de inclusão promovidos pela Prefeitura.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -708,6 +731,7 @@
  },
  {
   "name": "Biblioteca Comunitária de São Pedro da Serra",
+  "image_path": "projectsImages/logos/biblioteca-comunitaria-de-sao-pedro-da-serra.webp",
   "description": "Biblioteca comunitária rural, equipamento cultural da Casa dos Saberes, em São Pedro da Serra. Empresta e reúne livros e promove círculo de leitura, oficinas, sarau, teatro, exibição de filmes, lançamentos e a feira literária FLICASA, em geral com entrada aberta à comunidade. O perfil não informa cobrança pelo uso; os horários ficam nos destaques do Instagram.",
   "mission": "Aproximar pessoas por meio dos livros e da leitura, no território rural de São Pedro da Serra.",
   "activity_area": "Cultura",
@@ -738,6 +762,7 @@
  },
  {
   "name": "Cães, Gatos & Cia - Lumiar",
+  "image_path": "projectsImages/logos/caes-gatos-cia-lumiar.webp",
   "description": "Grupo de ajuda animal de Lumiar, que cuida de cães e gatos da região. Recebe doações por Pix e mantém um grupo de apoio de voluntários.",
   "mission": null,
   "activity_area": "Meio Ambiente",
@@ -762,6 +787,7 @@
  },
  {
   "name": "Café do Trabalhador (café da manhã a R$ 0,50)",
+  "image_path": null,
   "description": "Programa do governo do estado com a prefeitura que vende o primeiro café do dia por R$ 0,50: café com ou sem leite, pão com manteiga e uma fruta. Funciona de segunda a sexta, das 5h às 9h, na Praça Lafayete Bravo, e qualquer pessoa pode comprar o kit, sem cadastro. Em 2022 o ponto era na Estação Livre; em 2026 a matéria cita a Praça Lafayete Bravo.",
   "mission": "Garantir uma primeira refeição do dia barata para quem mais precisa.",
   "activity_area": "Assistência Social",
@@ -792,6 +818,7 @@
  },
  {
   "name": "Cáritas Diocesana de Nova Friburgo",
+  "image_path": "projectsImages/logos/caritas-diocesana-de-nova-friburgo.webp",
   "description": "Entidade da Igreja Católica que completou 65 anos de ações sociais em 2025. Mantém a Cozinha Solidária Irmã Dulce, o projeto Amigos da Fralda, bazar solidário com lojinha de artesanato, acolhida a migrantes e refugiados e apoio a cooperativas de catadores de material reciclável, atendendo famílias em maior necessidade.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -822,6 +849,7 @@
  },
  {
   "name": "Casa da Amizade das Senhoras dos Rotarianos de Nova Friburgo",
+  "image_path": null,
   "description": "Entidade das esposas de rotarianos que realiza ações sociais para ajudar outras instituições e famílias friburguenses em situação de vulnerabilidade. Faz jantares e eventos beneficentes cuja renda vai para dezenas de obras sociais da cidade e entrega doações como cobertores a entidades assistenciais.",
   "mission": "Apoiar obras sociais e famílias vulneráveis de Nova Friburgo.",
   "activity_area": "Assistência Social",
@@ -852,6 +880,7 @@
  },
  {
   "name": "Casa da Criança e do Adolescente - Núcleo Nova Friburgo (CCA/NF)",
+  "image_path": null,
   "description": "Associação sem fins lucrativos sediada no Centro que atua na defesa dos direitos de crianças e adolescentes e em assistência social, em parceria com a rede municipal. Em 2025 conduziu ciclo de cinco encontros de formação para agentes comunitários de saúde sobre prevenção da violência doméstica e familiar contra crianças e adolescentes.",
   "mission": "Defender os direitos de crianças e adolescentes e prevenir a violência contra eles.",
   "activity_area": "Assistência Social",
@@ -884,6 +913,7 @@
  },
  {
   "name": "Casa dos Pobres de São Vicente de Paulo",
+  "image_path": "projectsImages/logos/casa-dos-pobres-de-sao-vicente-de-paulo.webp",
   "description": "Instituição filantrópica vicentina de acolhimento, aberta em 1933, que abriga pessoas carentes, em especial idosos e pessoas com deficiência. Mantém a casa com doações de alimentos e produtos de limpeza e com eventos como o tradicional Arraiá de São Vicente.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -919,6 +949,7 @@
  },
  {
   "name": "Casa dos Saberes (Associação dos Criadores e Promotores de Saberes e Práticas Sustentáveis)",
+  "image_path": "projectsImages/logos/casa-dos-saberes-associacao-dos-criadores-e-promotores-de-saberes-e-pr.webp",
   "description": "Associação sem fins lucrativos de São Pedro da Serra que funciona como espaço de educação ambiental e cultura: biblioteca com cerca de 3 mil volumes, biblioteca de rua, escola de bambu (Bambuzeria Escola), aulas de idiomas, capoeira, dança-teatro, clínica de Reiki gratuita e atendimento a pequenos empreendedores. Recebe moradores, escolas, agricultores e visitantes, e organiza oficinas, feiras e rodas de conversa.",
   "mission": "Promover conhecimentos e práticas sustentáveis, como agroecologia, permacultura e bioconstrução, junto à comunidade.",
   "activity_area": "Meio Ambiente",
@@ -951,6 +982,7 @@
  },
  {
   "name": "Casa Madre Roselli (Instituição das Obras Sociais Madre Roselli)",
+  "image_path": "projectsImages/logos/casa-madre-roselli-instituicao-das-obras-sociais-madre-roselli.webp",
   "description": "Instituição socioassistencial de Nova Friburgo que recebe crianças; em 2022 cerca de 40 crianças da casa participaram de uma ação ambiental na cidade. Está entre as entidades cadastradas no Mesa Brasil Sesc que receberam alimentos em agosto de 2026.",
   "mission": "Garantir proteção social a meninas de 6 a 12 anos.",
   "activity_area": "Assistência Social",
@@ -982,6 +1014,7 @@
  },
  {
   "name": "Castração e microchipagem gratuitas da SEBEA (Secretaria de Bem-Estar e Proteção Animal)",
+  "image_path": null,
   "description": "Serviço gratuito da Prefeitura para a população de Nova Friburgo: castração e microchipagem de cães e gatos (598 animais atendidos de janeiro a junho de 2026). O agendamento é de segunda a sexta, das 9h às 17h, na sede da SEBEA, e pede cópia de RG, CPF, comprovante de renda e comprovante de residência. A secretaria também divulga animais para adoção e campanhas.",
   "mission": null,
   "activity_area": "Meio Ambiente",
@@ -1010,6 +1043,7 @@
  },
  {
   "name": "CELi - Centro de Educação e Linguagens (Cefet/RJ Nova Friburgo)",
+  "image_path": "projectsImages/logos/celi-centro-de-educacao-e-linguagens-cefet-rj-nova-friburgo.webp",
   "description": "Programa de extensão do Cefet/RJ, campus Nova Friburgo, que oferece cursos e oficinas gratuitos com certificado para a comunidade (por exemplo o curso Byte a Byte, de pensamento computacional, de 16/10 a 27/11, das 14h às 16h) e atua no projeto UNIFICA, que une UERJ, UFF, UFCI-RJ e UNIRIO em ações de cultura e arte. As inscrições saem por formulário divulgado no perfil e no Linktree.",
   "mission": null,
   "activity_area": "Educação",
@@ -1041,6 +1075,7 @@
  },
  {
   "name": "Centro Cultural Afro-Brasileiro Ysun-Okê",
+  "image_path": null,
   "description": "Coletivo e centro cultural afro-brasileiro de Nova Friburgo. Faz com a Secretaria de Cultura o Prêmio Consciência Negra e o Prêmio Mulheres Pérolas Negras, e ajudou a construir a sala Luzes de África no Museu Nova Friburgo.",
   "mission": null,
   "activity_area": "Cultura",
@@ -1071,6 +1106,7 @@
  },
  {
   "name": "Centro de Convivência da Pessoa Idosa (atividades para quem tem 45 anos ou mais)",
+  "image_path": null,
   "description": "Serviço da Secretaria de Assistência Social, na sede da Sociedade Esportiva Friburguense, com atividades para a terceira idade: ginástica, dança, trabalhos manuais, jogos, festas e palestras de saúde. É voltado a pessoas de 45 anos ou mais. Para entrar, a pessoa vai ao CRAS do seu bairro, faz o cadastro e é encaminhada ao centro. A fonte não cita cobrança.",
   "mission": "Promover o envelhecimento saudável e a convivência entre idosos.",
   "activity_area": "Assistência Social",
@@ -1100,6 +1136,7 @@
  },
  {
   "name": "Centro de Referência da Cultura de Território - Nova Friburgo (CRCT)",
+  "image_path": "projectsImages/logos/centro-de-referencia-da-cultura-de-territorio-nova-friburgo-crct.webp",
   "description": "Espaço cultural no Paissandu que oferece oficinas culturais gratuitas, com a proposta de aproximar a cultura dos moradores do território. O perfil divulga as oficinas e os horários. Custo: gratuito; o perfil traz os horários e as oficinas disponíveis.",
   "mission": null,
   "activity_area": "Cultura",
@@ -1128,6 +1165,7 @@
  },
  {
   "name": "CEVEST - cursos gratuitos de costura e confecção (Prefeitura)",
+  "image_path": "projectsImages/logos/cevest-cursos-gratuitos-de-costura-e-confeccao-prefeitura.webp",
   "description": "Centro municipal de formação profissional do vestuário que oferece cursos gratuitos de costura (overloque, zig-zag, costura plana), modelagem digital e produtividade em confecções, em turmas pequenas de 12 vagas. Quem tem 16 anos ou mais pode se inscrever pelo site do Cevest ou no local, levando RG, CPF e comprovante de residência. Em 2026 abriu 23 turmas no primeiro semestre.",
   "mission": "Qualificar pessoas para trabalhar na indústria do vestuário e gerar renda.",
   "activity_area": "Educação",
@@ -1158,6 +1196,7 @@
  },
  {
   "name": "Cineclube Lumiar",
+  "image_path": "projectsImages/logos/cineclube-lumiar.webp",
   "description": "Cineclube comunitário de Lumiar, ativo desde 2008, que promove sessões gratuitas de cinema com foco em filmes brasileiros e socioambientais, além de debates, oficinas, mostras e exibições itinerantes em Lumiar e São Pedro da Serra. As sessões acontecem no salão da Sociedade Musical Euterpe Lumiarense. Em 2024 realizou o ciclo Mitologia dos Orixás, com entrada gratuita.",
   "mission": "Socializar e difundir educação, cultura e arte audiovisual nos distritos de Lumiar e São Pedro da Serra.",
   "activity_area": "Cultura",
@@ -1191,6 +1230,7 @@
  },
  {
   "name": "Clínica de Odontologia do ISNF/UFF",
+  "image_path": null,
   "description": "Atendimento odontológico gratuito feito por estudantes da UFF com supervisão de professores, no Instituto de Saúde de Nova Friburgo: urgências, restaurações e prevenção do câncer bucal. Custo: gratuito. A marcação é só presencial, na recepção das clínicas, de segunda a sexta, levando documento de identidade e telefone (matéria de 2019: sem telefone; confirmar horários antes de ir).",
   "mission": "Oferecer tratamento dentário gratuito à população e formar dentistas.",
   "activity_area": "Saúde",
@@ -1222,6 +1262,7 @@
  },
  {
   "name": "Clínica-escola de Fisioterapia da Estácio",
+  "image_path": "projectsImages/logos/clinica-escola-de-fisioterapia-da-estacio.webp",
   "description": "Clínica da Faculdade Estácio onde estudantes de fisioterapia atendem a população sob supervisão de profissionais, em áreas como neurologia, traumatologia, reumatologia, dermatofuncional e respiratória. Vai quem chega por conta própria ou com encaminhamento de médico ou fisioterapeuta. A reportagem de 2024 não informa o valor da sessão; uma parceria antiga com a prefeitura previa sessões gratuitas para pacientes encaminhados pelo SUS. A pessoa agenda só por telefone, de segunda a sexta, das 10h às 12h e das 13h às 17h.",
   "mission": "Oferecer fisioterapia supervisionada à população enquanto forma os estudantes.",
   "activity_area": "Saúde",
@@ -1252,6 +1293,7 @@
  },
  {
   "name": "Clínica-escola de Fonoaudiologia da UFF",
+  "image_path": null,
   "description": "Clínica da UFF onde estudantes de fonoaudiologia do último ano, com professores, atendem de graça crianças, adultos e idosos: linguagem infantil, voz, audição (exames), deglutição, fluência e motricidade orofacial. Custo: gratuito, sem plano de saúde nem pedido médico. É preciso agendar pelo WhatsApp; têm prioridade pessoas com mais de 60 anos e encaminhamentos de conselho tutelar, Ministério Público e rede pública.",
   "mission": "Atender gratuitamente a população de Nova Friburgo e região em fonoaudiologia, formando estudantes.",
   "activity_area": "Saúde",
@@ -1282,6 +1324,7 @@
  },
  {
   "name": "Clube de Xadrez Municipal de Nova Friburgo",
+  "image_path": "projectsImages/logos/clube-de-xadrez-municipal-de-nova-friburgo.webp",
   "description": "Clube de xadrez ligado à Secretaria de Educação do município, com treinos semanais aos sábados, das 14h às 17h, no Complexo Educacional Paulo Rónai, no Paissandu. Faz inscrição pelo site do clube e promove torneios abertos, como o Aberto NF 2026. O perfil não informa mensalidade; a participação é pelo programa municipal.",
   "mission": null,
   "activity_area": "Esporte",
@@ -1310,6 +1353,7 @@
  },
  {
   "name": "Coletivo Lélia Gonzalez (Nova Friburgo)",
+  "image_path": null,
   "description": "Coletivo negro de Nova Friburgo que participou, junto com outros coletivos, da concepção da sala Luzes de África do Museu Nova Friburgo, aberta em 2025, voltada a valorizar a história e o protagonismo negro na cidade.",
   "mission": null,
   "activity_area": "Cultura",
@@ -1336,6 +1380,7 @@
  },
  {
   "name": "Coletivo LGBTI Frivertentes",
+  "image_path": "projectsImages/logos/coletivo-lgbti-frivertentes.webp",
   "description": "Coletivo de Nova Friburgo ligado à cidadania LGBTQIA+. Em dezembro de 2025 foi parceiro do Centro de Cidadania LGBTI Serrana I na 16ª Parada do Orgulho, tratada como ação sociocultural sobre inclusão, cidadania e direitos.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -1364,6 +1409,7 @@
  },
  {
   "name": "Companhia Arteira",
+  "image_path": "projectsImages/logos/companhia-arteira.webp",
   "description": "Companhia de teatro de Nova Friburgo, certificada pelo Ministério da Cultura como Ponto de Cultura, que encena espetáculos e desenvolve projetos como cortejos brincantes, festival de histórias e oficinas. Tem uma sede artística própria chamada CASA.",
   "mission": null,
   "activity_area": "Cultura",
@@ -1393,6 +1439,7 @@
  },
  {
   "name": "Confraria dos Miados e Latidos (núcleo Nova Friburgo)",
+  "image_path": "projectsImages/logos/confraria-dos-miados-e-latidos-nucleo-nova-friburgo.webp",
   "description": "ONG de proteção de gatos que atua em Nova Friburgo desde 2011. Resgata gatos abandonados nas ruas, cuida da saúde deles, faz castração (inclusive mutirões e o método de capturar, castrar e devolver) e procura lares para adoção. Também recebe padrinhos e voluntários.",
   "mission": "Transformar vidas felinas com resgate, castração e adoção responsável.",
   "activity_area": "Meio Ambiente",
@@ -1424,6 +1471,7 @@
  },
  {
   "name": "consCIÊNCIA na CIÊNCIA: cursos de férias gratuitos da UFF",
+  "image_path": "projectsImages/logos/consciencia-na-ciencia-cursos-de-ferias-gratuitos-da-uff.webp",
   "description": "Projeto de extensão do Instituto de Saúde da UFF que oferece, todo ano em julho, minicursos presenciais gratuitos para estudantes do ensino médio e de pré-vestibular, de escola pública ou particular, como anatomia humana, análises clínicas, Libras e amamentação. Na edição de 2025 foram 13 cursos e 263 vagas. Custo: gratuito. Inscrição por formulário online antes do início das aulas; novidades pelo Instagram do projeto.",
   "mission": "Ajudar jovens a escolher a carreira e aproximá-los do ambiente universitário.",
   "activity_area": "Educação",
@@ -1450,6 +1498,7 @@
  },
  {
   "name": "Cooperativa Recicla Friburgo",
+  "image_path": null,
   "description": "Cooperativa de catadores de materiais recicláveis de Nova Friburgo, com cerca de 8 a 10 catadores. Coletam e separam material reciclável com poucos recursos e sem sede própria. Recebeu visita técnica do governo federal em 2025 para diagnóstico e apoio.",
   "mission": null,
   "activity_area": "Meio Ambiente",
@@ -1477,6 +1526,7 @@
  },
  {
   "name": "Cruz Vermelha Brasileira - Filial Nova Friburgo",
+  "image_path": "projectsImages/logos/cruz-vermelha-brasileira-filial-nova-friburgo.webp",
   "description": "Filial local da Cruz Vermelha, que trabalha com voluntariado e ações de solidariedade e ajuda humanitária em Nova Friburgo. A página divulga as atividades da filial e convida pessoas a se voluntariar.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -1506,6 +1556,7 @@
  },
  {
   "name": "Curso gratuito para gestantes da Maternidade de Nova Friburgo",
+  "image_path": null,
   "description": "Encontro semanal e gratuito do Hospital Maternidade de Nova Friburgo para gestantes, com conversas sobre gravidez, parto, amamentação e cuidados com o recém-nascido. Não precisa de inscrição prévia e o acompanhante também pode ir.",
   "mission": "Preparar futuras mães e acompanhantes para o parto e os primeiros cuidados com o bebê.",
   "activity_area": "Saúde",
@@ -1533,6 +1584,7 @@
  },
  {
   "name": "Domingo de Lazer e Cidadania (Prefeitura)",
+  "image_path": null,
   "description": "Evento mensal e gratuito da Secretaria de Esportes e Lazer, que roda por bairros e distritos, em geral aos domingos pela manhã. Tem aula de dança, oficinas de xadrez e futebol de botão, brinquedos, ações de saúde bucal e atendimento de serviços como Ouvidoria e Procon. Em julho de 2025 foi no ginásio de Conselheiro Paulino; em agosto de 2025, na Avenida Alberto Braune.",
   "mission": "Levar lazer, esporte, cultura e serviços públicos às famílias.",
   "activity_area": "Esporte",
@@ -1563,6 +1615,7 @@
  },
  {
   "name": "Ecociclo (oficinas gratuitas de reaproveitamento de materiais, Águas de Nova Friburgo)",
+  "image_path": null,
   "description": "Projeto da concessionária Águas de Nova Friburgo, dentro do programa Saneamento para Todos, com aulas presenciais gratuitas em que os participantes aprendem a transformar materiais usados, como uniformes, em peças como mochilas, necessaires e estojos. As aulas começaram em 31/08/2026, com 16 encontros até 14/12/2026. A matéria não diz onde são nem como se inscrever.",
   "mission": "Promover economia circular e geração de oportunidades pelo reaproveitamento de materiais.",
   "activity_area": "Meio Ambiente",
@@ -1589,6 +1642,7 @@
  },
  {
   "name": "Escola do Trabalhador 4.0 (cursos online gratuitos e laboratório no CEVEST)",
+  "image_path": "projectsImages/fotos/escola-do-trabalhador-4-0-cursos-online-gratuitos-e-laboratorio-no-cev.webp",
   "description": "Plataforma de mais de 190 cursos gratuitos, com certificado, feitos pela internet no ritmo de cada um: Word, Excel, PowerPoint, Outlook, marketing, finanças, empreendedorismo e outros. Quem não tem computador ou internet pode usar o laboratório de informática do CEVEST em horários fixos. Aberto a toda a população, sem custo.",
   "mission": "Democratizar o acesso à qualificação profissional e à informática.",
   "activity_area": "Educação",
@@ -1617,6 +1671,7 @@
  },
  {
   "name": "Escolinhas de futsal gratuitas da Secretaria de Esportes",
+  "image_path": "projectsImages/logos/escolinhas-de-futsal-gratuitas-da-secretaria-de-esportes.webp",
   "description": "Projeto social da Secretaria de Esportes e Lazer com aulas gratuitas de futsal para crianças de 8 a 11 anos e adolescentes de 12 a 15 anos, em ginásios e quadras de Duas Pedras, Cordoeira, Solares e Varginha. Em 2024 a escolinha do Cordoeira voltou, com aulas às terças e quintas. A matrícula é feita pelos pais na sede da secretaria, com documentos da criança e do responsável.",
   "mission": "Levar o esporte a crianças e adolescentes e reduzir a vulnerabilidade social fora da escola.",
   "activity_area": "Esporte",
@@ -1646,6 +1701,7 @@
  },
  {
   "name": "Firjan Senai Nova Friburgo - cursos de qualificação gratuitos",
+  "image_path": null,
   "description": "O Senai de Nova Friburgo oferece vagas gratuitas em cursos de qualificação profissional, como costura industrial, confeitaria, marketing digital, edição de vídeo, eletricista de obras, logística e programação front-end. A edição anunciada em dezembro de 2026 tem 310 vagas, com aulas de janeiro a abril de 2027, presenciais, semipresenciais ou a distância. Custo: gratuito para famílias com renda de até 1,5 salário mínimo por pessoa (declaração do próprio candidato). Como conseguir: inscrição pelo site da Firjan Senai ou nas secretarias das unidades; as vagas fecham sozinhas quando acabam.",
   "mission": null,
   "activity_area": "Educação",
@@ -1676,6 +1732,7 @@
  },
  {
   "name": "Formando Campeões - cursos gratuitos de qualificação (UFF)",
+  "image_path": null,
   "description": "Projeto da UFF em Nova Friburgo, em parceria com o governo federal, que oferece cursos de qualificação gratuitos de 120 horas para pessoas de baixa renda inscritas no CadÚnico, com atenção especial às mulheres. Há 190 vagas em quatro cursos, como auxiliar de agente de saúde e de educação infantil, e os alunos recebem material, uniforme, vale-transporte e lanche.",
   "mission": "Qualificar para o trabalho pessoas de baixa renda.",
   "activity_area": "Educação",
@@ -1704,6 +1761,7 @@
  },
  {
   "name": "Fórum Popular de Cultura de Lumiar e Biorregião",
+  "image_path": null,
   "description": "Coletivo comunitário de interesse público que reúne artistas, grupos culturais, produtores e agricultores de Lumiar, São Pedro da Serra e arredores. Organiza o Fórum anual, divulga a programação cultural semanal da região e articula projetos como o retorno do Centro de Artes de Lumiar (CALU) e a Oficina Escola As Mãos de Luz.",
   "mission": "Integrar a cultura local e articular grupos, produtores e poder público da região.",
   "activity_area": "Cultura",
@@ -1733,6 +1791,7 @@
  },
  {
   "name": "Fórum Popular de Luta pelos Direitos das Mulheres de Nova Friburgo (FPLDM)",
+  "image_path": null,
   "description": "Iniciativa de mulheres da sociedade civil de Nova Friburgo, criada em dezembro de 2025, que articula a pauta dos direitos das mulheres na cidade e organiza as mobilizações do 8 de março. Em 2026 promoveu atos e panfletagens em feiras, na rodoviária urbana e em praças.",
   "mission": "Fortalecer a pauta e a luta pelos direitos das mulheres no município.",
   "activity_area": "Assistência Social",
@@ -1759,6 +1818,7 @@
  },
  {
   "name": "G.R.E.S. Mirim Sementes do Samba Friburguense",
+  "image_path": null,
   "description": "Escola de samba mirim de Nova Friburgo, fundada em 2017, que funciona como projeto cultural e social de educação, inclusão e cultura carnavalesca com crianças, adolescentes e adultos. Reconhecida como entidade de utilidade pública municipal e Ponto de Cultura desde 2024, desfilou no Carnaval de 2026 com cerca de 400 integrantes.",
   "mission": "Usar o samba para formação artística e fortalecimento da comunidade.",
   "activity_area": "Cultura",
@@ -1789,6 +1849,7 @@
  },
  {
   "name": "Gatinhos do Clube Xadrez (protetoras da colônia de gatos)",
+  "image_path": "projectsImages/logos/gatinhos-do-clube-xadrez-protetoras-da-colonia-de-gatos.webp",
   "description": "Grupo de protetoras que cuida há cerca de oito anos de uma colônia de gatos num prédio abandonado conhecido como Clube Xadrez. Elas alimentam os bichos, levam ao veterinário (inclusive casos de esporotricose), castram e devolvem ao local ou encaminham para adoção. Em 2025 pediram, com apoio de uma petição, captura ética e abrigo temporário para os gatos por causa das obras no imóvel.",
   "mission": "Cuidar e proteger os gatos da colônia com castração, tratamento e adoção.",
   "activity_area": "Meio Ambiente",
@@ -1814,6 +1875,7 @@
  },
  {
   "name": "GPH - Grupo de Promoção Humana",
+  "image_path": "projectsImages/logos/gph-grupo-de-promocao-humana.webp",
   "description": "Entidade social do Cônego que atende muitas crianças e idosos com programas de educação, esporte, música e espiritualidade. Mantém salas e ginásio com a renda de churrascos beneficentes e abriga o banco de cadeiras de rodas do Rotary Caledônia.",
   "mission": "Promover o desenvolvimento humano de crianças e idosos da comunidade.",
   "activity_area": "Assistência Social",
@@ -1842,6 +1904,7 @@
  },
  {
   "name": "Grupo Arco-íris - Cidadania LGBTQIA+",
+  "image_path": null,
   "description": "Grupo de Nova Friburgo que atua em cidadania LGBTQIA+ e apoiou, em junho de 2024, a programação do Dia do Orgulho com a Prefeitura e a UFF, incluindo tenda de saúde e atividades culturais.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -1869,6 +1932,7 @@
  },
  {
   "name": "Grupo de Escoteiros Anchieta",
+  "image_path": "projectsImages/logos/grupo-de-escoteiros-anchieta.webp",
   "description": "Grupo escoteiro fundado em 1957, ligado ao Colégio Anchieta, mas aberto a quem não estuda lá. Reúne lobinhos, escoteiros, sêniores e pioneiros dos 6 aos 21 anos em encontros aos sábados à tarde, com jogos, instrução e pelo menos um acampamento por ano. O trabalho é feito por voluntários e forma os jovens em valores e vida em grupo.",
   "mission": null,
   "activity_area": "Educação",
@@ -1898,6 +1962,7 @@
  },
  {
   "name": "Humedica Brasil",
+  "image_path": "projectsImages/logos/humedica-brasil.webp",
   "description": "Organização humanitária sediada em Nova Friburgo. Atua na preparação e resposta a desastres, com centro de treinamento de voluntários, e no desenvolvimento comunitário: convivência e fortalecimento de vínculos, apoio educacional, oficinas culturais e atendimento odontológico gratuito para famílias vulneráveis, principalmente em Campo do Coelho e Mury.",
   "mission": "Levar ajuda humanitária e desenvolvimento comunitário a famílias em vulnerabilidade e a áreas atingidas por desastres.",
   "activity_area": "Assistência Social",
@@ -1929,6 +1994,7 @@
  },
  {
   "name": "IBELGA - Instituto Bélgica Nova Friburgo (CEFFA Rei Alberto I e CEFFA Flores)",
+  "image_path": "projectsImages/logos/ibelga-instituto-belgica-nova-friburgo-ceffa-rei-alberto-i-e-ceffa-flo.webp",
   "description": "Associação criada em 1990 que mantém escolas rurais por alternância (alunos alternam dias na escola e na propriedade da família) em Salinas e em Vargem Alta. Atende sobretudo filhos de pequenos agricultores e produtores de flores, com formação técnica agrícola, para que os jovens continuem no campo e na comunidade.",
   "mission": "Dar educação e formação profissional a jovens do campo sem que precisem deixar a comunidade.",
   "activity_area": "Educação",
@@ -1959,6 +2025,7 @@
  },
  {
   "name": "ICAU",
+  "image_path": "projectsImages/logos/icau.webp",
   "description": "Projeto cultural e educacional que leva atividades, como o Palco Alternativo, a escolas, periferias e espaços urbanos de Nova Friburgo desde 2016. Atua com crianças e jovens, em parceria com escolas e outras entidades da cidade.",
   "mission": null,
   "activity_area": "Cultura",
@@ -1986,6 +2053,7 @@
  },
  {
   "name": "Império das Negas",
+  "image_path": null,
   "description": "Coletivo de mulheres negras de Nova Friburgo, criado em 2015, que promove aulas de história afro-brasileira, rodas de conversa, feira de empreendedoras negras e encontros contra o racismo. Em 2025 completou dez anos, entregou o Prêmio Ubuntu a lideranças negras e ajudou a montar a sala Luzes de África no Museu de Nova Friburgo.",
   "mission": "Fortalecer a identidade, a liderança e o protagonismo da população negra friburguense.",
   "activity_area": "Cultura",
@@ -2016,6 +2084,7 @@
  },
  {
   "name": "Instituto Alentho",
+  "image_path": "projectsImages/logos/instituto-alentho.webp",
   "description": "Instituto lançado em Nova Friburgo em 21 de março de 2026, Dia Internacional da Síndrome de Down, por um empresário local, para acolher e apoiar pessoas com trissomia 21, começando pelas crianças e suas famílias. Está levantando um cadastro das famílias da cidade para orientar ações futuras e integrar informações de hospitais e órgãos públicos.",
   "mission": "Ampliar o acesso à informação e promover acolhimento e inclusão de pessoas com deficiência, começando pela trissomia 21.",
   "activity_area": "Assistência Social",
@@ -2047,6 +2116,7 @@
  },
  {
   "name": "Instituto Cérasus",
+  "image_path": "projectsImages/logos/instituto-cerasus.webp",
   "description": "Instituto de Nova Friburgo voltado à prevenção do câncer de mama (lema 'unidos contra o câncer de mama'), fundado por um médico oncologista. Participa do Outubro Rosa com a Prefeitura e a AMMA, inclusive em palestra sobre saúde da mulher em outubro de 2026.",
   "mission": null,
   "activity_area": "Saúde",
@@ -2075,6 +2145,7 @@
  },
  {
   "name": "Instituto Ciênciasbio",
+  "image_path": "projectsImages/logos/instituto-cienciasbio.webp",
   "description": "Organização da sociedade civil sem fins lucrativos que atua com temas socioambientais, culturais e históricos por meio de atividades técnicas, científicas e educativas. Oferece cursos e palestras, resgate de flora e fauna, diagnóstico de áreas degradadas e educação ambiental, com trabalho de inventário de répteis e anfíbios na APA de Macaé de Cima, em Lumiar.",
   "mission": null,
   "activity_area": "Meio Ambiente",
@@ -2104,6 +2175,7 @@
  },
  {
   "name": "Instituto Friburgo Solidário - Projeto Fraldão",
+  "image_path": null,
   "description": "Voluntários produzem fraldas geriátricas o ano todo na sede do instituto, no bairro Village, e distribuem um kit mensal a famílias cadastradas com pessoas idosas ou acamadas. O projeto já entregou cerca de 200 mil fraldas a mais de 200 famílias. Voluntários vão às quartas à tarde e novas famílias se cadastram no mesmo dia.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -2140,6 +2212,7 @@
  },
  {
   "name": "Instituto Marianeira",
+  "image_path": "projectsImages/logos/instituto-marianeira.webp",
   "description": "Organização socioambiental sediada em Nova Friburgo, com cerca de 12 integrantes. Trabalha com gestão de resíduos, reflorestamento, educação ambiental e palestras, pesquisa de biodiversidade, observação de aves e resgate e soltura de animais silvestres. Executou o mutirão de limpeza do Rio Bengalas em Conselheiro Paulino em setembro de 2026.",
   "mission": "Conectar pessoas e natureza por um futuro sustentável.",
   "activity_area": "Meio Ambiente",
@@ -2171,6 +2244,7 @@
  },
  {
   "name": "Instituto Ser Criativo",
+  "image_path": "projectsImages/logos/instituto-ser-criativo.webp",
   "description": "Instituto que abriu em fevereiro de 2026 um espaço cultural gratuito no Centro de Nova Friburgo, com oficinas de dança e de danças urbanas e hip-hop, contação de histórias, palhaçaria e teatro, além de ações de economia criativa. A programação é aberta a todas as idades, voltada a famílias, crianças, estudantes e coletivos criativos da Região Serrana.",
   "mission": null,
   "activity_area": "Cultura",
@@ -2201,6 +2275,7 @@
  },
  {
   "name": "Instituto Socioambiental Compor",
+  "image_path": "projectsImages/logos/instituto-socioambiental-compor.webp",
   "description": "Instituição de sustentabilidade que desenvolve projetos e iniciativas socioambientais em Nova Friburgo, com ações como Lixo com Futuro e Projeto Recriar, em parceria com o Compostonautas, o SustentArp e a OrganoKits. Divulga ações de educação ambiental e reaproveitamento de resíduos.",
   "mission": "Tornar a sustentabilidade o vetor principal de projetos e iniciativas.",
   "activity_area": "Meio Ambiente",
@@ -2230,6 +2305,7 @@
  },
  {
   "name": "Instituto Transformação",
+  "image_path": null,
   "description": "Projeto social criado em 2005 no bairro Lagoinha como Lagoinha Jiu-Jitsu, que usa esporte e educação para desenvolver disciplina e inclusão de crianças e adolescentes, com aulas gratuitas para a comunidade. Em 2025 a Câmara Municipal o homenageou, citando mais de 250 alunos ativos e mais de 3 mil pessoas beneficiadas. Faz ações solidárias, como seminário de jiu-jítsu com arrecadação de alimentos.",
   "mission": "Promover desenvolvimento pessoal e inclusão por meio do esporte e da educação.",
   "activity_area": "Esporte",
@@ -2258,6 +2334,7 @@
  },
  {
   "name": "Jiu-jitsu e artes marciais gratuitos (projetos sociais da Secretaria de Esportes)",
+  "image_path": null,
   "description": "A Secretaria de Esportes e Lazer mantém aulas gratuitas de jiu-jitsu e outros projetos sociais de artes marciais para crianças e adolescentes em ginásios e pontos de cultura da cidade (em agosto de 2025, Terra Nova, Duas Pedras e Riograndina; em julho de 2026 a Secretaria entregou kimonos aos alunos). Custo: gratuito, idade livre e sem inscrição prévia nas aulas abertas. Como participar: ir ao local no dia e combinar com o professor, ou usar a pré-inscrição que a Secretaria divulga.",
   "mission": null,
   "activity_area": "Esporte",
@@ -2287,6 +2364,7 @@
  },
  {
   "name": "LAJE - Lar Abrigo Amor a Jesus",
+  "image_path": "projectsImages/logos/laje-lar-abrigo-amor-a-jesus.webp",
   "description": "Casa filantrópica de longa permanência para idosos em situação de vulnerabilidade, fundada em 1929. Acolhe mais de 70 idosos, oferece atendimento de saúde e convivência e mantém bazares, campanhas e voluntários para se sustentar.",
   "mission": "Acolher idosos vulneráveis com cuidado, segurança e dignidade.",
   "activity_area": "Assistência Social",
@@ -2322,6 +2400,7 @@
  },
  {
   "name": "LBV - Legião da Boa Vontade de Nova Friburgo",
+  "image_path": null,
   "description": "Unidade local da entidade assistencial que atende famílias de baixa renda e idosos com doação de cestas e kits de higiene, atividades de convivência e apoio educacional. Em 2026 participou do Festival da Longevidade de Idosos da cidade.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -2353,6 +2432,7 @@
  },
  {
   "name": "Libras Fono Bilíngue UFF",
+  "image_path": "projectsImages/logos/libras-fono-bilingue-uff.webp",
   "description": "Projeto de extensão do curso de Fonoaudiologia da UFF em Nova Friburgo, voltado à Libras, à fonoaudiologia bilíngue e à inclusão de surdos. Promove lives, cursos, cine-debates e campanhas de rua, como a de conscientização da afasia feita na Rodoviária Urbana em junho de 2026, com apoio da Associação Friburguense de Surdos. O perfil não informa preço nem inscrição; as atividades divulgadas são abertas ao público.",
   "mission": null,
   "activity_area": "Saúde",
@@ -2382,6 +2462,7 @@
  },
  {
   "name": "Lions Clube Nova Friburgo",
+  "image_path": "projectsImages/logos/lions-clube-nova-friburgo.webp",
   "description": "Clube de serviço de Nova Friburgo, ligado ao Lions Clubes Internacional (distrito LC11), que organiza ações voluntárias para a comunidade em frentes como combate à fome, saúde da visão, diabetes, câncer infantil, meio ambiente e juventude, além da campanha Aquecendo Vidas. As ações são gratuitas para quem recebe; o perfil não detalha endereço nem horários de atendimento.",
   "mission": "Lema do perfil: onde há uma necessidade, há um Leão.",
   "activity_area": "Assistência Social",
@@ -2411,6 +2492,7 @@
  },
  {
   "name": "Movimento Pop Rua de Nova Friburgo",
+  "image_path": null,
   "description": "Movimento de voluntários e apoiadores que organiza ações solidárias para pessoas em situação de rua, como distribuição de sopão e cobertores e mobilização antes de frentes frias. Cobra do poder público mais vagas em abrigos e abordagem social durante o ano todo.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -2438,6 +2520,7 @@
  },
  {
   "name": "Núcleo de Prática Jurídica (NPJ) da Estácio",
+  "image_path": "projectsImages/logos/nucleo-de-pratica-juridica-npj-da-estacio.webp",
   "description": "Atendimento jurídico gratuito feito por estudantes de Direito e professores, com supervisão de advogados, para quem não pode pagar um advogado particular. Cobre direito civil, de família, previdenciário, trabalhista e os juizados especiais estaduais e federais. Custo: gratuito. Para ser atendido, a pessoa liga e agenda; atende terças, quartas e sextas.",
   "mission": "Garantir orientação e ação jurídica gratuita a pessoas em vulnerabilidade econômica.",
   "activity_area": "Assistência Social",
@@ -2467,6 +2550,7 @@
  },
  {
   "name": "Oficina Escola de Artes de Nova Friburgo - cursos gratuitos",
+  "image_path": null,
   "description": "Escola pública de artes da Secretaria de Cultura, no prédio do antigo Fórum, com aulas gratuitas como balé, canto coral, cavaquinho, dança contemporânea e urbana, desenho, pintura, teatro, violino e teclado, mais capoeira para adultos e idosos, segundo notícias de 2022 e 2023. Custo: gratuito. Como conseguir: matrícula na secretaria ou pelo portal da Oficina Escola de Artes; confirmar vagas por telefone. O espaço segue ativo (recebeu torneio estadual de xadrez em julho de 2026).",
   "mission": null,
   "activity_area": "Cultura",
@@ -2497,6 +2581,7 @@
  },
  {
   "name": "Oficinas artísticas gratuitas nas Casas de Cultura e Cidadania (Conecta Cultura)",
+  "image_path": null,
   "description": "A Secretaria de Cultura abriu em março de 2026 um edital de R$ 500 mil para credenciar oficineiros que dão formação artística (teatro, dança, música, audiovisual, artes visuais, literatura, cultura popular e Libras) nas Casas de Cultura e Cidadania de Olaria, Conselheiro Paulino, Riograndina, Lazaretto (casarão reaberto em maio de 2026) e Praça CEU. Custo: formação gratuita nos bairros. Como conseguir: acompanhar as turmas pela plataforma Conecta Cultura e pela Secretaria de Cultura; as oficinas dependem do resultado do edital.",
   "mission": null,
   "activity_area": "Cultura",
@@ -2527,6 +2612,7 @@
  },
  {
   "name": "Paróquia Santo Antônio e Cristo Ressuscitado (Prado) - arrecadação para famílias",
+  "image_path": null,
   "description": "Paróquia católica do Prado que recolhe cobertores, casacos, gorros, meias e outras roupas de frio na secretaria paroquial para ajudar famílias em vulnerabilidade durante o inverno. A campanha usa o lema \"Sua doação pode aquecer uma vida\" e faz parte da mobilização solidária da cidade.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -2555,6 +2641,7 @@
  },
  {
   "name": "Passaporte Verde e Solidário (teleférico em troca de 1 kg de alimento)",
+  "image_path": null,
   "description": "Moradores de Nova Friburgo sobem ao primeiro estágio do teleférico de segunda a sexta, das 10h às 17h, trocando o ingresso por 1 kg de alimento não perecível, durante todo 2026. Os alimentos vão para o Bloco da Jurema, que atende pessoas em vulnerabilidade. Precisa de comprovante de residência em nome da pessoa e documento com foto; o benefício é individual, e acompanhantes pagam ingresso inteiro.",
   "mission": "Aproximar os moradores do passeio e do reflorestamento e, ao mesmo tempo, arrecadar comida.",
   "activity_area": "Meio Ambiente",
@@ -2585,6 +2672,7 @@
  },
  {
   "name": "Pastoral da Criança - Diocese de Nova Friburgo",
+  "image_path": null,
   "description": "Ação social da Igreja Católica que, nas comunidades da Diocese de Nova Friburgo, acompanha gestantes e crianças de 0 a 6 anos e suas famílias por meio de voluntárias e voluntários líderes. O trabalho inclui visitas domiciliares com orientações de saúde, nutrição e higiene e encontros mensais para acompanhar o crescimento das crianças. Em 2025 a coordenação diocesana celebrou 34 anos de atuação.",
   "mission": "Promover o desenvolvimento integral de crianças de 0 a 6 anos, desde a gestação, e reduzir a mortalidade infantil.",
   "activity_area": "Saúde",
@@ -2611,6 +2699,7 @@
  },
  {
   "name": "Pastoral do Surdo de Nova Friburgo",
+  "image_path": "projectsImages/logos/pastoral-do-surdo-de-nova-friburgo.webp",
   "description": "Pastoral da Diocese de Nova Friburgo voltada à comunidade surda. Oferece missa acessível em Libras no 1º e 3º domingo do mês, às 9h30, na Matriz de São Francisco de Assis, sem custo, e promove encontros de convivência e acolhimento entre surdos, familiares e intérpretes. Basta comparecer; não há inscrição informada.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -2641,6 +2730,7 @@
  },
  {
   "name": "Polo CEDERJ de Nova Friburgo (graduação pública gratuita)",
+  "image_path": "projectsImages/logos/polo-cederj-de-nova-friburgo-graduacao-publica-gratuita.webp",
   "description": "Polo do consórcio Cederj, onde a pessoa faz curso superior público e gratuito, com aulas a distância e encontros presenciais no polo. Oferece cursos da UFF, UERJ e UENF, como Letras, Pedagogia, Ciências Contábeis, Biologia, Geografia, Química e Segurança Pública. Custo: sem mensalidade. A entrada é por vestibular do Cederj, com possibilidade de isenção da taxa de inscrição; a prova para 2027/1 foi em dezembro de 2026.",
   "mission": "Levar graduação pública gratuita a quem mora longe dos grandes campi.",
   "activity_area": "Educação",
@@ -2670,6 +2760,7 @@
  },
  {
   "name": "Polo de Extensão da UERJ em Nova Friburgo (Conhecimento e Emancipação Social)",
+  "image_path": "projectsImages/logos/polo-de-extensao-da-uerj-em-nova-friburgo-conhecimento-e-emancipacao-s.webp",
   "description": "Programa da UERJ com a prefeitura que oferece atividades gratuitas de esporte, cultura e educação para a população, como pré-vestibular social, reforço escolar, oficinas de arte, dança, teatro e empreendedorismo. Em 2023 foi retomado no campus da UERJ (antiga fábrica Filó). Custo: gratuito. Para saber das turmas atuais, o caminho é o Instagram do polo ou as secretarias de Esporte e de Cultura.",
   "mission": "Levar à população atividades gratuitas de cultura, esporte e educação.",
   "activity_area": "Educação",
@@ -2700,6 +2791,7 @@
  },
  {
   "name": "Ponto de Cultura de Olaria - aulas gratuitas de música, hip-hop e desenho",
+  "image_path": null,
   "description": "Espaço da Secretaria de Cultura em Olaria com aulas gratuitas de violão, flauta doce, cavaquinho, percussão, banda, hip-hop e desenho para crianças a partir de 7 anos (adultos no violão); em 2023 tinha 232 alunos e a corporação musical do ponto ganhou quatro primeiros lugares no Fast Bandas de Macaé em setembro de 2026. Custo: gratuito. Como conseguir: matrícula no local ou no portal da Oficina Escola de Artes, com foto 3x4, declaração escolar, certidão de nascimento, RG do responsável e comprovantes de residência.",
   "mission": null,
   "activity_area": "Cultura",
@@ -2730,6 +2822,7 @@
  },
  {
   "name": "Pré-Vestibular Social CECIERJ - polo Nova Friburgo",
+  "image_path": null,
   "description": "Curso preparatório do estado, gratuito, com 120 vagas no polo de Nova Friburgo na edição extensiva de 2026 (aulas de 21 de março a 5 de dezembro), com material e tutoria. Custo: gratuito; inscritos no CadÚnico têm metade das vagas de cada polo. Como conseguir: inscrição somente pela internet no site da Fundação CECIERJ (CPF, identidade e comprovante de escolaridade), seguida de sorteio público; o edital do ciclo seguinte costuma sair em dezembro.",
   "mission": null,
   "activity_area": "Educação",
@@ -2757,6 +2850,7 @@
  },
  {
   "name": "Pré-Vestibular Social da Prefeitura de Nova Friburgo (Colégio CPM)",
+  "image_path": null,
   "description": "Curso pré-vestibular com bolsa da Prefeitura, em turma única de 62 vagas no Colégio CPM, com aulas desde março de 2026. Custo: bolsa integral, para quem tem renda familiar de até 3 salários mínimos, estudou o Ensino Médio em escola pública (ou com bolsa de 100% em escola particular) e mora no município. Como conseguir: inscrição no edital da Secretaria de Ciência e Tecnologia, com documentos entregues na secretaria do colégio e questionário motivacional; a classificação prioriza as menores rendas. A próxima seleção deve sair no início de 2027.",
   "mission": null,
   "activity_area": "Educação",
@@ -2784,6 +2878,7 @@
  },
  {
   "name": "Projetando na Serra e Vôlei da Serra (aulas de vôlei gratuitas)",
+  "image_path": "projectsImages/logos/projetando-na-serra-e-volei-da-serra-aulas-de-volei-gratuitas.webp",
   "description": "Projeto social de vôlei que dá aulas gratuitas para crianças, adolescentes e adultos, do iniciante ao nível de competição, no ginásio do Colégio Canadá. Recebe também pessoas com alguma limitação e tinha mais de 300 inscritos em 2024. Os contatos são pelo Instagram.",
   "mission": "Ensinar vôlei de graça e incluir quem quer praticar o esporte.",
   "activity_area": "Esporte",
@@ -2812,6 +2907,7 @@
  },
  {
   "name": "Projeto Ame +",
+  "image_path": null,
   "description": "Grupo de seis voluntários que arrecada e entrega alimentos, roupas, agasalhos, sapatos, remédios e material escolar a famílias em vulnerabilidade, sobretudo com crianças. Faz campanhas como volta às aulas, Páscoa com jantar para pessoas em situação de rua e Natal, e doa cestas básicas o ano todo. Atua em vários bairros, como Ruy Sanglard, Prainha, Alto da Floresta e Alto de Olaria, e trabalha em parceria com outros projetos locais.",
   "mission": null,
   "activity_area": "Assistência Social",
@@ -2839,6 +2935,7 @@
  },
  {
   "name": "Projeto Anas - Doação de Medula e Sangue",
+  "image_path": "projectsImages/logos/projeto-anas-doacao-de-medula-e-sangue.webp",
   "description": "Projeto de Nova Friburgo que incentiva e organiza o cadastro de voluntários doadores de medula óssea e de sangue. Faz mutirões na cidade, viagens de cadastro e palestras explicando requisitos e a importância da doação. A divulgação aponta mais de mil voluntários cadastrados.",
   "mission": null,
   "activity_area": "Saúde",
@@ -2866,6 +2963,7 @@
  },
  {
   "name": "Projeto CASA (Centro de Assistência Social e Amor) - Missão Peixes",
+  "image_path": "projectsImages/logos/projeto-casa-centro-de-assistencia-social-e-amor-missao-peixes.webp",
   "description": "Projeto da ONG cristã Missão Peixes que recebe crianças e adolescentes de 6 a 15 anos no contraturno escolar em duas unidades, nos bairros Cordoeira e Alto da Floresta. Oferece acompanhamento escolar, esporte, arte, cultura, atendimento com psicóloga, assistente social e pedagogo, e quatro refeições por dia. Funciona em Nova Friburgo desde 2015.",
   "mission": "Apoiar crianças e adolescentes em vulnerabilidade social por meio de atividades socioeducativas, esportivas e culturais no contraturno.",
   "activity_area": "Educação",
@@ -2897,6 +2995,7 @@
  },
  {
   "name": "Projeto Compostonautas",
+  "image_path": "projectsImages/logos/projeto-compostonautas.webp",
   "description": "Projeto criado em novembro de 2016 em Nova Friburgo para popularizar a compostagem. Faz oficinas para famílias e comunidades, divulga formas de aproveitar o lixo orgânico e produz conteúdo educativo sobre regeneração ambiental. Em dezembro de 2026 celebrou dez anos em evento no SustentArp.",
   "mission": "Valorizar os resíduos e popularizar a compostagem.",
   "activity_area": "Meio Ambiente",
@@ -2927,6 +3026,7 @@
  },
  {
   "name": "Projeto Gol de Placa",
+  "image_path": "projectsImages/logos/projeto-gol-de-placa.webp",
   "description": "Escola de futebol gratuita, mantida por voluntários, para meninos e meninas de 6 a 15 anos, com a maior parte das vagas para alunos de escola pública. Os treinos são aos sábados e o projeto trabalha também a formação cidadã, com reuniões com as famílias, campeonato de inclusão social e o programa Atleta Solidário.",
   "mission": "Usar o futebol como ferramenta de formação social e cidadã de crianças e adolescentes.",
   "activity_area": "Esporte",
@@ -2956,6 +3056,7 @@
  },
  {
   "name": "Projeto Montanha Solidária",
+  "image_path": "projectsImages/logos/projeto-montanha-solidaria.webp",
   "description": "Grupo de dezenas de voluntários que carrega pessoas com mobilidade reduzida em cadeira adaptada para trilhas até pontos altos, como o Pico do Caledônia. Em 2026 levou um montanhista com deficiência ao topo.",
   "mission": "Permitir que pessoas com mobilidade reduzida vivam a montanha.",
   "activity_area": "Assistência Social",
@@ -2986,6 +3087,7 @@
  },
  {
   "name": "Projeto Social Leão da Tribo de Judá - Núcleo Nova Friburgo",
+  "image_path": "projectsImages/logos/projeto-social-leao-da-tribo-de-juda-nucleo-nova-friburgo.webp",
   "description": "Projeto social de jiu-jitsu para crianças e adolescentes de Nova Friburgo, ligado a uma ação de evangelização e cuidado com os alunos. Os treinos reúnem jovens em torno do esporte e da formação em grupo. O perfil o apresenta como projeto social; valores de participação não foram informados.",
   "mission": null,
   "activity_area": "Esporte",
@@ -3013,6 +3115,7 @@
  },
  {
   "name": "Projeto Solução de Judô Comunitário",
+  "image_path": "projectsImages/logos/projeto-solucao-de-judo-comunitario.webp",
   "description": "Projeto criado em 2006 que ensina judô de graça a crianças e jovens de Nova Friburgo, com professores voluntários. Os alunos precisam manter boas notas na escola, e o trabalho une esporte, disciplina e formação social. Mantém-se com apoio de pessoas, empresas e doações, e leva atletas a torneios no estado.",
   "mission": "Fazer diferença na comunidade por meio do esporte, ajudando a solucionar problemas de crianças e jovens.",
   "activity_area": "Esporte",
@@ -3044,6 +3147,7 @@
  },
  {
   "name": "Rede Educativa UFF - Pré-Universitário Social Nova Friburgo",
+  "image_path": null,
   "description": "Projeto de extensão da UFF que mantém um curso preparatório gratuito para o Enem e vestibulares, com foco em alunos da rede pública do último ano do ensino médio e em adultos que querem voltar a estudar. Atende a Região Serrana, com previsão de cerca de 300 a 400 pessoas por ano.",
   "mission": "Ampliar a igualdade de oportunidades de acesso ao ensino superior na Região Serrana.",
   "activity_area": "Educação",
@@ -3072,6 +3176,7 @@
  },
  {
   "name": "Rede Visibiliza UFF (saúde bucal para pessoas trans)",
+  "image_path": null,
   "description": "Projeto de extensão do Instituto de Saúde de Nova Friburgo da UFF que oferece atendimento odontológico gratuito a pessoas trans, travestis e não binárias, sem lista de espera. Também faz rodas de conversa e pesquisa sobre o acesso dessa população à saúde pública. Funciona em parceria com o Centro de Cidadania LGBT Hanna Suzart.",
   "mission": "Criar vínculo, visibilidade e acesso à saúde bucal para pessoas trans.",
   "activity_area": "Saúde",
@@ -3099,6 +3204,7 @@
  },
  {
   "name": "Rotary Club Nova Friburgo Caledônia - Banco de Cadeiras de Rodas",
+  "image_path": null,
   "description": "Clube de serviço que mantém há mais de quarenta anos um banco de cadeiras de rodas para pessoas necessitadas. Promove churrascos beneficentes no ginásio do GPH, no Cônego, para arrecadar dinheiro e comprar mais cadeiras. Também já doou equipamentos a instituições de saúde da cidade. Também organiza o Projeto Belezura, com voluntários que levam cuidados de beleza e carinho aos idosos do LAJE.",
   "mission": "Garantir cadeiras de rodas a quem não pode pagar.",
   "activity_area": "Saúde",
@@ -3132,6 +3238,7 @@
  },
  {
   "name": "Rotary Club Nova Friburgo Imperador - campanha Friburgo pela Vida (saúde mental)",
+  "image_path": null,
   "description": "Clube de serviço que em setembro de 2026 liderou a campanha Friburgo pela Vida, de conscientização, acolhimento e valorização da saúde mental e prevenção do suicídio, com apoio da prefeitura. A campanha teve mobilização na Praça Getúlio Vargas, evento musical aberto na Praça Demerval Barbosa Moreira e palestras em escolas municipais.",
   "mission": "Conscientizar e promover o acolhimento e a valorização da saúde mental.",
   "activity_area": "Saúde",
@@ -3161,6 +3268,7 @@
  },
  {
   "name": "Rotary Club Nova Friburgo Olaria - projeto Mobilidade para Todos",
+  "image_path": null,
   "description": "Clube de serviço que entrega cadeiras de rodas a pessoas com dificuldade de locomoção que não podem comprar uma, em parceria com a Free Wheelchair Mission. As cadeiras chegam já destinadas a pessoas cadastradas por indicação de profissionais de saúde, assistentes sociais e instituições parceiras. Mais de 120 foram entregues em dois anos em Nova Friburgo e cidades vizinhas.",
   "mission": "Dar mobilidade, dignidade e inclusão a pessoas com limitação de locomoção.",
   "activity_area": "Saúde",
@@ -3191,6 +3299,7 @@
  },
  {
   "name": "Rotary Club Nova Friburgo - projeto De Olho no Futuro",
+  "image_path": null,
   "description": "Projeto do Rotary Club Nova Friburgo, em parceria com a Secretaria Municipal de Educação, que faz triagem de visão em alunos da rede municipal, encaminha para exame de vista e entrega óculos gratuitos. Existe desde 2003 e já triou mais de 20 mil estudantes.",
   "mission": "Garantir assistência oftalmológica gratuita a estudantes da rede municipal.",
   "activity_area": "Saúde",
@@ -3220,6 +3329,7 @@
  },
  {
   "name": "Rotary Club Nova Friburgo Suspiro",
+  "image_path": null,
   "description": "Clube de serviço que faz ações de saúde e solidariedade na cidade, como a campanha do Setembro Amarelo de prevenção ao suicídio com panfletos e balões no Centro, arrecadação de alimentos para instituições e festas beneficentes para entidades como a associação de diabéticos.",
   "mission": null,
   "activity_area": "Saúde",
@@ -3250,6 +3360,7 @@
  },
  {
   "name": "S.O.S Protetores Nova Friburgo",
+  "image_path": null,
   "description": "Grupo de voluntários que protege e acolhe cães e gatos abandonados em Nova Friburgo. Cuida dos animais resgatados, divulga bichos para adoção e faz rifas, bazares e campanhas para pagar ração e tratamento veterinário. É citado como uma das ONGs locais onde a população pode adotar um pet.",
   "mission": "Proteger e apoiar animais abandonados, reunindo protetores, simpatizantes e voluntários.",
   "activity_area": "Meio Ambiente",
@@ -3281,6 +3392,7 @@
  },
  {
   "name": "Senac Nova Friburgo - cursos livres gratuitos (Programa Senac de Gratuidade)",
+  "image_path": null,
   "description": "O Senac abre turmas gratuitas de qualificação profissional em Nova Friburgo pelo Programa Senac de Gratuidade, em áreas como beleza, saúde e gastronomia (por exemplo cabeleireiro, maquiagem, barbeiro, cuidador de idoso, primeiros socorros, pizzas e salgados). Custo: gratuito, para quem tem renda familiar de até 2 salários mínimos por pessoa. Como conseguir: inscrição somente pelo site psg.rj.senac.br, com questionário socioeconômico e seleção automática; as turmas mais recentes começaram em novembro de 2026, e a unidade informa as novas aberturas por telefone e WhatsApp.",
   "mission": "Qualificar pessoas de baixa renda para o mercado de trabalho com cursos gratuitos.",
   "activity_area": "Educação",
@@ -3310,6 +3422,7 @@
  },
  {
   "name": "Sesc Nova Friburgo - pré-vestibular gratuito Futuro em Curso",
+  "image_path": "projectsImages/logos/sesc-nova-friburgo-pre-vestibular-gratuito-futuro-em-curso.webp",
   "description": "Curso preparatório gratuito para o Enem e vestibulares, dentro do polo Sesc+ Educação de Nova Friburgo. Em 2024 foram 200 vagas em 4 turmas, com aulas de terça a sexta (tarde ou noite) e um sábado por mês; em 2026 saiu o edital 02/2026 e a lista de classificados (95 vagas preenchidas). Custo: gratuito, para renda familiar de até 3 salários mínimos, quem está no 2º ou 3º ano do Ensino Médio ou já terminou, com 15 anos ou mais. Como conseguir: inscrição presencial na unidade, com RG ou certidão, CPF, comprovante de residência e de escolaridade; novas turmas saem por edital no portal da educação do Sesc RJ.",
   "mission": null,
   "activity_area": "Educação",
@@ -3343,6 +3456,7 @@
  },
  {
   "name": "Sesc Verão - atividades gratuitas de esporte, lazer e cultura",
+  "image_path": "projectsImages/logos/sesc-verao-atividades-gratuitas-de-esporte-lazer-e-cultura.webp",
   "description": "Programação de verão do Sesc RJ, gratuita, com aulas coletivas, torneios, recreação infantil, bem-estar, shows e oficinas em praças, parques e unidades. Nova Friburgo participa das edições de 2026 e da de 2027, que vai de 15 a 31 de janeiro de 2027. Custo: gratuito. Como participar: não há inscrição descrita; a agenda completa de cada local sai no site do Sesc RJ.",
   "mission": null,
   "activity_area": "Esporte",
@@ -3374,6 +3488,7 @@
  },
  {
   "name": "Sociedade Musical Beneficente Campesina Friburguense",
+  "image_path": "projectsImages/logos/sociedade-musical-beneficente-campesina-friburguense.webp",
   "description": "Banda centenária de Nova Friburgo que mantém uma escola de música com formação gratuita em instrumentos de palheta, metais e percussão. Tem projetos sociais, como o Jovem Campesinista, que dá aulas de música a jovens de famílias sem condição de pagar uma escola. Reconhecida como Ponto de Cultura pelo Ministério da Cultura em dezembro de 2024.",
   "mission": "Formar musicantes e incluir jovens pela música, preservando a tradição das bandas da cidade.",
   "activity_area": "Cultura",
@@ -3404,6 +3519,7 @@
  },
  {
   "name": "Sociedade Musical Beneficente Euterpe Friburguense",
+  "image_path": "projectsImages/logos/sociedade-musical-beneficente-euterpe-friburguense.webp",
   "description": "Uma das bandas civis mais antigas do país, fundada em 1863, que mantém a Escola de Música Maestro Samuel Antonio dos Santos, com aulas gratuitas de teoria musical e depois instrumentos de sopro e percussão. A escola funciona de segunda a sexta, a partir das 14h, e recebe novos alunos numa aula de abertura na primeira quinta-feira de cada mês.",
   "mission": "Ensinar música gratuitamente e manter viva a tradição da banda civil friburguense.",
   "activity_area": "Cultura",
@@ -3435,6 +3551,7 @@
  },
  {
   "name": "Sociedade Musical Euterpe Lumiarense",
+  "image_path": null,
   "description": "Sociedade musical de Lumiar fundada em 1891 que mantém escola de música com aulas gratuitas de flauta doce, musicalização, teoria, percussão, sopros e coral, para crianças, adolescentes e moradores do distrito. A sede também abriga cineclube, biblioteca comunitária, balé e o Fórum Popular de Cultura de Lumiar. A banda toca na praça do coreto no primeiro sábado do mês.",
   "mission": "Formar musicistas e manter um espaço cultural comunitário em Lumiar.",
   "activity_area": "Cultura",
@@ -3469,6 +3586,7 @@
  },
  {
   "name": "TEAndo Corações Maternos",
+  "image_path": "projectsImages/logos/teando-coracoes-maternos.webp",
   "description": "Projeto de extensão do ISNF/UFF, coordenado por uma professora de Fonoaudiologia, que reúne famílias de pessoas com autismo e de outras neurodivergências em encontros de convivência com música, dança, lanche e rodas de conversa. A ideia é criar espaços de acolhimento e valorização das diferenças.",
   "mission": "Oferecer espaços de convivência, afeto e valorização das diferenças para famílias de pessoas com TEA e outras neurodivergências.",
   "activity_area": "Saúde",
@@ -3498,6 +3616,7 @@
  },
  {
   "name": "Tecle Mulher - Assessoria e Pesquisa no Âmbito dos Direitos da Mulher",
+  "image_path": "projectsImages/logos/tecle-mulher-assessoria-e-pesquisa-no-ambito-dos-direitos-da-mulher.webp",
   "description": "ONG de Nova Friburgo que acolhe mulheres vítimas de violência por um serviço virtual com sigilo, oferecendo orientação, apoio e encaminhamento jurídico. Também faz pesquisas sobre a violência de gênero na cidade, cursos de formação (Promotoras de Cidadania) e campanhas educativas com jovens e professoras.",
   "mission": "Orientar, apoiar e encaminhar mulheres vítimas de violência de gênero, e produzir informação para combater esse problema.",
   "activity_area": "Assistência Social",
@@ -3527,6 +3646,7 @@
  },
  {
   "name": "Treinamento funcional gratuito em Lumiar (Secretaria de Esportes)",
+  "image_path": null,
   "description": "Aulas semanais de treinamento funcional, de graça, dadas por professores da Secretaria de Esportes e Lazer na quadra coberta de Lumiar. Quem está em boas condições de saúde pode participar, sem levar equipamento; só se pede que cada um leve sua garrafa de água.",
   "mission": "Levar atividade física orientada e gratuita para os moradores do distrito.",
   "activity_area": "Esporte",
@@ -3554,6 +3674,7 @@
  },
  {
   "name": "Usina Viva e Parque de Ideias - programação cultural e oficinas gratuitas (Usina Cultural Energisa)",
+  "image_path": "projectsImages/logos/usina-viva-e-parque-de-ideias-programacao-cultural-e-oficinas-gratuita.webp",
   "description": "A Usina Cultural Energisa, em Nova Friburgo, tem o Usina Viva, programação gratuita anual (em 2026, de 12 de julho a 12 de dezembro, com tema de inteligência artificial e ações voltadas a estudantes) e o Parque de Ideias, que em outubro de 2026 teve três oficinas gratuitas de teatro e escrita dramatúrgica, além de espetáculos com ingresso gratuito. Custo: gratuito. Como participar: oficinas exigem inscrição prévia pelos formulários divulgados no Instagram do projeto; ingressos de shows são distribuídos na bilheteria, um por CPF.",
   "mission": null,
   "activity_area": "Cultura",

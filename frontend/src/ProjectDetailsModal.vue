@@ -6,8 +6,9 @@ import { PhMapPin, PhPhone, PhGlobe, PhInstagramLogo, PhFacebookLogo, PhClock, P
 import UiDialogo from '@/components/ui/UiDialogo.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import AreaSelo from '@/components/AreaSelo.vue'
+import FotoProjeto from '@/components/FotoProjeto.vue'
 import { areaDe } from '@/data/areas'
-import { listaDePublicos, imagemUrl, urlSegura, hostDe, zapLink, rotaLink } from '@/utils/texto'
+import { listaDePublicos, urlSegura, hostDe, zapLink, rotaLink } from '@/utils/texto'
 import { criarMapa, type MapaSite, type Ponto } from '@/utils/mapa'
 import { criarPin } from '@/utils/pin'
 import { ServicePersonalizedPage } from '@/Services/ServicePersonalizedPage'
@@ -23,7 +24,6 @@ let mapa: MapaSite | null = null, pedido = 0
 const p = computed(() => props.project)
 const area = computed(() => areaDe(p.value?.activity_area))
 const publicos = computed(() => listaDePublicos(p.value?.target_audiences))
-const foto = computed(() => imagemUrl(p.value?.image_path))
 const fotoFalhou = ref(false)
 const site = computed(() => urlSegura(p.value?.website_url))
 const instagram = computed(() => urlSegura(p.value?.instagram_url))
@@ -80,10 +80,9 @@ function teclarAbas(e: KeyboardEvent) {
 
 <template>
   <UiDialogo :model-value="modelValue" :titulo="p?.name ?? 'Projeto'" tamanho="g" sem-cabecalho @update:model-value="aoFechar">
-    <style v-html="''" />
     <div v-if="p" class="det">
       <div class="det-capa" :style="{ '--fundo': area.fundo, '--cor': area.cor }">
-        <img v-if="foto && !fotoFalhou" :src="foto" :alt="`Foto do projeto ${p.name}`" width="880" height="420" @error="fotoFalhou = true" />
+        <FotoProjeto v-if="p.image_path && !fotoFalhou" :caminho="p.image_path" :nome="p.name" :tam-logo="132" carregar="eager" @falhou="fotoFalhou = true" />
         <PhBuildings v-else :size="72" weight="duotone" class="det-capa-ic" aria-hidden="true" />
         <div class="det-capa-sombra" aria-hidden="true"></div>
         <div class="det-capa-txt">
@@ -147,7 +146,7 @@ function teclarAbas(e: KeyboardEvent) {
 </style>
 <style scoped>
 .det-capa { position: relative; aspect-ratio: 880 / 360; min-height: 220px; max-height: 380px; display: grid; place-items: center; background: repeating-radial-gradient(circle at 30% 40%, transparent 0 18px, color-mix(in srgb, var(--cor) 18%, transparent) 18px 19px), var(--fundo); overflow: hidden; }
-.det-capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.det-capa :deep(.fp-logo) { transform: translateY(-34%); }
 .det-capa-ic { color: var(--cor); }
 .det-capa-sombra { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(8, 30, 40, .82)); }
 .det-capa-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px clamp(20px, 4vw, 32px) 22px; display: grid; gap: 10px; justify-items: start; color: #fff; }

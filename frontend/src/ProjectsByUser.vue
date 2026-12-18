@@ -9,7 +9,7 @@ import AreaSelo from '@/components/AreaSelo.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import SerraHorizonte from '@/components/ui/SerraHorizonte.vue'
 import { areaDe } from '@/data/areas'
-import { imagemUrl } from '@/utils/texto'
+import FotoProjeto from '@/components/FotoProjeto.vue'
 import { confirmar } from '@/composables/useConfirm'
 import { toast } from '@/composables/useToast'
 
@@ -82,7 +82,7 @@ async function apagar(p: ProjetoApi) {
     <ul v-else class="grade" role="list">
       <li v-for="(p, i) in projetos" :key="p.id" v-reveal="(i % 3) + 1" class="meu folha">
         <div class="meu-foto" :style="{ '--fundo': areaDe(p.activity_area).fundo, '--cor': areaDe(p.activity_area).cor }">
-          <img v-if="p.image_path" :src="imagemUrl(p.image_path)" :alt="`Foto do projeto ${p.name}`" loading="lazy" decoding="async" width="640" height="360" />
+          <FotoProjeto v-if="p.image_path" :caminho="p.image_path" :nome="p.name" :tam-logo="96" />
           <component :is="areaDe(p.activity_area).icone" v-else :size="48" weight="duotone" aria-hidden="true" />
         </div>
         <div class="meu-corpo">
@@ -111,7 +111,7 @@ async function apagar(p: ProjetoApi) {
 .meu { overflow: hidden; display: flex; flex-direction: column; transition: box-shadow var(--t-2) var(--ease), transform var(--t-2) var(--ease); }
 @media (hover: hover) { .meu:hover { box-shadow: var(--sombra-2); transform: translateY(-3px); } }
 .meu-foto { aspect-ratio: 16 / 9; display: grid; place-items: center; color: var(--cor); background: repeating-radial-gradient(circle at 25% 40%, transparent 0 16px, color-mix(in srgb, var(--cor) 16%, transparent) 16px 17px), var(--fundo); overflow: hidden; }
-.meu-foto img { width: 100%; height: 100%; object-fit: cover; }
+.meu-foto { position: relative; overflow: hidden; }
 .meu-corpo { padding: 18px 20px 20px; display: grid; gap: 12px; flex: 1; align-content: start; }
 .meu-selos { display: flex; gap: 8px; flex-wrap: wrap; }
 .selo.pagina { --bg: var(--ipe-3); --fg: #6B4400; }

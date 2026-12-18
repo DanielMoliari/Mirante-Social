@@ -43,14 +43,43 @@ const visao = computed(() => {
 
 // ---- projetos e nomes, sem um cobrir o outro ----
 interface Pino { p: ProjetoApi; x: number; y: number; nome: boolean; lado: 'd' | 'e'; fora: boolean }
+interface Grupo { membros: ProjetoApi[]; x: number; y: number; bairro: Bairro; anel: string; fora: boolean }
+/** Nome curto para a etiqueta: a sigla ou a parte antes do travessão ou do parêntese. */
+const curto = (n: string) => n.split(/ - | \(| \/ /)[0].trim()
+const CABE = 24 // nome maior que isso só aparece ao passar o mouse: nada de etiqueta cortada
+/** Anel com as cores das áreas do grupo, na proporção de cada uma. */
+function anel(ps: ProjetoApi[]) {
+  const conta = new Map<string, number>(); ps.forEach(p => { const c = areaDe(p.activity_area).cor; conta.set(c, (conta.get(c) ?? 0) + 1) })
+  let a = 0; const partes: string[] = []
+  for (const [c, n] of conta) { const b = a + n / ps.length * 360; partes.push(`${c} ${a.toFixed(1)}deg ${b.toFixed(1)}deg`); a = b }
+  return `conic-gradient(${partes.join(', ')})`
+}
 interface Rotulo { b: Bairro; x: number; y: number; ver: boolean }
 const cena = computed(() => {
   const { k, x, y } = visao.value, { w, h } = tam.value, m = margem.value
-  const pinos: Pino[] = props.projetos.filter(noMapa).map(p => { const [a, b] = ponto(Number(p.lat), Number(p.lng)); return { p, x: a * k + x, y: b * k + y, nome: false, lado: 'd', fora: false } })
-  // pinos muito juntos se afastam até os dois poderem ser tocados
-  const D = 36
-  for (let n = 0; n < 12; n++) for (let i = 0; i < pinos.length; i++) for (let j = i + 1; j < pinos.length; j++) {
-    const a = pinos[i], b = pinos[j]; let dx = b.x - a.x, dy = b.y - a.y; let d = Math.hypot(dx, dy)
+  let pinos: Pino[] = props.projetos.filter(noMapa).map(p => { const [a, b] = ponto(Number(p.lat), Number(p.lng)); return { p, x: a * k + x, y: b * k + y, nome: false, lado: 'd', fora: false } })
+  // vista da cidade: pinos amontoados viram um grupo com o número; tocar nele aproxima o bairro
+  const grupos: Grupo[] = []
+  if (!props.foco) {
+    const R = 46, viz = pinos.map(a => pinos.map((b, j) => j).filter(j => pinos[j] !== a && Math.hypot(pinos[j].x - a.x, pinos[j].y - a.y) < R))
+    const usado = new Set<number>()
+    for (const i of pinos.map((_, i) => i).sort((a, b) => viz[b].length - viz[a].length)) {
+      if (usado.has(i)) continue
+      const m = [i, ...viz[i].filter(j => !usado.has(j))]
+      if (m.length < 3) continue
+      m.forEach(j => usado.add(j))
+      const gx = m.reduce((s, j) => s + pinos[j].x, 0) / m.length, gy = m.reduce((s, j) => s + pinos[j].y, 0) / m.length
+      const wx = (gx - x) / k, wy = (gy - y) / k
+      const bairro = BAIRROS.reduce((melhor, b) => Math.hypot(b.x - wx, b.y - wy) < Math.hypot(melhor.x - wx, melhor.y - wy) ? b : melhor, BAIRROS[0])
+      const membros = m.map(j => pinos[j].p)
+      grupos.push({ membros, x: gx, y: gy, bairro, anel: anel(membros), fora: false })
+    }
+    pinos = pinos.filter((_, i) => !usado.has(i))
+  }
+  // pinos e grupos muito juntos se afastam até cada um poder ser tocado
+  const corpos = [...pinos.map(q => ({ o: q as { x: number; y: number }, r: 18 })), ...grupos.map(g => ({ o: g as { x: number; y: number }, r: 26 }))]
+  for (let n = 0; n < 12; n++) for (let i = 0; i < corpos.length; i++) for (let j = i + 1; j < corpos.length; j++) {
+    const a = corpos[i].o, b = corpos[j].o, D = corpos[i].r + corpos[j].r + 2; let dx = b.x - a.x, dy = b.y - a.y; let d = Math.hypot(dx, dy)
     if (d >= D) continue
     if (d < .01) { dx = 1; dy = (i % 2) - .5; d = 1 }
     const f = (D - d) / 2 / d; a.x -= dx * f; a.y -= dy * f; b.x += dx * f; b.y += dy * f
@@ -58,6 +87,7 @@ const cena = computed(() => {
   const ocup: number[][] = [], desvio = new Map<string, number>()
   const livre = (c: number[]) => c[0] > m.e - 20 && c[2] < w - 8 && c[1] > 6 && c[3] < h - 8 && !ocup.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1])
   pinos.forEach(q => { q.fora = q.x < m.e + 6 || q.x > w - 4 || q.y < 4 || q.y > h - 4; ocup.push([q.x - 19, q.y - 19, q.x + 19, q.y + 19]) })
+  grupos.forEach(g => { g.fora = g.x < m.e + 6 || g.x > w - 4 || g.y < 4 || g.y > h - 4; ocup.push([g.x - 28, g.y - 28, g.x + 28, g.y + 28]) })
   ocup.push([w - (w < 960 ? w : 360), h - 64, w, h]) // botão e crédito no pé do mapa
   if (props.foco) { const fx = props.foco.x * k + x, fy = props.foco.y * k + y - 44, l = props.foco.nome.length * 5 + 24; ocup.push([fx - l, fy - 32, fx + l, fy + 24]) }
   const largura = (b: Bairro) => b.nome.length * (b.nivel === 0 ? 5.2 : 4.3) + 7
@@ -67,8 +97,9 @@ const cena = computed(() => {
     const bx = b.x * k + x, by = b.y * k + y + dy, l = largura(b), c = [bx - l, by - 12, bx + l, by + 12]
     if (livre(c)) { ocup.push(c); base.set(b.nome, true); desvio.set(b.nome, dy); break }
   }
-  if (w >= 700 || props.foco) for (const q of pinos) {
-    const l = Math.min(26, q.p.name.length) * 7.4 + 12
+  if (props.foco) for (const q of pinos) {
+    if (curto(q.p.name).length > CABE) continue
+    const l = curto(q.p.name).length * 7.4 + 12
     const dir = [q.x + 20, q.y - 12, q.x + 20 + l, q.y + 12], esq = [q.x - 20 - l, q.y - 12, q.x - 20, q.y + 12]
     if (livre(dir)) { q.nome = true; ocup.push(dir) } else if (livre(esq)) { q.nome = true; q.lado = 'e'; ocup.push(esq) }
   }
@@ -81,9 +112,9 @@ const cena = computed(() => {
     if (livre(c)) { r.ver = true; ocup.push(c) }
     return r
   })
-  return { pinos, rotulos }
+  return { pinos, grupos, rotulos }
 })
-const foraDaVista = computed(() => pronto.value && !inteiro.value && !props.foco ? cena.value.pinos.filter(q => q.fora).length : 0)
+const foraDaVista = computed(() => pronto.value && !inteiro.value && !props.foco ? cena.value.pinos.filter(q => q.fora).length + cena.value.grupos.filter(g => g.fora).reduce((s, g) => s + g.membros.length, 0) : 0)
 
 const pos = (x: number, y: number) => ({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)` })
 
@@ -119,7 +150,12 @@ onBeforeUnmount(() => { ro?.disconnect(); clearTimeout(tempo) })
 
       <button v-for="(q, i) in cena.pinos" :key="q.p.id" type="button" class="pino" :class="[q.lado, { nome: q.nome && parado, fora: q.fora }]" :tabindex="q.fora ? -1 : 0" :style="{ ...pos(q.x, q.y), '--cor': areaDe(q.p.activity_area).cor, '--i': i }" :aria-label="`${q.p.name}, ${q.p.activity_area || 'projeto social'}. Ver detalhes`" @click="emit('abrir', q.p)">
         <span class="pino-c"><component :is="areaDe(q.p.activity_area).icone" :size="18" weight="fill" aria-hidden="true" /></span>
-        <span class="pino-n" aria-hidden="true">{{ q.p.name }}</span>
+        <span class="pino-n" aria-hidden="true">{{ curto(q.p.name) }}</span>
+      </button>
+
+      <button v-for="(g, i) in cena.grupos" :key="`g-${g.bairro.nome}-${i}`" type="button" class="pino grupo" :class="{ fora: g.fora }" :tabindex="g.fora ? -1 : 0" :style="{ ...pos(g.x, g.y), '--anel': g.anel, '--i': i, '--tam': `${Math.min(58, 40 + g.membros.length * 1.1)}px` }" :aria-label="`${g.membros.length} projetos perto de ${g.bairro.nome}. Aproximar o mapa`" @click="emit('foco', g.bairro)">
+        <span class="grupo-c"><b class="num">{{ g.membros.length }}</b></span>
+        <span class="pino-n" aria-hidden="true">{{ g.bairro.nome }}</span>
       </button>
     </div>
 
@@ -159,17 +195,23 @@ onBeforeUnmount(() => { ro?.disconnect(); clearTimeout(tempo) })
 .pronto .pino { opacity: 1; } .pronto .pino.fora { opacity: 0; pointer-events: none; }
 .pino-c { width: 34px; height: 34px; border-radius: 50%; background: var(--cor); color: #fff; display: grid; place-items: center; border: 2.5px solid #fff; box-shadow: 0 1px 2px rgba(15, 47, 61, .4), 0 6px 14px -4px rgba(15, 47, 61, .55); transition: transform var(--t-2) var(--ease); animation: nasce .5s cubic-bezier(.34, 1.5, .64, 1) both; animation-delay: calc(.9s + var(--i) * 45ms); }
 @keyframes nasce { from { transform: scale(0); } }
-.pino-n { position: absolute; top: 50%; left: 42px; translate: 0 -50%; white-space: nowrap; max-width: 210px; overflow: hidden; text-overflow: ellipsis; font-size: .86rem; font-weight: 750; color: var(--serra); background: rgba(255, 255, 255, .94); padding: 3px 10px; border-radius: 999px; box-shadow: var(--sombra-1); opacity: 0; transition: opacity var(--t-2); pointer-events: none; }
+.pino-n { position: absolute; top: 50%; left: 42px; translate: 0 -50%; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; font-size: .86rem; font-weight: 750; color: var(--serra); background: rgba(255, 255, 255, .94); padding: 3px 10px; border-radius: 999px; box-shadow: var(--sombra-1); opacity: 0; transition: opacity var(--t-2); pointer-events: none; }
 .pino.e .pino-n { left: auto; right: 42px; }
 .pino.nome .pino-n, .pino:focus-visible .pino-n { opacity: 1; }
 .pino:hover, .pino:focus-visible { z-index: 5; }
 @media (hover: hover) { .pino:hover .pino-c { transform: scale(1.14); } .pino:hover .pino-n { opacity: 1; } }
 .pino:active .pino-c { transform: scale(.95); }
+.grupo { left: -30px; top: -30px; width: 60px; height: 60px; z-index: 3; }
+.grupo-c { width: var(--tam); height: var(--tam); border-radius: 50%; background: var(--anel); display: grid; place-items: center; padding: 5px; box-shadow: 0 0 0 2.5px #fff, 0 1px 2px rgba(15, 47, 61, .4), 0 8px 18px -6px rgba(15, 47, 61, .6); transition: transform var(--t-2) var(--ease); animation: nasce .5s cubic-bezier(.34, 1.5, .64, 1) both; animation-delay: calc(.9s + var(--i) * 70ms); }
+.grupo-c b { width: 100%; height: 100%; border-radius: 50%; background: #fff; color: var(--serra); display: grid; place-items: center; font-size: 1rem; font-weight: 800; }
+.grupo .pino-n { left: 50%; right: auto; top: auto; bottom: -4px; translate: -50% 100%; }
+@media (hover: hover) { .grupo:hover .grupo-c { transform: scale(1.1); } }
+.grupo:active .grupo-c { transform: scale(.95); }
 
 .mc-pe { position: absolute; right: 16px; bottom: 14px; z-index: 6; display: flex; align-items: center; gap: 10px; }
 .mc-bt { min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; color: var(--serra); font-weight: 700; font-size: .94rem; display: inline-flex; align-items: center; gap: 8px; box-shadow: var(--sombra-2); transition: transform var(--t-1) var(--ease); }
 .mc-bt:active { transform: scale(.97); } .mc-bt b { background: var(--ipe); border-radius: 999px; padding: 1px 8px; }
 .mc-cred { font-size: .72rem; color: var(--tinta-2); background: rgba(255, 255, 255, .8); padding: 3px 8px; border-radius: 6px; text-decoration: none; }
 @media (max-width: 959px) { .mc-pe { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; } }
-@media (prefers-reduced-motion: reduce) { .mc { --voo: 0s; } .pino-c { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mc { --voo: 0s; } .pino-c, .grupo-c { animation: none; } }
 </style>
