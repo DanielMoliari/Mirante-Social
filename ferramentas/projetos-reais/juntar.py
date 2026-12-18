@@ -226,7 +226,7 @@ def main():
     def limpo(p):
         pub = [x for x in PUBLICOS if x in (p.get('publicos') or [])]
         return {
-            'name': p['nome'].strip(),
+            'name': p['nome'].strip().replace(' | ', ' - '),
             'description': p['descricao'].strip(),
             'mission': corta(p.get('missao'), 300),
             'activity_area': p['area'],

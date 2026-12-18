@@ -12,15 +12,16 @@
   "address": "Rua Maximilian Falck, 380",
   "district": "Ypu",
   "zip_code": null,
-  "phone": null,
+  "phone": "(22) 2527-6313",
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/adinfoficial/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": -22.296148,
   "lng": -42.527331,
   "fontes": [
+   "https://www.instagram.com/adinfoficial/",
    "https://pmnf.rj.gov.br/noticia/impressao?id=590",
    "https://pmnf.rj.gov.br/noticia/impressao?id=4145",
    "https://pmnf.rj.gov.br/noticia/impressao?id=3040",
@@ -28,7 +29,7 @@
    "https://novafriburgoemfoco.com.br/friburgo-rotary-suspiro-promove-festa-junina-solidaria-da-adinf/"
   ],
   "confianca": "media",
-  "ultimo_sinal": "2024-11"
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "AFAPE - Associação Friburguense de Amigos e Pais do Educando",
@@ -266,18 +267,19 @@
   "phone": null,
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/ammafriburgo/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": null,
   "lng": null,
   "fontes": [
+   "https://www.instagram.com/ammafriburgo/",
    "https://www.correiodamanha.com.br/rio-de-janeiro/2026/10/330406-projeto-florescer-devolve-autoestima-a-mulheres-apos-mastectomia.html",
    "https://pmnf.rj.gov.br/noticia/impressao?id=914",
    "https://pmnf.rj.gov.br/noticia/impressao?id=3040"
   ],
   "confianca": "media",
-  "ultimo_sinal": "2026-10"
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "APAC - Associação dos Pais e Amigos da Criança de Nova Friburgo",
@@ -323,7 +325,7 @@
   "phone": "(22) 2522-8670",
   "contact_email": "apaenf1@gmail.com",
   "website_url": "https://apaenovafriburgo.org.br",
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/apaenf/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": -22.228266,
@@ -334,6 +336,7 @@
    "https://www.melhorescola.com.br/escola/centro-educacional-rafael-mello-pacheco",
    "https://www.doctoralia.com.br/clinicas/apae-nova-friburgo",
    "https://novafriburgoemfoco.com.br/friburgo-apae-realiza-tradicional-yakisoba-solidario-neste-domingo/",
+   "https://www.instagram.com/apaenf/",
    "https://pmnf.rj.gov.br/noticia/impressao?id=5122",
    "https://pmnf.rj.gov.br/noticia/impressao?id=5287",
    "https://pmnf.rj.gov.br/noticia/impressao?id=422"
@@ -565,18 +568,19 @@
   "phone": null,
   "contact_email": null,
   "website_url": "http://foliadereis-novafriburgo.blogspot.com/",
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/ademirnf2025/",
   "facebook_url": null,
   "operating_hours": "Festival de 24/12 a 23/01, apresentações aos sábados à noite",
   "lat": -22.227929,
   "lng": -42.520223,
   "fontes": [
+   "https://www.instagram.com/ademirnf2025/",
    "https://avozdaserra.com.br/noticias/dia-de-reis-tradicao-das-folias-esta-de-volta-conselheiro-paulino",
    "https://www.pmnf.rj.gov.br/noticia/view/3249",
    "http://foliadereis-novafriburgo.blogspot.com/2009/"
   ],
-  "confianca": "baixa",
-  "ultimo_sinal": "2022-01"
+  "confianca": "media",
+  "ultimo_sinal": "2026-11"
  },
  {
   "name": "Associação Pestalozzi de Nova Friburgo",
@@ -594,13 +598,14 @@
   "zip_code": null,
   "phone": "(22) 2528-4318",
   "contact_email": null,
-  "website_url": null,
-  "instagram_url": null,
+  "website_url": "https://www.pestalozzifriburgo.org.br",
+  "instagram_url": "https://www.instagram.com/pestalozzinovafriburgo/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": null,
   "lng": null,
   "fontes": [
+   "https://www.instagram.com/pestalozzinovafriburgo/",
    "https://pmnf.rj.gov.br/noticia/impressao?id=5333",
    "https://pmnf.rj.gov.br/noticia/impressao?id=5287",
    "https://pmnf.rj.gov.br/noticia/impressao?id=3840",
@@ -609,7 +614,31 @@
    "https://www.portalmultiplix.com/noticias/cotidiano/quer-ajudar-confira-o-que-organizacoes-de-nova-friburgo-estao-precisando-e-como-doar"
   ],
   "confianca": "media",
-  "ultimo_sinal": "2026-05"
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "Cães, Gatos & Cia - Lumiar",
+  "description": "Grupo de ajuda animal de Lumiar, que cuida de cães e gatos da região. Recebe doações por Pix e mantém um grupo de apoio de voluntários.",
+  "mission": null,
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [],
+  "needs": "Doações e voluntários",
+  "address": null,
+  "district": "Lumiar",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/caes_gatos_cia_lumiar/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.347836,
+  "lng": -42.324741,
+  "fontes": [
+   "https://www.instagram.com/caes_gatos_cia_lumiar/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "Café do Trabalhador (café da manhã a R$ 0,50)",
@@ -657,14 +686,15 @@
   "zip_code": null,
   "phone": "(22) 2521-1203",
   "contact_email": null,
-  "website_url": null,
-  "instagram_url": null,
+  "website_url": "https://caritasnf.com.br/nf/",
+  "instagram_url": "https://www.instagram.com/caritasnf/",
   "facebook_url": null,
   "operating_hours": "Segunda a sexta, 9h às 12h e 13h às 16h",
   "lat": -22.261058,
   "lng": -42.529965,
   "fontes": [
    "https://avozdaserra.com.br/noticias/caritas-diocesana-completa-65-anos-de-acoes-sociais-em-friburgo",
+   "https://www.instagram.com/caritasnf/",
    "https://www.portalmultiplix.com/noticias/cotidiano/campanhas-em-friburgo-e-teresopolis-arrecadam-agasalhos-cobertores-toucas-e-mais-itens-para-doacoes"
   ],
   "confianca": "alta",
@@ -744,16 +774,17 @@
   "needs": "Alimentos não perecíveis (café, açúcar, leite), produtos de limpeza e higiene; renda dos eventos beneficentes.",
   "address": "Rua General Osório, 377",
   "district": "Centro",
-  "zip_code": null,
+  "zip_code": "28625-630",
   "phone": "(22) 2522-1338",
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/casadospobresnf/",
   "facebook_url": null,
-  "operating_hours": null,
+  "operating_hours": "Segunda a sexta, 8h às 17h",
   "lat": -22.270196,
   "lng": -42.533782,
   "fontes": [
+   "https://www.instagram.com/casadospobresnf/",
    "https://novafriburgoemfoco.com.br/friburgo-casa-dos-pobres-realiza-arraia-de-sao-vicente-domingo/",
    "https://novafriburgoemfoco.com.br/artigo/como-surgiu-ha-90-anos-a-casa-dos-pobres-de-sao-vicente-de-paulo-2/",
    "https://www.portalmultiplix.com/noticias/cotidiano/quer-ajudar-confira-o-que-organizacoes-de-nova-friburgo-estao-precisando-e-como-doar",
@@ -764,7 +795,7 @@
    "https://pmnf.rj.gov.br/noticia/impressao?id=3104"
   ],
   "confianca": "media",
-  "ultimo_sinal": "2025-08"
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "Casa dos Saberes (Associação dos Criadores e Promotores de Saberes e Práticas Sustentáveis)",
@@ -809,24 +840,25 @@
   "needs": "Cestas básicas, roupas de frio, kits de higiene e limpeza.",
   "address": "Rua General Osório, 226",
   "district": "Centro",
-  "zip_code": null,
+  "zip_code": "28625-630",
   "phone": "(22) 2528-7345",
   "contact_email": null,
-  "website_url": null,
-  "instagram_url": null,
+  "website_url": "https://casamadreroselli.org",
+  "instagram_url": "https://www.instagram.com/casamadreroselli/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": -22.270196,
   "lng": -42.533782,
   "fontes": [
+   "https://www.instagram.com/casamadreroselli/",
    "http://avozdaserra.com.br/noticias/sete-toneladas-de-alimentos-entregues-17-instituicoes-friburguenses",
    "https://www.pmnf.rj.gov.br/noticia/view/2432",
    "https://novafriburgoemfoco.com.br/artigo/como-surgiu-a-casa-madre-roselli/",
    "https://ecoserrano.com.br/mostra-cultural-casa-madre-roselli-inicia-nesta-quinta-feira-com-lancamento-de-livro/",
    "https://descubranovafriburgo.com.br/descubra-a-nova-friburgo-do-bem/"
   ],
-  "confianca": "baixa",
-  "ultimo_sinal": "2026-08"
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "Centro Cultural Afro-Brasileiro Ysun-Okê",
@@ -888,6 +920,34 @@
   "ultimo_sinal": "2024-04"
  },
  {
+  "name": "Centro de Referência da Cultura de Território - Nova Friburgo (CRCT)",
+  "description": "Espaço cultural no Paissandu que oferece oficinas culturais gratuitas, com a proposta de aproximar a cultura dos moradores do território. O perfil divulga as oficinas e os horários. Custo: gratuito; o perfil traz os horários e as oficinas disponíveis.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Rua José Tessarollo dos Santos, 64",
+  "district": "Paissandu",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/novafriburgo.culturapresente/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/novafriburgo.culturapresente/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
   "name": "CEVEST - cursos gratuitos de costura e confecção (Prefeitura)",
   "description": "Centro municipal de formação profissional do vestuário que oferece cursos gratuitos de costura (overloque, zig-zag, costura plana), modelagem digital e produtividade em confecções, em turmas pequenas de 12 vagas. Quem tem 16 anos ou mais pode se inscrever pelo site do Cevest ou no local, levando RG, CPF e comprovante de residência. Em 2026 abriu 23 turmas no primeiro semestre.",
   "mission": "Qualificar pessoas para trabalhar na indústria do vestuário e gerar renda.",
@@ -900,18 +960,19 @@
   "needs": null,
   "address": "Avenida Alberto Braune, 223 (prédio ao lado da Prefeitura)",
   "district": "Centro",
-  "zip_code": null,
+  "zip_code": "28605-020",
   "phone": null,
   "contact_email": null,
   "website_url": "https://cevest.pmnf.rj.gov.br/atividade/cevest",
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/cevest.nf/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": -22.28803,
   "lng": -42.531903,
   "fontes": [
    "https://pmnf.rj.gov.br/noticia/impressao?id=5187",
-   "https://www.pmnf.rj.gov.br/noticia/impressao?id=1025"
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=1025",
+   "https://www.instagram.com/cevest.nf/"
   ],
   "confianca": "alta",
   "ultimo_sinal": "2026-02"
@@ -997,14 +1058,15 @@
   "phone": "(22) 2525-1524",
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/estaciofriburgo/",
   "facebook_url": null,
   "operating_hours": "Seg a sex, 10h-12h e 13h-17h (agendamento por telefone)",
   "lat": -22.283909,
   "lng": -42.522079,
   "fontes": [
    "https://www.petropolisemcena.com.br/2024/07/clinicas-escola-da-estacio-na-regiao.html",
-   "https://www.portalmultiplix.com/noticias/nova-friburgo-tratamento-de-fisioterapia-gratuito-para-pacientes-do-sistema-de-saude-publica"
+   "https://www.portalmultiplix.com/noticias/nova-friburgo-tratamento-de-fisioterapia-gratuito-para-pacientes-do-sistema-de-saude-publica",
+   "https://www.instagram.com/estaciofriburgo/"
   ],
   "confianca": "media",
   "ultimo_sinal": "2024-07"
@@ -1081,16 +1143,17 @@
   "phone": null,
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/frivertentes/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": null,
   "lng": null,
   "fontes": [
+   "https://www.instagram.com/frivertentes/",
    "https://pmnf.rj.gov.br/noticia/impressao?id=5123"
   ],
   "confianca": "media",
-  "ultimo_sinal": "2025-12"
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "Companhia Arteira",
@@ -1204,6 +1267,35 @@
   ],
   "confianca": "media",
   "ultimo_sinal": "2026-04"
+ },
+ {
+  "name": "Cruz Vermelha Brasileira - Filial Nova Friburgo",
+  "description": "Filial local da Cruz Vermelha, que trabalha com voluntariado e ações de solidariedade e ajuda humanitária em Nova Friburgo. A página divulga as atividades da filial e convida pessoas a se voluntariar.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Voluntários",
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/cruzvermelha.friburgo/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/cruzvermelha.friburgo/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "Curso gratuito para gestantes da Maternidade de Nova Friburgo",
@@ -1578,23 +1670,24 @@
    "Adolescentes"
   ],
   "needs": "Voluntários adultos para chefiar as seções.",
-  "address": null,
-  "district": null,
-  "zip_code": null,
+  "address": "Rua General Osório, 181",
+  "district": "Centro",
+  "zip_code": "28625-630",
   "phone": null,
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/40geanchieta/",
   "facebook_url": null,
   "operating_hours": "Sábados, das 15h às 17h (informação de 2024)",
-  "lat": null,
-  "lng": null,
+  "lat": -22.270196,
+  "lng": -42.533782,
   "fontes": [
+   "https://www.instagram.com/40geanchieta/",
    "https://www.serranewsrj.com.br/2024/09/grupo-de-escoteiros-anchieta.html",
    "https://acervo.avozdaserra.com.br/noticias/grupo-escoteiro-anchieta-comemora-60-anos"
   ],
   "confianca": "media",
-  "ultimo_sinal": "2024-09"
+  "ultimo_sinal": "2026-10"
  },
  {
   "name": "Humedica Brasil",
@@ -1642,19 +1735,47 @@
   "zip_code": null,
   "phone": "(22) 2543-6911",
   "contact_email": "contato@ibelga.org.br",
-  "website_url": "https://ibelga.org.br/",
-  "instagram_url": null,
+  "website_url": "https://ibelga.org.br",
+  "instagram_url": "https://www.instagram.com/ibelga.nf/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": -22.268966,
   "lng": -42.616739,
   "fontes": [
+   "https://www.instagram.com/ibelga.nf/",
    "https://ibelga.org.br/",
    "https://www.serranewsrj.com.br/2024/08/a-pedagogia-da-alternancia-aplicada-em-nova-friburgo.html",
    "https://avozdaserra.com.br/noticias/escola-rural-oferece-aos-alunos-uma-experiencia-inovadora-que-beneficia-toda-comunidade"
   ],
   "confianca": "media",
-  "ultimo_sinal": "2024-08"
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "ICAU",
+  "description": "Projeto cultural e educacional que leva atividades, como o Palco Alternativo, a escolas, periferias e espaços urbanos de Nova Friburgo desde 2016. Atua com crianças e jovens, em parceria com escolas e outras entidades da cidade.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/icau_nf/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/icau_nf/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-11"
  },
  {
   "name": "Império das Negas",
@@ -1703,7 +1824,7 @@
   "phone": null,
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/inst.alentho/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": -22.323308,
@@ -1711,7 +1832,8 @@
   "fontes": [
    "https://avozdaserra.com.br/noticias/instituto-alentho-e-lancado-com-foco-na-inclusao",
    "https://avozdaserra.com.br/noticias/criacao-do-instituto-alentho",
-   "https://ecoserrano.com.br/nova-friburgo-tera-inauguracao-de-instituto-voltado-a-criancas-com-sindrome-de-down-no-dia-internacional-da-conscientizacao/"
+   "https://ecoserrano.com.br/nova-friburgo-tera-inauguracao-de-instituto-voltado-a-criancas-com-sindrome-de-down-no-dia-internacional-da-conscientizacao/",
+   "https://www.instagram.com/inst.alentho/"
   ],
   "confianca": "media",
   "ultimo_sinal": "2026-03"
@@ -1730,18 +1852,19 @@
   "zip_code": null,
   "phone": null,
   "contact_email": null,
-  "website_url": null,
-  "instagram_url": null,
+  "website_url": "https://cerasus.org.br",
+  "instagram_url": "https://www.instagram.com/institutocerasus/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": null,
   "lng": null,
   "fontes": [
+   "https://www.instagram.com/institutocerasus/",
    "https://pmnf.rj.gov.br/noticia/impressao?id=5480",
    "https://pmnf.rj.gov.br/noticia/impressao?id=2341"
   ],
   "confianca": "media",
-  "ultimo_sinal": "2026-10"
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "Instituto Ciênciasbio",
@@ -1857,16 +1980,17 @@
   "phone": null,
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/institutosercriativo/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": -22.270196,
   "lng": -42.533782,
   "fontes": [
+   "https://www.instagram.com/institutosercriativo/",
    "https://ecoserrano.com.br/cultura-e-entretenimento/instituto-ser-criativo-inaugura-novo-espaco-cultural-gratuito-neste-sabado-28-em-nova-friburgo/"
   ],
   "confianca": "media",
-  "ultimo_sinal": "2026-02"
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "Instituto Socioambiental Compor",
@@ -2063,14 +2187,15 @@
   "phone": "(22) 2525-1520",
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/estaciofriburgo/",
   "facebook_url": null,
   "operating_hours": "Ter, qua e sex, 10h-13h e 16h-20h",
   "lat": -22.285954,
   "lng": -42.521772,
   "fontes": [
    "https://www.frinoticias.com.br/noticia/1879/npj-da-estacio-de-nova-friburgo-oferece-atendimento-juridico-gratuito-para-pessoas-com-vulnerabilida.html",
-   "https://tvzoom.com.br/npj-da-estacio-de-nova-friburgo-oferece-atendimento-juridico-gratuito-para-pessoas-hipossuficientes/"
+   "https://tvzoom.com.br/npj-da-estacio-de-nova-friburgo-oferece-atendimento-juridico-gratuito-para-pessoas-hipossuficientes/",
+   "https://www.instagram.com/estaciofriburgo/"
   ],
   "confianca": "media",
   "ultimo_sinal": "2024-09"
@@ -2417,6 +2542,33 @@
   "ultimo_sinal": "2025-12"
  },
  {
+  "name": "Projeto Anas - Doação de Medula e Sangue",
+  "description": "Projeto de Nova Friburgo que incentiva e organiza o cadastro de voluntários doadores de medula óssea e de sangue. Faz mutirões na cidade, viagens de cadastro e palestras explicando requisitos e a importância da doação. A divulgação aponta mais de mil voluntários cadastrados.",
+  "mission": null,
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": "Voluntários doadores de medula e sangue",
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://linktr.ee/doemedula.nf",
+  "instagram_url": "https://www.instagram.com/projetoanas.nf/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/projetoanas.nf/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
   "name": "Projeto CASA (Centro de Assistência Social e Amor) - Missão Peixes",
   "description": "Projeto da ONG cristã Missão Peixes que recebe crianças e adolescentes de 6 a 15 anos no contraturno escolar em duas unidades, nos bairros Cordoeira e Alto da Floresta. Oferece acompanhamento escolar, esporte, arte, cultura, atendimento com psicóloga, assistente social e pedagogo, e quatro refeições por dia. Funciona em Nova Friburgo desde 2015.",
   "mission": "Apoiar crianças e adolescentes em vulnerabilidade social por meio de atividades socioeducativas, esportivas e culturais no contraturno.",
@@ -2523,17 +2675,45 @@
   "phone": null,
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/montanha_solidaria/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": -22.354206,
   "lng": -42.584559,
   "fontes": [
+   "https://www.instagram.com/montanha_solidaria/",
    "https://ecoserrano.com.br/rj-voluntarios-desafiam-limites-e-levam-montanhista-pcd-ao-topo-do-pico-do-caledonia/",
    "https://ecoserrano.com.br/solidariedade-com-ajuda-de-voluntarios-cadeirante-sobe-ate-o-pico-do-caledonia/"
   ],
   "confianca": "media",
-  "ultimo_sinal": "2026-06"
+  "ultimo_sinal": "2024-11"
+ },
+ {
+  "name": "Projeto Social Leão da Tribo de Judá - Núcleo Nova Friburgo",
+  "description": "Projeto social de jiu-jitsu para crianças e adolescentes de Nova Friburgo, ligado a uma ação de evangelização e cuidado com os alunos. Os treinos reúnem jovens em torno do esporte e da formação em grupo. O perfil o apresenta como projeto social; valores de participação não foram informados.",
+  "mission": null,
+  "activity_area": "Esporte",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/projetoleaodejudajjnf/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/projetoleaodejudajjnf/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-09"
  },
  {
   "name": "Projeto Solução de Judô Comunitário",
@@ -2848,7 +3028,7 @@
   "phone": "(22) 2533-2762",
   "contact_email": "falecomagente@sescrio.org.br",
   "website_url": "https://portaldaeducacao.sescrio.org.br/",
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/sescnovafriburgo/",
   "facebook_url": null,
   "operating_hours": "Segunda a sexta, 8h às 21h",
   "lat": -22.266137,
@@ -2859,6 +3039,7 @@
    "https://www.correiodamanha.com.br/correio-serrano/2024/05/134450-sesc-nova-friburgo-inaugura-polo-educacional-com-projetos-gratuitos.html",
    "https://www.ingresso.com/espetaculos/locais/sesc-nova-friburgo",
    "https://diariodorio.com/ate-dia-7-sesc-rj-recebe-inscricoes-para-540-vagas-de-cursos-de-ingles-e-espanhol/index.html",
+   "https://www.instagram.com/sescnovafriburgo/",
    "https://www.correiodamanha.com.br/correio-serrano/2024/05/amp/134450-sesc-nova-friburgo-inaugura-polo-educacional-com-projetos-gratuitos.html"
   ],
   "confianca": "alta",
@@ -2882,14 +3063,15 @@
   "phone": null,
   "contact_email": null,
   "website_url": "https://www.sescrio.org.br/",
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/sescnovafriburgo/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": null,
   "lng": null,
   "fontes": [
    "https://diariodorio.com/agenda/2026/12/16/sesc-verao-2027-tera-shows-esportes-e-recreacao-gratuita-em-25-municipios-do-rj.html",
-   "https://diariodorio.com/de-16-1-a-8-2-mais-de-50-locais-do-rj-recebem-atividades-do-sesc-verao-2026/"
+   "https://diariodorio.com/de-16-1-a-8-2-mais-de-50-locais-do-rj-recebem-atividades-do-sesc-verao-2026/",
+   "https://www.instagram.com/sescnovafriburgo/"
   ],
   "confianca": "media",
   "ultimo_sinal": "2026-12"
@@ -2937,11 +3119,11 @@
   "needs": null,
   "address": "Avenida Euterpe, 53",
   "district": "Centro",
-  "zip_code": null,
+  "zip_code": "28605-130",
   "phone": "(22) 2521-1085",
   "contact_email": null,
-  "website_url": null,
-  "instagram_url": null,
+  "website_url": "https://www.realbandaeuterpe.com.br",
+  "instagram_url": "https://www.instagram.com/bandaeuterpefriburguense1863/",
   "facebook_url": null,
   "operating_hours": "Escola de música: segunda a sexta, a partir das 14h; ensaios da banda segundas e quartas, 19h às 21h",
   "lat": -22.273853,
@@ -2949,7 +3131,8 @@
   "fontes": [
    "https://tvzoom.com.br/euterpe-celebra-163-anos-e-retoma-atividades-em-friburgo/",
    "https://avozdaserra.com.br/noticias/escolas-de-samba-do-grupo-e-banda-euterpe-os-novos-patrimonios-friburguenses",
-   "https://mapa.cultura.gov.br/espaco/100934/"
+   "https://mapa.cultura.gov.br/espaco/100934/",
+   "https://www.instagram.com/bandaeuterpefriburguense1863/"
   ],
   "confianca": "alta",
   "ultimo_sinal": "2026-11"
@@ -3005,13 +3188,14 @@
   "phone": null,
   "contact_email": null,
   "website_url": "https://isnf.uff.br/2025/06/02/teando-coracoes-maternos-promove-recreacao/",
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/teandocoracoesmaternos/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": null,
   "lng": null,
   "fontes": [
-   "https://isnf.uff.br/2025/06/02/teando-coracoes-maternos-promove-recreacao/"
+   "https://isnf.uff.br/2025/06/02/teando-coracoes-maternos-promove-recreacao/",
+   "https://www.instagram.com/teandocoracoesmaternos/"
   ],
   "confianca": "media",
   "ultimo_sinal": "2025-06"
@@ -3090,14 +3274,15 @@
   "phone": null,
   "contact_email": null,
   "website_url": null,
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/institutoenergisanf/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": null,
   "lng": null,
   "fontes": [
    "https://noticias-do-brasil.news/economia/agronegocio/usina-viva-2026-futuro-e-ia-em-nova-friburgo.html",
-   "https://diariodorio.com/agenda/2026/10/02/parque-de-ideias-chega-a-friburgo-com-show-de-lenine-e-peca-com-du-moscovis.html"
+   "https://diariodorio.com/agenda/2026/10/02/parque-de-ideias-chega-a-friburgo-com-show-de-lenine-e-peca-com-du-moscovis.html",
+   "https://www.instagram.com/institutoenergisanf/"
   ],
   "confianca": "media",
   "ultimo_sinal": "2026-12"
