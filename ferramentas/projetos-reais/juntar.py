@@ -51,11 +51,17 @@ def chave_nome(s):
 
 # Repetidos que o nome sozinho não pega, e quem fica de fora por decisão.
 MESMO = {
+    'sesc+ educação nova friburgo (sesc+ infância e pré-vestibular)': 'sesc nova friburgo - pré-vestibular gratuito futuro em curso',
+    'sesc+ educação nova friburgo': 'sesc nova friburgo - pré-vestibular gratuito futuro em curso',
     'rede educativa uff - pré-universitário social nova friburgo': 'rede educativa brasil',
     'projeto de olho no futuro (rotary club de nova friburgo)': 'rotary club nova friburgo - projeto de olho no futuro',
     'projeto gelateca (rotary club de nova friburgo suspiro)': 'rotary club nova friburgo suspiro',
 }
 EXCLUIR = {'maara', 'anonimos', 'tatuagem'}  # Sistema S; negócio de ecoturismo; AA não se divulga como projeto; serviço de pessoa física
+
+
+# Começo do nome (sem acento, minúsculo) de quem sai: programa interno de escola, turma que já passou, laboratório de pesquisa.
+EXCLUIR_INICIO = ('defensor mirim', 'releia nf', 'cursos gratuitos de qualificacao da faetec', 'laboratorio de fluxo digital')
 
 
 def chave_base(s):
@@ -160,7 +166,7 @@ def main():
             motivo = 'sem fonte'
         elif p.get('area') not in AREAS:
             motivo = f'área desconhecida: {p.get("area")}'
-        elif any(w in EXCLUIR for w in norm(p['nome']).split()):
+        elif any(w in EXCLUIR for w in norm(p['nome']).split()) or norm(p['nome']).startswith(EXCLUIR_INICIO):
             motivo = 'fora do recorte'
         elif p.get('confianca') == 'baixa' and (p.get('ultimo_sinal') or '0') < '2022':
             motivo = 'sem sinal de vida recente'

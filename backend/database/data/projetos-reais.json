@@ -612,6 +612,36 @@
   "ultimo_sinal": "2026-05"
  },
  {
+  "name": "Café do Trabalhador (café da manhã a R$ 0,50)",
+  "description": "Programa do governo do estado com a prefeitura que vende o primeiro café do dia por R$ 0,50: café com ou sem leite, pão com manteiga e uma fruta. Funciona de segunda a sexta, das 5h às 9h, na Praça Lafayete Bravo, e qualquer pessoa pode comprar o kit, sem cadastro. Em 2022 o ponto era na Estação Livre; em 2026 a matéria cita a Praça Lafayete Bravo.",
+  "mission": "Garantir uma primeira refeição do dia barata para quem mais precisa.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Praça Lafayete Bravo",
+  "district": "Nova Friburgo (sede)",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Segunda a sexta, 5h às 9h (enquanto durarem os kits)",
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.correiodamanha.com.br/sul-fluminense/cidades/2026/07/304724-cafe-do-trabalhador-amplia-atendimento-e-chega-a-novo-endereco-no-retiro.html",
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=2371"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-07"
+ },
+ {
   "name": "Cáritas Diocesana de Nova Friburgo",
   "description": "Entidade da Igreja Católica que completou 65 anos de ações sociais em 2025. Mantém a Cozinha Solidária Irmã Dulce, o projeto Amigos da Fralda, bazar solidário com lojinha de artesanato, acolhida a migrantes e refugiados e apoio a cooperativas de catadores de material reciclável, atendendo famílias em maior necessidade.",
   "mission": null,
@@ -829,6 +859,64 @@
   "ultimo_sinal": "2026-07"
  },
  {
+  "name": "Centro de Convivência da Pessoa Idosa (atividades para quem tem 45 anos ou mais)",
+  "description": "Serviço da Secretaria de Assistência Social, na sede da Sociedade Esportiva Friburguense, com atividades para a terceira idade: ginástica, dança, trabalhos manuais, jogos, festas e palestras de saúde. É voltado a pessoas de 45 anos ou mais. Para entrar, a pessoa vai ao CRAS do seu bairro, faz o cadastro e é encaminhada ao centro. A fonte não cita cobrança.",
+  "mission": "Promover o envelhecimento saudável e a convivência entre idosos.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Avenida Galdino do Valle Filho, 35 (Sociedade Esportiva Friburguense)",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": "(22) 2522-3719",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.282496,
+  "lng": -42.532732,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=1549",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=853",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=936"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-04"
+ },
+ {
+  "name": "CEVEST - cursos gratuitos de costura e confecção (Prefeitura)",
+  "description": "Centro municipal de formação profissional do vestuário que oferece cursos gratuitos de costura (overloque, zig-zag, costura plana), modelagem digital e produtividade em confecções, em turmas pequenas de 12 vagas. Quem tem 16 anos ou mais pode se inscrever pelo site do Cevest ou no local, levando RG, CPF e comprovante de residência. Em 2026 abriu 23 turmas no primeiro semestre.",
+  "mission": "Qualificar pessoas para trabalhar na indústria do vestuário e gerar renda.",
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Avenida Alberto Braune, 223 (prédio ao lado da Prefeitura)",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://cevest.pmnf.rj.gov.br/atividade/cevest",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.28803,
+  "lng": -42.531903,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5187",
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=1025"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-02"
+ },
+ {
   "name": "Cineclube Lumiar",
   "description": "Cineclube comunitário de Lumiar, ativo desde 2008, que promove sessões gratuitas de cinema com foco em filmes brasileiros e socioambientais, além de debates, oficinas, mostras e exibições itinerantes em Lumiar e São Pedro da Serra. As sessões acontecem no salão da Sociedade Musical Euterpe Lumiarense. Em 2024 realizou o ciclo Mitologia dos Orixás, com entrada gratuita.",
   "mission": "Socializar e difundir educação, cultura e arte audiovisual nos distritos de Lumiar e São Pedro da Serra.",
@@ -860,6 +948,96 @@
   ],
   "confianca": "alta",
   "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "Clínica de Odontologia do ISNF/UFF",
+  "description": "Atendimento odontológico gratuito feito por estudantes da UFF com supervisão de professores, no Instituto de Saúde de Nova Friburgo: urgências, restaurações e prevenção do câncer bucal. Custo: gratuito. A marcação é só presencial, na recepção das clínicas, de segunda a sexta, levando documento de identidade e telefone (matéria de 2019: sem telefone; confirmar horários antes de ir).",
+  "mission": "Oferecer tratamento dentário gratuito à população e formar dentistas.",
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Rua Dr. Silvio Henrique Braune, 22",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": "(22) 2528-7168",
+  "contact_email": "secretaria.isnf@id.uff.br",
+  "website_url": "https://isnf.uff.br",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Seg a sex, 8h-16h (marcação presencial)",
+  "lat": -22.275565,
+  "lng": -42.537528,
+  "fontes": [
+   "https://www.portalmultiplix.com/noticias/friburgo-uff-oferece-tratamentos-de-fonoaudiologia-e-odontologia-gratuitos",
+   "https://www.uff.br/18-07-2024/projeto-da-uff-promove-atendimento-odontologico-para-a-comunidade-trans/",
+   "https://isnf.uff.br"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-07"
+ },
+ {
+  "name": "Clínica-escola de Fisioterapia da Estácio",
+  "description": "Clínica da Faculdade Estácio onde estudantes de fisioterapia atendem a população sob supervisão de profissionais, em áreas como neurologia, traumatologia, reumatologia, dermatofuncional e respiratória. Vai quem chega por conta própria ou com encaminhamento de médico ou fisioterapeuta. A reportagem de 2024 não informa o valor da sessão; uma parceria antiga com a prefeitura previa sessões gratuitas para pacientes encaminhados pelo SUS. A pessoa agenda só por telefone, de segunda a sexta, das 10h às 12h e das 13h às 17h.",
+  "mission": "Oferecer fisioterapia supervisionada à população enquanto forma os estudantes.",
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Crianças",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Rua José Acúrcio Benigno, 116 (campus da Estácio; local exato da clínica não informado)",
+  "district": "Braunes",
+  "zip_code": null,
+  "phone": "(22) 2525-1524",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Seg a sex, 10h-12h e 13h-17h (agendamento por telefone)",
+  "lat": -22.283909,
+  "lng": -42.522079,
+  "fontes": [
+   "https://www.petropolisemcena.com.br/2024/07/clinicas-escola-da-estacio-na-regiao.html",
+   "https://www.portalmultiplix.com/noticias/nova-friburgo-tratamento-de-fisioterapia-gratuito-para-pacientes-do-sistema-de-saude-publica"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-07"
+ },
+ {
+  "name": "Clínica-escola de Fonoaudiologia da UFF",
+  "description": "Clínica da UFF onde estudantes de fonoaudiologia do último ano, com professores, atendem de graça crianças, adultos e idosos: linguagem infantil, voz, audição (exames), deglutição, fluência e motricidade orofacial. Custo: gratuito, sem plano de saúde nem pedido médico. É preciso agendar pelo WhatsApp; têm prioridade pessoas com mais de 60 anos e encaminhamentos de conselho tutelar, Ministério Público e rede pública.",
+  "mission": "Atender gratuitamente a população de Nova Friburgo e região em fonoaudiologia, formando estudantes.",
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Crianças",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Rua Dr. Silvio Henrique Braune, 22 (campus do ISNF/UFF)",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": "(22) 99810-1643",
+  "contact_email": "clinicafonofef@gmail.com",
+  "website_url": "https://clinicafono.uff.br",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Seg a sex, 8h-17h",
+  "lat": -22.275565,
+  "lng": -42.537528,
+  "fontes": [
+   "https://clinicafono.uff.br/perguntas-frequentes/",
+   "https://clinicafono.uff.br/contatos/",
+   "https://isnf.uff.br/2022/03/30/uff-inaugura-nova-clinica-de-fonoaudiologia/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": null
  },
  {
   "name": "Coletivo Lélia Gonzalez (Nova Friburgo)",
@@ -975,6 +1153,32 @@
   "ultimo_sinal": "2026-12"
  },
  {
+  "name": "consCIÊNCIA na CIÊNCIA: cursos de férias gratuitos da UFF",
+  "description": "Projeto de extensão do Instituto de Saúde da UFF que oferece, todo ano em julho, minicursos presenciais gratuitos para estudantes do ensino médio e de pré-vestibular, de escola pública ou particular, como anatomia humana, análises clínicas, Libras e amamentação. Na edição de 2025 foram 13 cursos e 263 vagas. Custo: gratuito. Inscrição por formulário online antes do início das aulas; novidades pelo Instagram do projeto.",
+  "mission": "Ajudar jovens a escolher a carreira e aproximá-los do ambiente universitário.",
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Adolescentes"
+  ],
+  "needs": null,
+  "address": "Rua Dr. Silvio Henrique Braune, 22 (ISNF/UFF)",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/consciencia_ciencia_uff",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.275565,
+  "lng": -42.537528,
+  "fontes": [
+   "https://catracalivre.com.br/educacao/uff-abre-mais-de-260-vagas-para-cursos-gratuitos-de-ferias/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-06"
+ },
+ {
   "name": "Cooperativa Recicla Friburgo",
   "description": "Cooperativa de catadores de materiais recicláveis de Nova Friburgo, com cerca de 8 a 10 catadores. Coletam e separam material reciclável com poucos recursos e sem sede própria. Recebeu visita técnica do governo federal em 2025 para diagnóstico e apoio.",
   "mission": null,
@@ -1000,6 +1204,176 @@
   ],
   "confianca": "media",
   "ultimo_sinal": "2026-04"
+ },
+ {
+  "name": "Curso gratuito para gestantes da Maternidade de Nova Friburgo",
+  "description": "Encontro semanal e gratuito do Hospital Maternidade de Nova Friburgo para gestantes, com conversas sobre gravidez, parto, amamentação e cuidados com o recém-nascido. Não precisa de inscrição prévia e o acompanhante também pode ir.",
+  "mission": "Preparar futuras mães e acompanhantes para o parto e os primeiros cuidados com o bebê.",
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Travessa Antonio Fernandes Moreira, 12",
+  "district": "Centro",
+  "zip_code": "28610-410",
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Quintas-feiras, 18h",
+  "lat": -22.280519,
+  "lng": -42.531327,
+  "fontes": [
+   "https://tvzoom.com.br/maternidade-de-friburgo-oferece-curso-gratuito-para-gestantes/",
+   "https://www.doctoralia.com.br/clinicas/hospital-maternidade-de-nova-friburgo"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-02"
+ },
+ {
+  "name": "Domingo de Lazer e Cidadania (Prefeitura)",
+  "description": "Evento mensal e gratuito da Secretaria de Esportes e Lazer, que roda por bairros e distritos, em geral aos domingos pela manhã. Tem aula de dança, oficinas de xadrez e futebol de botão, brinquedos, ações de saúde bucal e atendimento de serviços como Ouvidoria e Procon. Em julho de 2025 foi no ginásio de Conselheiro Paulino; em agosto de 2025, na Avenida Alberto Braune.",
+  "mission": "Levar lazer, esporte, cultura e serviços públicos às famílias.",
+  "activity_area": "Esporte",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Nova Friburgo (sede) e distritos",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Mensal, aos domingos, em geral 9h às 13h; o local muda a cada edição",
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=232",
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=805"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-08"
+ },
+ {
+  "name": "Ecociclo (oficinas gratuitas de reaproveitamento de materiais, Águas de Nova Friburgo)",
+  "description": "Projeto da concessionária Águas de Nova Friburgo, dentro do programa Saneamento para Todos, com aulas presenciais gratuitas em que os participantes aprendem a transformar materiais usados, como uniformes, em peças como mochilas, necessaires e estojos. As aulas começaram em 31/08/2026, com 16 encontros até 14/12/2026. A matéria não diz onde são nem como se inscrever.",
+  "mission": "Promover economia circular e geração de oportunidades pelo reaproveitamento de materiais.",
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Nova Friburgo (sede)",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://avozdaserra.com.br/noticias/aguas-de-nova-friburgo-inicia-aulas-do-projeto-ecociclo"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-09"
+ },
+ {
+  "name": "Escola do Trabalhador 4.0 (cursos online gratuitos e laboratório no CEVEST)",
+  "description": "Plataforma de mais de 190 cursos gratuitos, com certificado, feitos pela internet no ritmo de cada um: Word, Excel, PowerPoint, Outlook, marketing, finanças, empreendedorismo e outros. Quem não tem computador ou internet pode usar o laboratório de informática do CEVEST em horários fixos. Aberto a toda a população, sem custo.",
+  "mission": "Democratizar o acesso à qualificação profissional e à informática.",
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "CEVEST (laboratório de informática)",
+  "district": "Nova Friburgo (sede)",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://ead.escoladotrabalhador40.com.br/",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Laboratório no CEVEST: segundas 9h30 às 12h, quartas 14h30 às 15h, sextas 9h30 às 12h; cursos online a qualquer hora",
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=5342"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-05"
+ },
+ {
+  "name": "Escolinhas de futsal gratuitas da Secretaria de Esportes",
+  "description": "Projeto social da Secretaria de Esportes e Lazer com aulas gratuitas de futsal para crianças de 8 a 11 anos e adolescentes de 12 a 15 anos, em ginásios e quadras de Duas Pedras, Cordoeira, Solares e Varginha. Em 2024 a escolinha do Cordoeira voltou, com aulas às terças e quintas. A matrícula é feita pelos pais na sede da secretaria, com documentos da criança e do responsável.",
+  "mission": "Levar o esporte a crianças e adolescentes e reduzir a vulnerabilidade social fora da escola.",
+  "activity_area": "Esporte",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes"
+  ],
+  "needs": null,
+  "address": "Secretaria de Esportes e Lazer, Av. Alberto Braune, 255 (pátio da Prefeitura)",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/secesportesnf/",
+  "facebook_url": null,
+  "operating_hours": "Cordoeira (ginásio Bieca): ter e qui 13h-15h; Duas Pedras: ter e qui 9h-11h; Solares: qua 13h-15h; Varginha: sex 9h-11h (grade de 2023, confirmar)",
+  "lat": -22.281516,
+  "lng": -42.531972,
+  "fontes": [
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=961",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=1304",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3852"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-02"
+ },
+ {
+  "name": "Firjan Senai Nova Friburgo - cursos de qualificação gratuitos",
+  "description": "O Senai de Nova Friburgo oferece vagas gratuitas em cursos de qualificação profissional, como costura industrial, confeitaria, marketing digital, edição de vídeo, eletricista de obras, logística e programação front-end. A edição anunciada em dezembro de 2026 tem 310 vagas, com aulas de janeiro a abril de 2027, presenciais, semipresenciais ou a distância. Custo: gratuito para famílias com renda de até 1,5 salário mínimo por pessoa (declaração do próprio candidato). Como conseguir: inscrição pelo site da Firjan Senai ou nas secretarias das unidades; as vagas fecham sozinhas quando acabam.",
+  "mission": null,
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Rua Prefeito José Eugênio Muller, 220 (Senai Centro) e Av. Conselheiro Julius Arp, 85 (Espaço da Moda)",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": "(22) 99813-5734",
+  "contact_email": null,
+  "website_url": "https://www.firjan.com.br/senai",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.279582,
+  "lng": -42.532805,
+  "fontes": [
+   "http://avozdaserra.com.br/noticias/senai-abre-mais-de-300-vagas-em-cursos-gratuitos-em-friburgo",
+   "https://www.correiodamanha.com.br/serrano/2026/07/306307-firjan-senai-abre-vagas-para-cursos-profissionalizantes-em-nova-friburgo.html",
+   "http://avozdaserra.com.br/noticias/senai-oferece-320-vagas-gratuitas-para-cursos-tecnicos-em-friburgo",
+   "https://diariodorio.com/economia/mercado-de-trabalho/2026/12/12/sistema-firjan-senai-oferece-mais-de-2-500-vagas-em-cursos-tecnicos-de-nivel-medio.html"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "Formando Campeões - cursos gratuitos de qualificação (UFF)",
@@ -1552,6 +1926,35 @@
   "ultimo_sinal": "2026-12"
  },
  {
+  "name": "Jiu-jitsu e artes marciais gratuitos (projetos sociais da Secretaria de Esportes)",
+  "description": "A Secretaria de Esportes e Lazer mantém aulas gratuitas de jiu-jitsu e outros projetos sociais de artes marciais para crianças e adolescentes em ginásios e pontos de cultura da cidade (em agosto de 2025, Terra Nova, Duas Pedras e Riograndina; em julho de 2026 a Secretaria entregou kimonos aos alunos). Custo: gratuito, idade livre e sem inscrição prévia nas aulas abertas. Como participar: ir ao local no dia e combinar com o professor, ou usar a pré-inscrição que a Secretaria divulga.",
+  "mission": null,
+  "activity_area": "Esporte",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Jiu-jitsu em 2025: terça e quinta 17h (Terra Nova), quarta 9h (Duas Pedras), sexta 13h30 (Riograndina)",
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=5406",
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=179"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-07"
+ },
+ {
   "name": "LAJE - Lar Abrigo Amor a Jesus",
   "description": "Casa filantrópica de longa permanência para idosos em situação de vulnerabilidade, fundada em 1929. Acolhe mais de 70 idosos, oferece atendimento de saúde e convivência e mantém bazares, campanhas e voluntários para se sustentar.",
   "mission": "Acolher idosos vulneráveis com cuidado, segurança e dignidade.",
@@ -1645,6 +2048,94 @@
   "ultimo_sinal": "2024-08"
  },
  {
+  "name": "Núcleo de Prática Jurídica (NPJ) da Estácio",
+  "description": "Atendimento jurídico gratuito feito por estudantes de Direito e professores, com supervisão de advogados, para quem não pode pagar um advogado particular. Cobre direito civil, de família, previdenciário, trabalhista e os juizados especiais estaduais e federais. Custo: gratuito. Para ser atendido, a pessoa liga e agenda; atende terças, quartas e sextas.",
+  "mission": "Garantir orientação e ação jurídica gratuita a pessoas em vulnerabilidade econômica.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Rua José Acúrcio Benigno, 116",
+  "district": "Braunes",
+  "zip_code": null,
+  "phone": "(22) 2525-1520",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Ter, qua e sex, 10h-13h e 16h-20h",
+  "lat": -22.285954,
+  "lng": -42.521772,
+  "fontes": [
+   "https://www.frinoticias.com.br/noticia/1879/npj-da-estacio-de-nova-friburgo-oferece-atendimento-juridico-gratuito-para-pessoas-com-vulnerabilida.html",
+   "https://tvzoom.com.br/npj-da-estacio-de-nova-friburgo-oferece-atendimento-juridico-gratuito-para-pessoas-hipossuficientes/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-09"
+ },
+ {
+  "name": "Oficina Escola de Artes de Nova Friburgo - cursos gratuitos",
+  "description": "Escola pública de artes da Secretaria de Cultura, no prédio do antigo Fórum, com aulas gratuitas como balé, canto coral, cavaquinho, dança contemporânea e urbana, desenho, pintura, teatro, violino e teclado, mais capoeira para adultos e idosos, segundo notícias de 2022 e 2023. Custo: gratuito. Como conseguir: matrícula na secretaria ou pelo portal da Oficina Escola de Artes; confirmar vagas por telefone. O espaço segue ativo (recebeu torneio estadual de xadrez em julho de 2026).",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Praça Getúlio Vargas, 89",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": "(22) 2533-1144",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Segunda a sexta, 8h às 17h (2022)",
+  "lat": -22.281058,
+  "lng": -42.531736,
+  "fontes": [
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=5405",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=2724"
+  ],
+  "confianca": "baixa",
+  "ultimo_sinal": "2026-07"
+ },
+ {
+  "name": "Oficinas artísticas gratuitas nas Casas de Cultura e Cidadania (Conecta Cultura)",
+  "description": "A Secretaria de Cultura abriu em março de 2026 um edital de R$ 500 mil para credenciar oficineiros que dão formação artística (teatro, dança, música, audiovisual, artes visuais, literatura, cultura popular e Libras) nas Casas de Cultura e Cidadania de Olaria, Conselheiro Paulino, Riograndina, Lazaretto (casarão reaberto em maio de 2026) e Praça CEU. Custo: formação gratuita nos bairros. Como conseguir: acompanhar as turmas pela plataforma Conecta Cultura e pela Secretaria de Cultura; as oficinas dependem do resultado do edital.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://www.conectaculturanf.com.br",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=5281",
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=5328"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-05"
+ },
+ {
   "name": "Paróquia Santo Antônio e Cristo Ressuscitado (Prado) - arrecadação para famílias",
   "description": "Paróquia católica do Prado que recolhe cobertores, casacos, gorros, meias e outras roupas de frio na secretaria paroquial para ajudar famílias em vulnerabilidade durante o inverno. A campanha usa o lema \"Sua doação pode aquecer uma vida\" e faz parte da mobilização solidária da cidade.",
   "mission": null,
@@ -1673,6 +2164,36 @@
   "ultimo_sinal": "2022-05"
  },
  {
+  "name": "Passaporte Verde e Solidário (teleférico em troca de 1 kg de alimento)",
+  "description": "Moradores de Nova Friburgo sobem ao primeiro estágio do teleférico de segunda a sexta, das 10h às 17h, trocando o ingresso por 1 kg de alimento não perecível, durante todo 2026. Os alimentos vão para o Bloco da Jurema, que atende pessoas em vulnerabilidade. Precisa de comprovante de residência em nome da pessoa e documento com foto; o benefício é individual, e acompanhantes pagam ingresso inteiro.",
+  "mission": "Aproximar os moradores do passeio e do reflorestamento e, ao mesmo tempo, arrecadar comida.",
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Nova Friburgo (sede)",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Segunda a sexta, 10h às 17h, exceto feriados e férias escolares",
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.serranewsrj.com.br/2026/03/moradores-de-nova-friburgo-podem-passear-de-teleferico-doando-1-kg-de-alimento.html",
+   "https://descubranovafriburgo.com.br/moradores-de-nova-friburgo-podem-andar-de-teleferico-doando-1-kg-de-alimento/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-03"
+ },
+ {
   "name": "Pastoral da Criança - Diocese de Nova Friburgo",
   "description": "Ação social da Igreja Católica que, nas comunidades da Diocese de Nova Friburgo, acompanha gestantes e crianças de 0 a 6 anos e suas famílias por meio de voluntárias e voluntários líderes. O trabalho inclui visitas domiciliares com orientações de saúde, nutrição e higiene e encontros mensais para acompanhar o crescimento das crianças. Em 2025 a coordenação diocesana celebrou 34 anos de atuação.",
   "mission": "Promover o desenvolvimento integral de crianças de 0 a 6 anos, desde a gestação, e reduzir a mortalidade infantil.",
@@ -1697,6 +2218,176 @@
   ],
   "confianca": "media",
   "ultimo_sinal": "2025-11"
+ },
+ {
+  "name": "Polo CEDERJ de Nova Friburgo (graduação pública gratuita)",
+  "description": "Polo do consórcio Cederj, onde a pessoa faz curso superior público e gratuito, com aulas a distância e encontros presenciais no polo. Oferece cursos da UFF, UERJ e UENF, como Letras, Pedagogia, Ciências Contábeis, Biologia, Geografia, Química e Segurança Pública. Custo: sem mensalidade. A entrada é por vestibular do Cederj, com possibilidade de isenção da taxa de inscrição; a prova para 2027/1 foi em dezembro de 2026.",
+  "mission": "Levar graduação pública gratuita a quem mora longe dos grandes campi.",
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Av. José Pires Barroso, s/n (CIEP 124 Licínio Teixeira, Via Expressa)",
+  "district": "Olaria",
+  "zip_code": null,
+  "phone": "(22) 2519-2043",
+  "contact_email": "polo-novafriburgo@cecierj.edu.br",
+  "website_url": "https://cecierj.edu.br/consorcio-cederj/onde-estudar/",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.30497,
+  "lng": -42.539358,
+  "fontes": [
+   "https://cecierj.edu.br/consorcio-cederj/onde-estudar/",
+   "https://www.cecierj.edu.br/wp-content/uploads/2026/03/Edital-de-Selecao-2026.2-Final.pdf"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "Polo de Extensão da UERJ em Nova Friburgo (Conhecimento e Emancipação Social)",
+  "description": "Programa da UERJ com a prefeitura que oferece atividades gratuitas de esporte, cultura e educação para a população, como pré-vestibular social, reforço escolar, oficinas de arte, dança, teatro e empreendedorismo. Em 2023 foi retomado no campus da UERJ (antiga fábrica Filó). Custo: gratuito. Para saber das turmas atuais, o caminho é o Instagram do polo ou as secretarias de Esporte e de Cultura.",
+  "mission": "Levar à população atividades gratuitas de cultura, esporte e educação.",
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Campus da UERJ (antiga fábrica Filó)",
+  "district": "Nova Friburgo",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/polouerjnovafriburgo",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://ecoserrano.com.br/polo-de-extensao-da-uerj-em-nova-friburgo-sera-retomado/",
+   "https://ecoserrano.com.br/projeto-de-extensao-da-uerj-promove-arte-esporte-inclusao-e-cidadania/"
+  ],
+  "confianca": "baixa",
+  "ultimo_sinal": "2023-09"
+ },
+ {
+  "name": "Ponto de Cultura de Olaria - aulas gratuitas de música, hip-hop e desenho",
+  "description": "Espaço da Secretaria de Cultura em Olaria com aulas gratuitas de violão, flauta doce, cavaquinho, percussão, banda, hip-hop e desenho para crianças a partir de 7 anos (adultos no violão); em 2023 tinha 232 alunos e a corporação musical do ponto ganhou quatro primeiros lugares no Fast Bandas de Macaé em setembro de 2026. Custo: gratuito. Como conseguir: matrícula no local ou no portal da Oficina Escola de Artes, com foto 3x4, declaração escolar, certidão de nascimento, RG do responsável e comprovantes de residência.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Rua Gustavo Lira, 209",
+  "district": "Olaria",
+  "zip_code": null,
+  "phone": "(22) 2521-5304",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Segunda a sexta, 8h às 17h; banda quinta à noite e sábado de manhã (grade de 2023)",
+  "lat": -22.304098,
+  "lng": -42.536061,
+  "fontes": [
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=1401",
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=1781",
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=5456"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-09"
+ },
+ {
+  "name": "Pré-Vestibular Social CECIERJ - polo Nova Friburgo",
+  "description": "Curso preparatório do estado, gratuito, com 120 vagas no polo de Nova Friburgo na edição extensiva de 2026 (aulas de 21 de março a 5 de dezembro), com material e tutoria. Custo: gratuito; inscritos no CadÚnico têm metade das vagas de cada polo. Como conseguir: inscrição somente pela internet no site da Fundação CECIERJ (CPF, identidade e comprovante de escolaridade), seguida de sorteio público; o edital do ciclo seguinte costuma sair em dezembro.",
+  "mission": null,
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://www.cecierj.edu.br/",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.pebsp.com/?p=45466"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-03"
+ },
+ {
+  "name": "Pré-Vestibular Social da Prefeitura de Nova Friburgo (Colégio CPM)",
+  "description": "Curso pré-vestibular com bolsa da Prefeitura, em turma única de 62 vagas no Colégio CPM, com aulas desde março de 2026. Custo: bolsa integral, para quem tem renda familiar de até 3 salários mínimos, estudou o Ensino Médio em escola pública (ou com bolsa de 100% em escola particular) e mora no município. Como conseguir: inscrição no edital da Secretaria de Ciência e Tecnologia, com documentos entregues na secretaria do colégio e questionário motivacional; a classificação prioriza as menores rendas. A próxima seleção deve sair no início de 2027.",
+  "mission": null,
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Av. Conselheiro Julius Arp, 80 (Espaço Arp)",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Secretaria do CPM: segunda a sexta 7h às 22h, sábado 8h às 13h (período de inscrição)",
+  "lat": -22.296595,
+  "lng": -42.538985,
+  "fontes": [
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=5185"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-03"
+ },
+ {
+  "name": "Projetando na Serra e Vôlei da Serra (aulas de vôlei gratuitas)",
+  "description": "Projeto social de vôlei que dá aulas gratuitas para crianças, adolescentes e adultos, do iniciante ao nível de competição, no ginásio do Colégio Canadá. Recebe também pessoas com alguma limitação e tinha mais de 300 inscritos em 2024. Os contatos são pelo Instagram.",
+  "mission": "Ensinar vôlei de graça e incluir quem quer praticar o esporte.",
+  "activity_area": "Esporte",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Ginásio do Colégio Canadá",
+  "district": "Nova Friburgo (sede)",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/friburgovoleibol/",
+  "facebook_url": null,
+  "operating_hours": "Projetando na Serra: quartas e sábados (sábado 13h às 15h crianças e adolescentes, 15h às 17h adultos); Vôlei da Serra: terças e quintas",
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://ecoserrano.com.br/projeto-de-volei-tem-aulas-gratuitas-para-criancas-adolescentes-e-adultos-em-nova-friburgo/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-01"
  },
  {
   "name": "Projeto Ame +",
@@ -2113,6 +2804,97 @@
   "ultimo_sinal": "2026-07"
  },
  {
+  "name": "Senac Nova Friburgo - cursos livres gratuitos (Programa Senac de Gratuidade)",
+  "description": "O Senac abre turmas gratuitas de qualificação profissional em Nova Friburgo pelo Programa Senac de Gratuidade, em áreas como beleza, saúde e gastronomia (por exemplo cabeleireiro, maquiagem, barbeiro, cuidador de idoso, primeiros socorros, pizzas e salgados). Custo: gratuito, para quem tem renda familiar de até 2 salários mínimos por pessoa. Como conseguir: inscrição somente pelo site psg.rj.senac.br, com questionário socioeconômico e seleção automática; as turmas mais recentes começaram em novembro de 2026, e a unidade informa as novas aberturas por telefone e WhatsApp.",
+  "mission": "Qualificar pessoas de baixa renda para o mercado de trabalho com cursos gratuitos.",
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Av. Conselheiro Julius Arp, 80, Bloco 1 (Espaço Arp)",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": "(22) 2005-0050",
+  "contact_email": "novafriburgo@rj.senac.br",
+  "website_url": "https://psg.rj.senac.br/",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Aulas presenciais; edital abre por turma",
+  "lat": -22.281562,
+  "lng": -42.533433,
+  "fontes": [
+   "https://www.acianf.com.br/noticias/SenacRJdeNovaFriburgooferecemaisde300vagasemcursosgratuitos",
+   "https://www.rj.senac.br/noticias/gastronomia/gastronomia-inscricoes-abertas-para-novo-curso-de-pizzaiolo-na-unidade-nova-friburgo",
+   "https://avozdaserra.com.br/noticias/inscricoes-para-cursos-tecnicos-e-gratuitos-do-senac-vao-ate-o-dia-30"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-10"
+ },
+ {
+  "name": "Sesc Nova Friburgo - pré-vestibular gratuito Futuro em Curso",
+  "description": "Curso preparatório gratuito para o Enem e vestibulares, dentro do polo Sesc+ Educação de Nova Friburgo. Em 2024 foram 200 vagas em 4 turmas, com aulas de terça a sexta (tarde ou noite) e um sábado por mês; em 2026 saiu o edital 02/2026 e a lista de classificados (95 vagas preenchidas). Custo: gratuito, para renda familiar de até 3 salários mínimos, quem está no 2º ou 3º ano do Ensino Médio ou já terminou, com 15 anos ou mais. Como conseguir: inscrição presencial na unidade, com RG ou certidão, CPF, comprovante de residência e de escolaridade; novas turmas saem por edital no portal da educação do Sesc RJ.",
+  "mission": null,
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Av. Presidente Costa e Silva, 231",
+  "district": "Centro",
+  "zip_code": "28605-010",
+  "phone": "(22) 2533-2762",
+  "contact_email": "falecomagente@sescrio.org.br",
+  "website_url": "https://portaldaeducacao.sescrio.org.br/",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Segunda a sexta, 8h às 21h",
+  "lat": -22.266137,
+  "lng": -42.532407,
+  "fontes": [
+   "https://www.sescrio.org.br/noticias/educacao/futuro-em-curso-sesc-nova-friburgo-oferece-200-vagas-gratuitas-para-pre-vestibular-no-municipio/",
+   "https://portaldaeducacao.sescrio.org.br/divulgada-a-lista-de-classificados-para-o-futuro-em-curso-pre-vestibular-do-sesc-nova-friburgo-em-2026/",
+   "https://www.correiodamanha.com.br/correio-serrano/2024/05/134450-sesc-nova-friburgo-inaugura-polo-educacional-com-projetos-gratuitos.html",
+   "https://www.ingresso.com/espetaculos/locais/sesc-nova-friburgo",
+   "https://diariodorio.com/ate-dia-7-sesc-rj-recebe-inscricoes-para-540-vagas-de-cursos-de-ingles-e-espanhol/index.html",
+   "https://www.correiodamanha.com.br/correio-serrano/2024/05/amp/134450-sesc-nova-friburgo-inaugura-polo-educacional-com-projetos-gratuitos.html"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-02"
+ },
+ {
+  "name": "Sesc Verão - atividades gratuitas de esporte, lazer e cultura",
+  "description": "Programação de verão do Sesc RJ, gratuita, com aulas coletivas, torneios, recreação infantil, bem-estar, shows e oficinas em praças, parques e unidades. Nova Friburgo participa das edições de 2026 e da de 2027, que vai de 15 a 31 de janeiro de 2027. Custo: gratuito. Como participar: não há inscrição descrita; a agenda completa de cada local sai no site do Sesc RJ.",
+  "mission": null,
+  "activity_area": "Esporte",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://www.sescrio.org.br/",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://diariodorio.com/agenda/2026/12/16/sesc-verao-2027-tera-shows-esportes-e-recreacao-gratuita-em-25-municipios-do-rj.html",
+   "https://diariodorio.com/de-16-1-a-8-2-mais-de-50-locais-do-rj-recebem-atividades-do-sesc-verao-2026/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
   "name": "Sociedade Musical Beneficente Campesina Friburguense",
   "description": "Banda centenária de Nova Friburgo que mantém uma escola de música com formação gratuita em instrumentos de palheta, metais e percussão. Tem projetos sociais, como o Jovem Campesinista, que dá aulas de música a jovens de famílias sem condição de pagar uma escola. Reconhecida como Ponto de Cultura pelo Ministério da Cultura em dezembro de 2024.",
   "mission": "Formar musicantes e incluir jovens pela música, preservando a tradição das bandas da cidade.",
@@ -2262,5 +3044,62 @@
   ],
   "confianca": "media",
   "ultimo_sinal": "2024-04"
+ },
+ {
+  "name": "Treinamento funcional gratuito em Lumiar (Secretaria de Esportes)",
+  "description": "Aulas semanais de treinamento funcional, de graça, dadas por professores da Secretaria de Esportes e Lazer na quadra coberta de Lumiar. Quem está em boas condições de saúde pode participar, sem levar equipamento; só se pede que cada um leve sua garrafa de água.",
+  "mission": "Levar atividade física orientada e gratuita para os moradores do distrito.",
+  "activity_area": "Esporte",
+  "target_audiences": [
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Lumiar",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Segundas e quartas, 9h30 às 11h",
+  "lat": -22.346896,
+  "lng": -42.32362,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=582"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-11"
+ },
+ {
+  "name": "Usina Viva e Parque de Ideias - programação cultural e oficinas gratuitas (Usina Cultural Energisa)",
+  "description": "A Usina Cultural Energisa, em Nova Friburgo, tem o Usina Viva, programação gratuita anual (em 2026, de 12 de julho a 12 de dezembro, com tema de inteligência artificial e ações voltadas a estudantes) e o Parque de Ideias, que em outubro de 2026 teve três oficinas gratuitas de teatro e escrita dramatúrgica, além de espetáculos com ingresso gratuito. Custo: gratuito. Como participar: oficinas exigem inscrição prévia pelos formulários divulgados no Instagram do projeto; ingressos de shows são distribuídos na bilheteria, um por CPF.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://noticias-do-brasil.news/economia/agronegocio/usina-viva-2026-futuro-e-ia-em-nova-friburgo.html",
+   "https://diariodorio.com/agenda/2026/10/02/parque-de-ideias-chega-a-friburgo-com-show-de-lenine-e-peca-com-du-moscovis.html"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
  }
 ]
