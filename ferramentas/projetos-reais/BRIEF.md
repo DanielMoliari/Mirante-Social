@@ -24,3 +24,11 @@ Quantos projetos gravou, quantos descartou e por quê, e as fontes que renderam 
 ## Segunda rodada
 Já temos os projetos listados em JA-TEMOS.txt (mesma pasta): não grave nenhum deles de novo. Também já foram descartados por sinal velho ou fora do recorte: Sesc, Mãos de Luz, Pequeno Príncipe, EDUCANF, GAIA, OMEP, Instituto Amigos do Esporte, Escolinha Léo Moura, Capoeira Inclusiva, Bioacqua, Florestar, Creche São José (Paulino), Instituto Rio Bonito de Lumiar.
 Não use nenhum script em pasta compartilhada: grave direto no SEU arquivo (por exemplo com `cat >> arquivo <<'FIM'`).
+
+## Terceira rodada: critério ampliado (decisão do Daniel, 18/12/2026)
+O Mirante não é só para ONGs grandes. Entra **qualquer serviço que ajude a população de graça ou por preço simbólico** (bem abaixo do mercado, na faixa de até uns R$ 30, como "consulta por R$ 10"), **seja quem for que ofereça**: faculdade, empresa, Sistema S, igreja, clube, coletivo, pessoa jurídica qualquer, ou programa específico da prefeitura.
+- Exemplos: clínica-escola de faculdade com fisioterapia, psicologia, odontologia, nutrição ou fonoaudiologia gratuita (Estácio, UFF, UCAM, UERJ); núcleo de prática jurídica gratuito; cursos gratuitos (Senac, Senai, Sesc, Sesi, Sebrae, FAETEC, CEDERJ, ONGs, igrejas); pré-vestibular gratuito; escolinha esportiva gratuita; oficinas culturais gratuitas; mutirão de saúde que se repete; ótica ou dentista social; feira de troca; biblioteca comunitária.
+- Programa municipal entra se for um programa com nome e atividade própria (ex.: pré-vestibular social, escolinhas esportivas, oficinas do Ponto de Cultura). Continua fora a repartição comum (posto de saúde, CRAS, CREAS, CAPS, escola, Defensoria, conselho tutelar).
+- Evento único que já passou não entra. Precisa estar acontecendo (ou se repetir, com edição de 2025 para cá).
+- Na descrição, diga claramente **o custo** ("gratuito", "R$ 10 por sessão") e **como a pessoa consegue** (inscrição, horário, documento, triagem), se a fonte disser.
+- Na "obs" ponha "rodada3".

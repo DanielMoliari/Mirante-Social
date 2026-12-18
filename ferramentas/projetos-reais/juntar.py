@@ -55,7 +55,7 @@ MESMO = {
     'projeto de olho no futuro (rotary club de nova friburgo)': 'rotary club nova friburgo - projeto de olho no futuro',
     'projeto gelateca (rotary club de nova friburgo suspiro)': 'rotary club nova friburgo suspiro',
 }
-EXCLUIR = {'sesc', 'maara', 'anonimos', 'tatuagem'}  # Sistema S; negócio de ecoturismo; AA não se divulga como projeto; serviço de pessoa física
+EXCLUIR = {'maara', 'anonimos', 'tatuagem'}  # Sistema S; negócio de ecoturismo; AA não se divulga como projeto; serviço de pessoa física
 
 
 def chave_base(s):
@@ -202,20 +202,35 @@ def main():
         conta[p.get('_pos') or 'sem'] += 1
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0))
 
+    def primeiro_tel(t):
+        m = re.search(r'\(?\d{2}\)?\s*\d{4,5}-?\d{4}', t or '')
+        return m.group(0) if m else None
+
+    def primeiro_cep(c):
+        m = re.search(r'\d{5}-?\d{3}', c or '')
+        return m.group(0) if m else None
+
+    def corta(t, n):
+        t = (t or '').strip() or None
+        if t and len(t) > n:
+            t = t.split(';')[0].strip()
+            t = t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0] + '…'
+        return t
+
     def limpo(p):
         pub = [x for x in PUBLICOS if x in (p.get('publicos') or [])]
         return {
             'name': p['nome'].strip(),
             'description': p['descricao'].strip(),
-            'mission': p.get('missao'),
+            'mission': corta(p.get('missao'), 300),
             'activity_area': p['area'],
             'target_audiences': pub,
             'needs': p.get('necessidades'),
-            'address': p.get('endereco'),
-            'district': p.get('bairro') or p.get('distrito'),
-            'zip_code': p.get('cep'),
-            'phone': p.get('telefone'),
-            'contact_email': p.get('email'),
+            'address': corta(p.get('endereco'), 255),
+            'district': corta(p.get('bairro') or p.get('distrito'), 255),
+            'zip_code': primeiro_cep(p.get('cep')),
+            'phone': primeiro_tel(p.get('telefone')),
+            'contact_email': (re.findall(r'[\w.+-]+@[\w-]+\.[\w.]+', p.get('email') or '') or [None])[0],
             'website_url': p.get('site'),
             'instagram_url': p.get('instagram'),
             'facebook_url': p.get('facebook'),
