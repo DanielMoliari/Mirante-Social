@@ -1,0 +1,1670 @@
+[
+ {
+  "name": "ADINF - Associação dos Diabéticos de Nova Friburgo",
+  "description": "Associação que reúne e apoia pessoas com diabetes em Nova Friburgo e atende famílias em vulnerabilidade cadastradas. Em 2024 foi parceira de projeto de extensão da UFF sobre cuidados integrados com pacientes diabéticos no SUS.",
+  "mission": null,
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Rua Maximilian Falck, 380",
+  "district": "Ypu",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.296148,
+  "lng": -42.527331,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=590",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=4145",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3040",
+   "https://bula.com.br/estabelecimento/adinf-0622052",
+   "https://novafriburgoemfoco.com.br/friburgo-rotary-suspiro-promove-festa-junina-solidaria-da-adinf/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-11"
+ },
+ {
+  "name": "AFAPE - Associação Friburguense de Amigos e Pais do Educando",
+  "description": "Entidade filantrópica pioneira na cidade no atendimento a pessoas com deficiência ou necessidades educacionais específicas. Atende cerca de 420 pessoas diretamente (crianças, jovens e adultos) com educação especial, saúde, cultura, lazer e assistência social, e recebe gente de municípios vizinhos.",
+  "mission": "Atender pessoas com deficiência ou necessidades educacionais específicas, com educação, saúde, cultura, lazer e assistência social.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": "Doações de empresas e pessoas; arrecada com almoços, rifas e bazares.",
+  "address": "Avenida José Pires Barroso, 1001 (Via Expressa)",
+  "district": "Olaria",
+  "zip_code": "28620-075",
+  "phone": "(22) 2522-8608",
+  "contact_email": "afaperj@ig.com.br",
+  "website_url": "https://afape.com.br",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Segunda a sexta, 7h30 às 17h",
+  "lat": -22.308349,
+  "lng": -42.542481,
+  "fontes": [
+   "https://afape.com.br/index.php/institucional/estatuto",
+   "https://www.correiodamanha.com.br/correio-serrano/2024/08/147974-afape-nova-friburgo-realiza-arraia-agostino-em-celebracao-aos-66-anos.html",
+   "https://www.escol.as/306570-escola-especial-da-afape",
+   "http://avozdaserra.com.br/noticias/sete-toneladas-de-alimentos-entregues-17-instituicoes-friburguenses",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5333",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5287",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3840"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2024-08"
+ },
+ {
+  "name": "AFRIDEV - Associação Friburguense de Integração do Deficiente Visual",
+  "description": "Associação sem fins lucrativos, fundada em 1990, que atende pessoas com deficiência visual e trabalha pela inclusão delas na sociedade. Promove o Dia do Bengalaço, caminhada anual que chama atenção para a acessibilidade dos espaços públicos, e participa de ações inclusivas na cidade.",
+  "mission": "Promover a inclusão social das pessoas com deficiência visual.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Rua Augusto Spinelli, 114, sala 107",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": "afridevnf@gmail.com",
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.280321,
+  "lng": -42.533601,
+  "fontes": [
+   "https://novafriburgoemfoco.com.br/friburgo-tem-dia-do-bengalaco-neste-sabado-a-partir-de-14h/",
+   "https://novafriburgoemfoco.com.br/arena-de-drones-inclusiva-aproxima-tecnologia-e-acessibilidade-em-friburgo/",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5519",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5349",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=301"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-09"
+ },
+ {
+  "name": "Aldeia da Criança Alegre (Kinderdorf Rio) - núcleos de Nova Friburgo",
+  "description": "ONG fundada em 1968 que trabalha com crianças, adolescentes e famílias em situação de pobreza. Em Nova Friburgo mantém atividades no contraturno escolar nos núcleos de Centenário e Conselheiro Paulino (apoio pedagógico, capoeira, música, dança, informática, oficina das emoções), oficina de corte e costura para jovens e apoio a creches comunitárias.",
+  "mission": "Garantir os direitos de crianças e adolescentes e apoiar a emancipação de famílias em vulnerabilidade social.",
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Rua Rosa Schuenk Toledo, s/nº (núcleo Centenário); Rua Antenor Fernandes de Souza, s/nº (núcleo Conselheiro Paulino)",
+  "district": "Centenário",
+  "zip_code": "28625-270",
+  "phone": "(22) 2543-3571 (Centenário); (22) 2580-7696 (Conselheiro Paulino)",
+  "contact_email": "aldeia@aldeiario.org.br",
+  "website_url": "https://www.aldeiario.org.br",
+  "instagram_url": "https://www.instagram.com/aldeiadacrianca",
+  "facebook_url": "https://www.facebook.com/AldeiaCriancaAlegre",
+  "operating_hours": null,
+  "lat": -22.323952,
+  "lng": -42.66995,
+  "fontes": [
+   "https://www.aldeiario.org.br",
+   "https://avozdaserra.com.br/noticias/aldeia-da-crianca-55-anos-de-atividades-em-nova-friburgo",
+   "https://mapaosc.ipea.gov.br/detalhar/559337",
+   "https://www.instagram.com/aldeiadacrianca/",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=1094",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3104"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-05"
+ },
+ {
+  "name": "Alumiar - Associação Agroecológica e de Agricultura Familiar de Lumiar e Arredores",
+  "description": "Associação criada em 2016 que estimula a agroecologia entre agricultores familiares e artesãos de Lumiar e São Pedro da Serra. Mantém uma feira agroecológica aos domingos, onde vendem alimentos produzidos sem agrotóxicos e artesanato local, e já organizou exposições agroecológicas na praça de Lumiar.",
+  "mission": "Fortalecer a agroecologia e a agricultura familiar em Lumiar, São Pedro da Serra e arredores.",
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Lumiar",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/feiraagroecologicaalumiar/",
+  "facebook_url": "https://www.facebook.com/people/Feira-Agroecol%C3%B3gica-Alumiar/100064135355278/",
+  "operating_hours": "Feira aos domingos (horário atual não confirmado)",
+  "lat": -22.349313,
+  "lng": -42.32349,
+  "fontes": [
+   "https://www.instagram.com/feiraagroecologicaalumiar/",
+   "https://novafriburgoemfoco.com.br/friburgo-lumiar-tera-1a-exposicao-agroecologica-domingo-12-12/",
+   "https://www.facebook.com/people/Feira-Agroecol%C3%B3gica-Alumiar/100064135355278/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-04"
+ },
+ {
+  "name": "AMA-Lumiar - Associação de Moradores e Amigos de Lumiar",
+  "description": "Associação de moradores de Lumiar que organiza a festa de aniversário do distrito, cuida do lago da vila e leva demandas da comunidade à prefeitura. Em 2025 reuniu moradores na Ação Rural para encontros sobre prevenção de riscos e primeiros socorros em parceria com a Defesa Civil.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Rua Guilherme Henrique Spitz, 220 (sede da Ação Rural, onde se reúne)",
+  "district": "Lumiar",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.347899,
+  "lng": -42.325673,
+  "fontes": [
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=194",
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=4421",
+   "https://www.portalmultiplix.com/noticias/cultura/distrito-de-lumiar-em-nova-friburgo-celebra-129-anos-com-programacao-variada"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-09"
+ },
+ {
+  "name": "AMASPS - Associação de Moradores e Amigos de São Pedro da Serra",
+  "description": "Associação de moradores de São Pedro da Serra, uma das mais antigas da região, que reúne moradores, proprietários e veranistas do 7º distrito para defender melhorias em saúde, educação, transporte, saneamento e turismo. Mantém canais comunitários de informação e realiza eleição aberta à comunidade (a última, em dezembro de 2024, teve mais de 200 votos).",
+  "mission": "Melhorar a qualidade de vida local em saúde, educação, transporte, saneamento, agricultura e turismo.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Rua Rodrigues Alves",
+  "district": "São Pedro da Serra",
+  "zip_code": "28616-155",
+  "phone": null,
+  "contact_email": "amasps@gmail.com",
+  "website_url": "https://euamosaopedrodaserra.com.br/",
+  "instagram_url": "https://www.instagram.com/amasps.amigos/",
+  "facebook_url": "https://www.facebook.com/amasps",
+  "operating_hours": null,
+  "lat": -22.291111,
+  "lng": -42.383494,
+  "fontes": [
+   "https://euamosaopedrodaserra.com.br/eleicao-amasps-2024/",
+   "https://mapaosc.ipea.gov.br/detalhar/573184",
+   "https://www.instagram.com/amasps.amigos/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-12"
+ },
+ {
+  "name": "Ambulatório Bento XVI",
+  "description": "Ambulatório gratuito mantido por voluntários ligados à Diocese de Nova Friburgo, que atende moradores de baixa renda desde 2012. Oferece consultas médicas de várias especialidades, psicologia, nutrição, fonoaudiologia, fisioterapia, odontologia, orientação a dependentes químicos e farmácia com medicamentos gratuitos. Cerca de 4,2 mil pessoas cadastradas dependem dele.",
+  "mission": "Oferecer atendimento de saúde gratuito a pessoas de baixa renda.",
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Voluntários (cerca de 90 hoje, entre profissionais de saúde e apoio) e apoio para manter o serviço.",
+  "address": "Rua Augusto Spinelli (prédio anexo ao Colégio Nossa Senhora das Dores)",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.280019,
+  "lng": -42.532655,
+  "fontes": [
+   "https://ecoserrano.com.br/ambulatorio-bento-xvi-em-nova-friburgo-enfrenta-ameaca-de-encerrar-14-anos-de-assistencia/",
+   "https://ecoserrano.com.br/apos-mobilizacao-na-cidade-bispo-assegura-funcionamento-do-ambulatorio-bento-xvi/"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "AMMA - Associação das Mulheres Mastectomizadas de Nova Friburgo",
+  "description": "Associação de apoio a mulheres que passaram por mastectomia em Nova Friburgo. Distribui informação e acolhe em campanhas como o Outubro Rosa e o Dia da Mulher, e em 2026 recebeu oferta gratuita de micropigmentação de aréolas para suas assistidas.",
+  "mission": null,
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.correiodamanha.com.br/rio-de-janeiro/2026/10/330406-projeto-florescer-devolve-autoestima-a-mulheres-apos-mastectomia.html",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=914",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3040"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-10"
+ },
+ {
+  "name": "APAC - Associação dos Pais e Amigos da Criança de Nova Friburgo",
+  "description": "Associação que atende crianças, adolescentes e famílias com psicologia, fonoaudiologia, psicopedagogia e outros serviços, parte gratuita por convênios com o poder público e parte a preços populares no Centro de Apoio Social. Também tem convivência e fortalecimento de vínculos e grupos de apoio às famílias.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes"
+  ],
+  "needs": "Aceita doações, voluntários e parcerias.",
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": "(22) 2522-5342",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/apacnovafriburgo",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://ecoserrano.com.br/projeto-oferece-atendimento-gratuito-a-criancas-adolescentes-e-suas-familias-em-nova-friburgo/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-08"
+ },
+ {
+  "name": "APAE de Nova Friburgo",
+  "description": "Associação de pais e amigos de pessoas com deficiência intelectual e múltipla. Mantém o Centro Educacional Rafael Mello Pacheco e o Centro Dia Especializado, com atendimento multidisciplinar, atividades culturais e esportivas (Olimpíadas, Festival Nossa Arte) e apoio a famílias, incluindo pessoas com autismo.",
+  "mission": "Promover a atenção integral à pessoa com deficiência intelectual e múltipla e a defesa de seus direitos.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Rua Ventura Spargolli, 292",
+  "district": "Conselheiro Paulino",
+  "zip_code": "28635-100",
+  "phone": "(22) 2522-8670",
+  "contact_email": "apaenf1@gmail.com",
+  "website_url": "https://apaenovafriburgo.org.br",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.228266,
+  "lng": -42.519896,
+  "fontes": [
+   "https://apaenovafriburgo.org.br/natal-2025-uma-festa-para-emocionar/",
+   "https://apaenovafriburgo.org.br/espirito-olimpico-toma-conta-da-apae-nova-friburgo/",
+   "https://www.melhorescola.com.br/escola/centro-educacional-rafael-mello-pacheco",
+   "https://www.doctoralia.com.br/clinicas/apae-nova-friburgo",
+   "https://novafriburgoemfoco.com.br/friburgo-apae-realiza-tradicional-yakisoba-solidario-neste-domingo/",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5122",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5287",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=422"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-06"
+ },
+ {
+  "name": "ASSAMAM - Associação dos Amigos e Moradores do Amparo",
+  "description": "Associação de moradores do distrito de Amparo que organiza o Festival Cultural de Amparo, com música, dança e apresentações gratuitas na Rua dos Guarda-Chuvas Coloridos, e cuida de ações comunitárias na praça. Sua sede recebe cursos para a comunidade, como o treinamento de voluntários do núcleo comunitário de Defesa Civil em agosto de 2025.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Amparo",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.256819,
+  "lng": -42.476168,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=2319",
+   "https://www.pmnf.rj.gov.br/noticia/impressao?id=196"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-08"
+ },
+ {
+  "name": "Associação Cultural Viva Lumiar",
+  "description": "Associação cultural de Lumiar, fundada em 2008, que apoia projetos de arte e cultura para a comunidade. Apoiou a oficina gratuita de percussão Entrando no Samba, para crianças de 8 a 12 anos, e a mostra de música e arte Pintando Sons, em São Pedro da Serra.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Rua Alodia Sophia Alves de Azeredo",
+  "district": "Lumiar",
+  "zip_code": "28616-000",
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.348437,
+  "lng": -42.322919,
+  "fontes": [
+   "https://mapaosc.ipea.gov.br/detalhar/587651",
+   "https://descubranovafriburgo.com.br/projeto-entrando-no-samba-chega-a-lumiar-em-nova-friburgo/",
+   "https://euamosaopedrodaserra.com.br/etn/pintando-sons-1a-mostra-de-musica-e-arte-de-sao-pedro-da-serra-copy-copy/",
+   "https://culturaviva.cultura.gov.br/agente/13263077/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-05"
+ },
+ {
+  "name": "Associação de Capoeira Nativos da Serra",
+  "description": "Grupo de capoeira de Nova Friburgo, com mais de 20 anos, liderado pelo Mestre Caroço. Dá aulas na Sociedade Esportiva Friburguense e leva a capoeira a escolas, projetos e campanhas sociais, com núcleos coordenados por alunos, inclusive para crianças pequenas aos sábados. Faz batizados anuais com centenas de participantes.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Centro",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/capoeiranativosdaserra/",
+  "facebook_url": "https://www.facebook.com/capoeiranativosdaserra/",
+  "operating_hours": "Treinos às terças e quintas, 19h30 às 21h30 (segundo matéria mais antiga; confirmar)",
+  "lat": -22.280218,
+  "lng": -42.531954,
+  "fontes": [
+   "https://avozdaserra.com.br/noticias/associacao-de-capoeira-nativos-da-serra-celebra-21-anos-com-batizado",
+   "https://www.facebook.com/capoeiranativosdaserra/",
+   "http://avozdaserra.com.br/noticias/cultura-viva-iniciativas-que-nascem-nas-comunidades-conquistam-reconhecimento"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "Associação de Moradores de Macaé de Cima",
+  "description": "Associação de moradores de Macaé de Cima, na área de proteção ambiental do mesmo nome, que organiza mutirões de moradores para conservar a estrada de acesso, reúne doações de sócios e não sócios para contratar pedra e máquinas e cobra manutenção preventiva do poder público. Divulga prestação de contas e notícias da comunidade em site próprio.",
+  "mission": "Proteger as águas, a floresta e as pessoas da região de Macaé de Cima.",
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Recebe contribuições de sócios e não sócios para a manutenção da estrada.",
+  "address": null,
+  "district": "Macaé de Cima",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://amcnf.org.br/",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.403663,
+  "lng": -42.51343,
+  "fontes": [
+   "http://avozdaserra.com.br/noticias/macae-de-cima-moradores-promovem-mais-um-mutirao-para-melhoria-de-estrada",
+   "https://amcnf.org.br/",
+   "https://amcnf.org.br/noticias/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-05"
+ },
+ {
+  "name": "Associação Pestalozzi de Nova Friburgo",
+  "description": "Associação que atende pessoas com deficiência intelectual em Nova Friburgo, dentro da rede de apoio ao lado da APAE e da AFAPE. Tem equipe de assistência social e participa dos desfiles e ações de inclusão promovidos pela Prefeitura.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": "Kits de limpeza e higiene; aceita doações em dinheiro.",
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": "(22) 2528-4318",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5333",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5287",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3840",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=1094",
+   "https://novafriburgoemfoco.com.br/arena-de-drones-inclusiva-aproxima-tecnologia-e-acessibilidade-em-friburgo/",
+   "https://www.portalmultiplix.com/noticias/cotidiano/quer-ajudar-confira-o-que-organizacoes-de-nova-friburgo-estao-precisando-e-como-doar"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-05"
+ },
+ {
+  "name": "Cáritas Diocesana de Nova Friburgo",
+  "description": "Entidade da Igreja Católica que completou 65 anos de ações sociais em 2025. Mantém a Cozinha Solidária Irmã Dulce, o projeto Amigos da Fralda, bazar solidário com lojinha de artesanato, acolhida a migrantes e refugiados e apoio a cooperativas de catadores de material reciclável, atendendo famílias em maior necessidade.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "A notícia diz que informações sobre como colaborar são dadas pelo telefone da entidade.",
+  "address": "Rua Pergentino José Saippa, 4",
+  "district": "Duas Pedras",
+  "zip_code": null,
+  "phone": "(22) 2521-1203",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Segunda a sexta, 9h às 12h e 13h às 16h",
+  "lat": -22.261058,
+  "lng": -42.529965,
+  "fontes": [
+   "https://avozdaserra.com.br/noticias/caritas-diocesana-completa-65-anos-de-acoes-sociais-em-friburgo",
+   "https://www.portalmultiplix.com/noticias/cotidiano/campanhas-em-friburgo-e-teresopolis-arrecadam-agasalhos-cobertores-toucas-e-mais-itens-para-doacoes"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2025-07"
+ },
+ {
+  "name": "Casa da Criança e do Adolescente - Núcleo Nova Friburgo (CCA/NF)",
+  "description": "Associação sem fins lucrativos sediada no Centro que atua na defesa dos direitos de crianças e adolescentes e em assistência social, em parceria com a rede municipal. Em 2025 conduziu ciclo de cinco encontros de formação para agentes comunitários de saúde sobre prevenção da violência doméstica e familiar contra crianças e adolescentes.",
+  "mission": "Defender os direitos de crianças e adolescentes e prevenir a violência contra eles.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes"
+  ],
+  "needs": null,
+  "address": "Rua Casimiro de Abreu, 07",
+  "district": "Centro",
+  "zip_code": "28610-300",
+  "phone": "(22) 2533-1853",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.280004,
+  "lng": -42.532155,
+  "fontes": [
+   "https://www.pmnf.rj.gov.br/noticia/view/406",
+   "https://mapaosc.ipea.gov.br/detalhar/1230456",
+   "https://www.solutudo.com.br/casa-da-crianca-e-do-adolescente-784787",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=406",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3104",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=1094"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-05"
+ },
+ {
+  "name": "Casa dos Pobres de São Vicente de Paulo",
+  "description": "Instituição filantrópica vicentina de acolhimento, aberta em 1933, que abriga pessoas carentes, em especial idosos e pessoas com deficiência. Mantém a casa com doações de alimentos e produtos de limpeza e com eventos como o tradicional Arraiá de São Vicente.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Alimentos não perecíveis (café, açúcar, leite), produtos de limpeza e higiene; renda dos eventos beneficentes.",
+  "address": "Rua General Osório, 377",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": "(22) 2522-1338",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.270196,
+  "lng": -42.533782,
+  "fontes": [
+   "https://novafriburgoemfoco.com.br/friburgo-casa-dos-pobres-realiza-arraia-de-sao-vicente-domingo/",
+   "https://novafriburgoemfoco.com.br/artigo/como-surgiu-ha-90-anos-a-casa-dos-pobres-de-sao-vicente-de-paulo-2/",
+   "https://www.portalmultiplix.com/noticias/cotidiano/quer-ajudar-confira-o-que-organizacoes-de-nova-friburgo-estao-precisando-e-como-doar",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5470",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5472",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=611",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3489",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3104"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-08"
+ },
+ {
+  "name": "Casa dos Saberes (Associação dos Criadores e Promotores de Saberes e Práticas Sustentáveis)",
+  "description": "Associação sem fins lucrativos de São Pedro da Serra que funciona como espaço de educação ambiental e cultura: biblioteca com cerca de 3 mil volumes, biblioteca de rua, escola de bambu (Bambuzeria Escola), aulas de idiomas, capoeira, dança-teatro, clínica de Reiki gratuita e atendimento a pequenos empreendedores. Recebe moradores, escolas, agricultores e visitantes, e organiza oficinas, feiras e rodas de conversa.",
+  "mission": "Promover conhecimentos e práticas sustentáveis, como agroecologia, permacultura e bioconstrução, junto à comunidade.",
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Rua Rodrigues Alves, 455",
+  "district": "São Pedro da Serra",
+  "zip_code": "28616-155",
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://altosdaserramar.com.br/produtos/",
+  "instagram_url": "https://www.instagram.com/casa_dos_saberes/",
+  "facebook_url": "https://www.facebook.com/casadossaberes",
+  "operating_hours": null,
+  "lat": -22.315358,
+  "lng": -42.331314,
+  "fontes": [
+   "https://cadastro.museus.gov.br/pontos-de-memoria/associacao-dos-criadores-e-promotores-de-saberes-e-praticas-sustentaveis-casas-dos-saberes/",
+   "https://euamosaopedrodaserra.com.br/etn/world-criativity-day-casa-dos-saberes/",
+   "http://avozdaserra.com.br/noticias/cultura-viva-iniciativas-que-nascem-nas-comunidades-conquistam-reconhecimento",
+   "https://cnpj.biz/21287708000145"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "Casa Madre Roselli (Instituição das Obras Sociais Madre Roselli)",
+  "description": "Instituição socioassistencial de Nova Friburgo que recebe crianças; em 2022 cerca de 40 crianças da casa participaram de uma ação ambiental na cidade. Está entre as entidades cadastradas no Mesa Brasil Sesc que receberam alimentos em agosto de 2026.",
+  "mission": "Garantir proteção social a meninas de 6 a 12 anos.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças"
+  ],
+  "needs": "Cestas básicas, roupas de frio, kits de higiene e limpeza.",
+  "address": "Rua General Osório, 226",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": "(22) 2528-7345",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.270196,
+  "lng": -42.533782,
+  "fontes": [
+   "http://avozdaserra.com.br/noticias/sete-toneladas-de-alimentos-entregues-17-instituicoes-friburguenses",
+   "https://www.pmnf.rj.gov.br/noticia/view/2432",
+   "https://novafriburgoemfoco.com.br/artigo/como-surgiu-a-casa-madre-roselli/",
+   "https://ecoserrano.com.br/mostra-cultural-casa-madre-roselli-inicia-nesta-quinta-feira-com-lancamento-de-livro/",
+   "https://descubranovafriburgo.com.br/descubra-a-nova-friburgo-do-bem/"
+  ],
+  "confianca": "baixa",
+  "ultimo_sinal": "2026-08"
+ },
+ {
+  "name": "Centro Cultural Afro-Brasileiro Ysun-Okê",
+  "description": "Coletivo e centro cultural afro-brasileiro de Nova Friburgo. Faz com a Secretaria de Cultura o Prêmio Consciência Negra e o Prêmio Mulheres Pérolas Negras, e ajudou a construir a sala Luzes de África no Museu Nova Friburgo.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5392",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5102",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=580",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=228"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-07"
+ },
+ {
+  "name": "Cineclube Lumiar",
+  "description": "Cineclube comunitário de Lumiar, ativo desde 2008, que promove sessões gratuitas de cinema com foco em filmes brasileiros e socioambientais, além de debates, oficinas, mostras e exibições itinerantes em Lumiar e São Pedro da Serra. As sessões acontecem no salão da Sociedade Musical Euterpe Lumiarense. Em 2024 realizou o ciclo Mitologia dos Orixás, com entrada gratuita.",
+  "mission": "Socializar e difundir educação, cultura e arte audiovisual nos distritos de Lumiar e São Pedro da Serra.",
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Praça Levy Ayres Brust (salão da Euterpe Lumiarense)",
+  "district": "Centro de Lumiar",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "http://cineclubelumiar.blogspot.com/",
+  "instagram_url": "https://www.instagram.com/cineclubelumiar/",
+  "facebook_url": "https://www.facebook.com/pages/Cineclube-Lumiar/109934935703193",
+  "operating_hours": null,
+  "lat": -22.346528,
+  "lng": -42.323924,
+  "fontes": [
+   "https://descubranovafriburgo.com.br/cineclube-lumiar-recebe-neste-sabado-programacao-especial-do-projeto-mitologia-dos-orixas/",
+   "http://cineclubelumiar.blogspot.com/",
+   "http://avozdaserra.com.br/noticias/cultura-viva-iniciativas-que-nascem-nas-comunidades-conquistam-reconhecimento",
+   "https://cineclubelumiar.com/",
+   "https://www.econodata.com.br/consulta-empresa/13903740000180-associacao-cultural-cineclube-lumiar"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "Coletivo Lélia Gonzalez (Nova Friburgo)",
+  "description": "Coletivo negro de Nova Friburgo que participou, junto com outros coletivos, da concepção da sala Luzes de África do Museu Nova Friburgo, aberta em 2025, voltada a valorizar a história e o protagonismo negro na cidade.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=228"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-07"
+ },
+ {
+  "name": "Coletivo LGBTI Frivertentes",
+  "description": "Coletivo de Nova Friburgo ligado à cidadania LGBTQIA+. Em dezembro de 2025 foi parceiro do Centro de Cidadania LGBTI Serrana I na 16ª Parada do Orgulho, tratada como ação sociocultural sobre inclusão, cidadania e direitos.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5123"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-12"
+ },
+ {
+  "name": "Companhia Arteira",
+  "description": "Companhia de teatro de Nova Friburgo, certificada pelo Ministério da Cultura como Ponto de Cultura, que encena espetáculos e desenvolve projetos como cortejos brincantes, festival de histórias e oficinas. Tem uma sede artística própria chamada CASA.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Nova Friburgo (sede)",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://ciaarteiranf.blogspot.com/",
+  "instagram_url": "https://instagram.com/arteiracompanhia",
+  "facebook_url": "https://facebook.com/companhiaarteira",
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://ciaarteiranf.blogspot.com/2015/05/cia-arteira-gabriela-ribas.html",
+   "https://diario.novafriburgo.rj.gov.br/uploads/diario_oficial/22988/FxF8ruDX2WAHz1UKBOLRgVo00RR0d5AS.pdf"
+  ],
+  "confianca": "baixa",
+  "ultimo_sinal": "2024-12"
+ },
+ {
+  "name": "Confraria dos Miados e Latidos (núcleo Nova Friburgo)",
+  "description": "ONG de proteção de gatos que atua em Nova Friburgo desde 2011. Resgata gatos abandonados nas ruas, cuida da saúde deles, faz castração (inclusive mutirões e o método de capturar, castrar e devolver) e procura lares para adoção. Também recebe padrinhos e voluntários.",
+  "mission": "Transformar vidas felinas com resgate, castração e adoção responsável.",
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Adotantes, padrinhos para os gatos, voluntários e doações.",
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": "(22) 99776-2552",
+  "contact_email": null,
+  "website_url": "https://www.cmiadoselatidosfriburgo.org.br",
+  "instagram_url": "https://www.instagram.com/cmiadoselatidosfriburgo/",
+  "facebook_url": "https://www.facebook.com/cmiadoselatidosfriburgo/",
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/cmiadoselatidosfriburgo/",
+   "https://linktr.ee/cmiadoselatidosfriburgo",
+   "https://ecoserrano.com.br/confraria-dos-miados-e-latidos-ha-11-anos-atuando-na-protecao-animal/"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "Cooperativa Recicla Friburgo",
+  "description": "Cooperativa de catadores de materiais recicláveis de Nova Friburgo, com cerca de 8 a 10 catadores. Coletam e separam material reciclável com poucos recursos e sem sede própria. Recebeu visita técnica do governo federal em 2025 para diagnóstico e apoio.",
+  "mission": null,
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Adultos"
+  ],
+  "needs": "Sede própria, equipamentos e apoio institucional (segundo a matéria).",
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://avozdaserra.com.br/noticias/catadores-de-reciclaveis-de-nova-friburgo-recebem-visita-tecnica-do-governo-federal",
+   "https://avozdaserra.com.br/noticias/reciclagem-onde-descartar-e-quem-ja-esta-fazendo-diferente-em-friburgo"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-04"
+ },
+ {
+  "name": "Fórum Popular de Cultura de Lumiar e Biorregião",
+  "description": "Coletivo comunitário de interesse público que reúne artistas, grupos culturais, produtores e agricultores de Lumiar, São Pedro da Serra e arredores. Organiza o Fórum anual, divulga a programação cultural semanal da região e articula projetos como o retorno do Centro de Artes de Lumiar (CALU) e a Oficina Escola As Mãos de Luz.",
+  "mission": "Integrar a cultura local e articular grupos, produtores e poder público da região.",
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Lumiar",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://linktr.ee/forum_cultural_lumiar",
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.348703,
+  "lng": -42.323395,
+  "fontes": [
+   "https://opencollective.com/forum-popular-cultura-lumiar",
+   "http://avozdaserra.com.br/noticias/musica-que-guarda-memoria-de-lumiar"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-05"
+ },
+ {
+  "name": "G.R.E.S. Mirim Sementes do Samba Friburguense",
+  "description": "Escola de samba mirim de Nova Friburgo, fundada em 2017, que funciona como projeto cultural e social de educação, inclusão e cultura carnavalesca com crianças, adolescentes e adultos. Reconhecida como entidade de utilidade pública municipal e Ponto de Cultura desde 2024, desfilou no Carnaval de 2026 com cerca de 400 integrantes.",
+  "mission": "Usar o samba para formação artística e fortalecimento da comunidade.",
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Centro",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.281687,
+  "lng": -42.532949,
+  "fontes": [
+   "https://www.portalmultiplix.com/noticias/carnaval-2026/sementes-do-samba-abre-desfiles-do-carnaval-em-friburgo-com-enredo-de-inclusao-e-consciencia-ambiental",
+   "http://avozdaserra.com.br/noticias/cultura-viva-iniciativas-que-nascem-nas-comunidades-conquistam-reconhecimento",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=4952"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "GPH - Grupo de Promoção Humana",
+  "description": "Entidade social do Cônego que atende muitas crianças e idosos com programas de educação, esporte, música e espiritualidade. Mantém salas e ginásio com a renda de churrascos beneficentes e abriga o banco de cadeiras de rodas do Rotary Caledônia.",
+  "mission": "Promover o desenvolvimento humano de crianças e idosos da comunidade.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Idosos"
+  ],
+  "needs": "Arrecadação para manutenção das salas, ginásio e portaria.",
+  "address": null,
+  "district": "Cônego",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/gphnovafriburgo",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.321603,
+  "lng": -42.548687,
+  "fontes": [
+   "https://novafriburgoemfoco.com.br/friburgo-gph-no-conego-realiza-churrasco-beneficente-domingo/",
+   "https://novafriburgoemfoco.com.br/rotary-club-caledonia-e-gph-promovem-churrasco-solidario-domingo/"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "Grupo Arco-íris - Cidadania LGBTQIA+",
+  "description": "Grupo de Nova Friburgo que atua em cidadania LGBTQIA+ e apoiou, em junho de 2024, a programação do Dia do Orgulho com a Prefeitura e a UFF, incluindo tenda de saúde e atividades culturais.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=701"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-06"
+ },
+ {
+  "name": "Humedica Brasil",
+  "description": "Organização humanitária sediada em Nova Friburgo. Atua na preparação e resposta a desastres, com centro de treinamento de voluntários, e no desenvolvimento comunitário: convivência e fortalecimento de vínculos, apoio educacional, oficinas culturais e atendimento odontológico gratuito para famílias vulneráveis, principalmente em Campo do Coelho e Mury.",
+  "mission": "Levar ajuda humanitária e desenvolvimento comunitário a famílias em vulnerabilidade e a áreas atingidas por desastres.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Rodovia RJ-130, km 17, nº 17020",
+  "district": "Campo do Coelho",
+  "zip_code": "28630-250",
+  "phone": "(22) 2529-4283",
+  "contact_email": "contato@humedicabrasil.com.br",
+  "website_url": "https://www.humedica.org.br",
+  "instagram_url": "https://www.instagram.com/humedica_brasil",
+  "facebook_url": "https://www.facebook.com/brasilhumedica",
+  "operating_hours": null,
+  "lat": -22.270083,
+  "lng": -42.618131,
+  "fontes": [
+   "https://www.humedica.org.br",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5065",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5333",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=268"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-05"
+ },
+ {
+  "name": "Instituto Cérasus",
+  "description": "Instituto de Nova Friburgo voltado à prevenção do câncer de mama (lema 'unidos contra o câncer de mama'), fundado por um médico oncologista. Participa do Outubro Rosa com a Prefeitura e a AMMA, inclusive em palestra sobre saúde da mulher em outubro de 2026.",
+  "mission": null,
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5480",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=2341"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-10"
+ },
+ {
+  "name": "Instituto Ciênciasbio",
+  "description": "Organização da sociedade civil sem fins lucrativos que atua com temas socioambientais, culturais e históricos por meio de atividades técnicas, científicas e educativas. Oferece cursos e palestras, resgate de flora e fauna, diagnóstico de áreas degradadas e educação ambiental, com trabalho de inventário de répteis e anfíbios na APA de Macaé de Cima, em Lumiar.",
+  "mission": null,
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Lumiar",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/institutocienciasbio/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.348137,
+  "lng": -42.322452,
+  "fontes": [
+   "https://www.instagram.com/institutocienciasbio/",
+   "https://novafriburgoemfoco.com.br/friburgo-lumiar-tera-1a-exposicao-agroecologica-domingo-12-12/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-10"
+ },
+ {
+  "name": "Instituto Friburgo Solidário - Projeto Fraldão",
+  "description": "Voluntários produzem fraldas geriátricas o ano todo na sede do instituto, no bairro Village, e distribuem um kit mensal a famílias cadastradas com pessoas idosas ou acamadas. O projeto já entregou cerca de 200 mil fraldas a mais de 200 famílias. Voluntários vão às quartas à tarde e novas famílias se cadastram no mesmo dia.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Voluntários para produzir as fraldas, às quartas-feiras, das 13h às 16h.",
+  "address": "Rua General Andrade de Neves, 94",
+  "district": "Village",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Quartas-feiras: voluntários 13h-16h; cadastro de famílias 13h-18h",
+  "lat": -22.286218,
+  "lng": -42.521742,
+  "fontes": [
+   "https://avozdaserra.com.br/noticias/projeto-fraldao-ajuda-mais-de-200-familias-em-nova-friburgo",
+   "https://www.portalmultiplix.com/noticias/cotidiano/campanhas-em-friburgo-e-teresopolis-arrecadam-agasalhos-cobertores-toucas-e-mais-itens-para-doacoes",
+   "https://novafriburgoemfoco.com.br/friburgo-solidario-arrecada-donativos-para-vitimas-de-enchente-no-sul/",
+   "https://novafriburgoemfoco.com.br/instituto-friburgo-solidario-afere-4-graus-e-sensacao-termica-de-0-grau-no-caledonia/",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=554",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=501",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=271",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5115",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=1067",
+   "https://avozdaserra.com.br/noticias/incentivando-reciclagem-maquinas-para-amassar-latinhas-sao-instaladas-no-centro"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-03"
+ },
+ {
+  "name": "Instituto Marianeira",
+  "description": "Organização socioambiental sediada em Nova Friburgo, com cerca de 12 integrantes. Trabalha com gestão de resíduos, reflorestamento, educação ambiental e palestras, pesquisa de biodiversidade, observação de aves e resgate e soltura de animais silvestres. Executou o mutirão de limpeza do Rio Bengalas em Conselheiro Paulino em setembro de 2026.",
+  "mission": "Conectar pessoas e natureza por um futuro sustentável.",
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/institutomarianeira/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://avozdaserra.com.br/noticias/instituto-marianeira",
+   "https://avozdaserra.com.br/noticias/mutirao-retira-742-quilos-de-residuos-do-rio-bengalas",
+   "https://avozdaserra.com.br/noticias/rppn-rio-bonito-de-lumiar-celebra-descoberta-de-especie-rara-de-sapo",
+   "https://www.instagram.com/institutomarianeira/"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "Instituto Ser Criativo",
+  "description": "Instituto que abriu em fevereiro de 2026 um espaço cultural gratuito no Centro de Nova Friburgo, com oficinas de dança e de danças urbanas e hip-hop, contação de histórias, palhaçaria e teatro, além de ações de economia criativa. A programação é aberta a todas as idades, voltada a famílias, crianças, estudantes e coletivos criativos da Região Serrana.",
+  "mission": null,
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Rua General Osório, 35",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.270196,
+  "lng": -42.533782,
+  "fontes": [
+   "https://ecoserrano.com.br/cultura-e-entretenimento/instituto-ser-criativo-inaugura-novo-espaco-cultural-gratuito-neste-sabado-28-em-nova-friburgo/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-02"
+ },
+ {
+  "name": "Instituto Socioambiental Compor",
+  "description": "Instituição de sustentabilidade que desenvolve projetos e iniciativas socioambientais em Nova Friburgo, com ações como Lixo com Futuro e Projeto Recriar, em parceria com o Compostonautas, o SustentArp e a OrganoKits. Divulga ações de educação ambiental e reaproveitamento de resíduos.",
+  "mission": "Tornar a sustentabilidade o vetor principal de projetos e iniciativas.",
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://www.institutocompor.org",
+  "instagram_url": "https://www.instagram.com/institutocompor/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/institutocompor/",
+   "https://avozdaserra.com.br/noticias/projeto-compostonautas-celebra-dez-anos-de-atividades"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "Instituto Transformação",
+  "description": "Projeto social criado em 2005 no bairro Lagoinha como Lagoinha Jiu-Jitsu, que usa esporte e educação para desenvolver disciplina e inclusão de crianças e adolescentes, com aulas gratuitas para a comunidade. Em 2025 a Câmara Municipal o homenageou, citando mais de 250 alunos ativos e mais de 3 mil pessoas beneficiadas. Faz ações solidárias, como seminário de jiu-jítsu com arrecadação de alimentos.",
+  "mission": "Promover desenvolvimento pessoal e inclusão por meio do esporte e da educação.",
+  "activity_area": "Esporte",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Vila Amélia",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.agenciarazao.com.br/noticia/4583/esporte/instituto-transformacao-promove-seminario-de-jiu-jitsu-com-arrecadacao-de-alimentos-em-nova-friburgo.html"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "LAJE - Lar Abrigo Amor a Jesus",
+  "description": "Casa filantrópica de longa permanência para idosos em situação de vulnerabilidade, fundada em 1929. Acolhe mais de 70 idosos, oferece atendimento de saúde e convivência e mantém bazares, campanhas e voluntários para se sustentar.",
+  "mission": "Acolher idosos vulneráveis com cuidado, segurança e dignidade.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Idosos"
+  ],
+  "needs": "Doações financeiras, fraldas geriátricas, medicamentos, alimentos não perecíveis, roupas, luvas descartáveis; voluntários para cozinha, manutenção, bazar e cuidados.",
+  "address": "Rua Souza Cardoso, 403",
+  "district": "Lagoinha",
+  "zip_code": "28625-520",
+  "phone": "(22) 2522-5130",
+  "contact_email": "apoio@laje.org.br",
+  "website_url": "https://site.laje.org.br",
+  "instagram_url": "https://www.instagram.com/lajeabrigo",
+  "facebook_url": "https://www.facebook.com/LarAbrigoAmorAJesus",
+  "operating_hours": "Recepção para doações: diariamente, 9h às 17h",
+  "lat": -22.288747,
+  "lng": -42.541709,
+  "fontes": [
+   "https://site.laje.org.br/?page_id=34",
+   "https://novafriburgoemfoco.com.br/friburgo-laje-completa-95-anos-com-olhar-humano-para-os-idosos/",
+   "https://site.laje.org.br/?page_id=40",
+   "https://novafriburgoemfoco.com.br/laje-de-friburgo-promove-yakisoba-solidario-neste-domingo/",
+   "https://novafriburgoemfoco.com.br/friburgo-lar-amor-abrigo-a-jesus-recebe-nova-edicao-do-projeto-belezura/",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5470",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5472",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=5333",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3104",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=4145"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "LBV - Legião da Boa Vontade de Nova Friburgo",
+  "description": "Unidade local da entidade assistencial que atende famílias de baixa renda e idosos com doação de cestas e kits de higiene, atividades de convivência e apoio educacional. Em 2026 participou do Festival da Longevidade de Idosos da cidade.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Cestas básicas e kits de higiene e limpeza (pedido de 2021).",
+  "address": "Avenida Júlio Antônio Thurler, 4",
+  "district": "Olaria",
+  "zip_code": null,
+  "phone": "(22) 2522-5078",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.305865,
+  "lng": -42.541143,
+  "fontes": [
+   "https://novafriburgoemfoco.com.br/friburgo-tera-festival-da-longevidade-de-idosos/",
+   "https://www.portalmultiplix.com/noticias/cotidiano/quer-ajudar-confira-o-que-organizacoes-de-nova-friburgo-estao-precisando-e-como-doar",
+   "https://novafriburgoemfoco.com.br/?s=LBV"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-09"
+ },
+ {
+  "name": "Movimento Pop Rua de Nova Friburgo",
+  "description": "Movimento de voluntários e apoiadores que organiza ações solidárias para pessoas em situação de rua, como distribuição de sopão e cobertores e mobilização antes de frentes frias. Cobra do poder público mais vagas em abrigos e abordagem social durante o ano todo.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Sopa, cobertores e mais vagas de abrigo.",
+  "address": null,
+  "district": "Nova Friburgo (sede)",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://ecoserrano.com.br/cidade/solidariedade-contra-temperatura-negativa-movimento-alimenta-pessoas-em-vulnerabilidade-social/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2024-08"
+ },
+ {
+  "name": "Projeto CASA (Centro de Assistência Social e Amor) - Missão Peixes",
+  "description": "Projeto da ONG cristã Missão Peixes que recebe crianças e adolescentes de 6 a 15 anos no contraturno escolar em duas unidades, nos bairros Cordoeira e Alto da Floresta. Oferece acompanhamento escolar, esporte, arte, cultura, atendimento com psicóloga, assistente social e pedagogo, e quatro refeições por dia. Funciona em Nova Friburgo desde 2015.",
+  "mission": "Apoiar crianças e adolescentes em vulnerabilidade social por meio de atividades socioeducativas, esportivas e culturais no contraturno.",
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes"
+  ],
+  "needs": "Busca voluntários (contato pelo Instagram); há fila de espera por vagas no contraturno.",
+  "address": null,
+  "district": "Cordoeira",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/missaopeixes",
+  "facebook_url": null,
+  "operating_hours": "Contraturno, segunda a sexta",
+  "lat": -22.289279,
+  "lng": -42.528417,
+  "fontes": [
+   "https://www.agenciarazao.com.br/noticia/3702/noticias/projeto-social-de-nova-friburgo-realiza-espetaculo-de-encerramento-com-apresentacoes-de-criancas-e-adolescentes.html",
+   "https://avozdaserra.com.br/noticias/ong-missao-peixes-valoriza-cultura-e-o-potencial-comunitario",
+   "https://avozdaserra.com.br/noticias/projeto-casa-beneficia-mais-de-200-criancas-em-friburgo",
+   "https://www.instagram.com/missaopeixes/",
+   "http://avozdaserra.com.br/noticias/sete-toneladas-de-alimentos-entregues-17-instituicoes-friburguenses"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "Projeto Compostonautas",
+  "description": "Projeto criado em novembro de 2016 em Nova Friburgo para popularizar a compostagem. Faz oficinas para famílias e comunidades, divulga formas de aproveitar o lixo orgânico e produz conteúdo educativo sobre regeneração ambiental. Em dezembro de 2026 celebrou dez anos em evento no SustentArp.",
+  "mission": "Valorizar os resíduos e popularizar a compostagem.",
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Avenida Conselheiro Julius Arp, 80 (evento dos 10 anos, no SustentArp)",
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://compostonautas.com",
+  "instagram_url": "https://www.instagram.com/compostonautas/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.296595,
+  "lng": -42.538985,
+  "fontes": [
+   "http://avozdaserra.com.br/noticias/projeto-compostonautas-celebra-dez-anos-de-atividades",
+   "https://www.instagram.com/compostonautas/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "Projeto Gol de Placa",
+  "description": "Escola de futebol gratuita, mantida por voluntários, para meninos e meninas de 6 a 15 anos, com a maior parte das vagas para alunos de escola pública. Os treinos são aos sábados e o projeto trabalha também a formação cidadã, com reuniões com as famílias, campeonato de inclusão social e o programa Atleta Solidário.",
+  "mission": "Usar o futebol como ferramenta de formação social e cidadã de crianças e adolescentes.",
+  "activity_area": "Esporte",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes"
+  ],
+  "needs": null,
+  "address": "Praça da Bandeira, 474 (11º Batalhão da PM, núcleo 01)",
+  "district": "Vila Nova",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://www.goldeplaca.org.br/",
+  "instagram_url": "https://instagram.com/goldeplaca_nf",
+  "facebook_url": "https://www.facebook.com/goldeplaca",
+  "operating_hours": "Sábados, das 8h às 13h, por faixa etária",
+  "lat": -22.326515,
+  "lng": -42.476139,
+  "fontes": [
+   "https://www.goldeplaca.org.br/",
+   "https://www.goldeplaca.org.br/programas/escola-de-futebol/",
+   "https://acervo.avozdaserra.com.br/noticias/gol-de-placa-projeto-social-e-esportivo-de-nova-friburgo-e-selecionado-para-concorrer-a-selo-da-fifa"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2025-10"
+ },
+ {
+  "name": "Projeto Montanha Solidária",
+  "description": "Grupo de dezenas de voluntários que carrega pessoas com mobilidade reduzida em cadeira adaptada para trilhas até pontos altos, como o Pico do Caledônia. Em 2026 levou um montanhista com deficiência ao topo.",
+  "mission": "Permitir que pessoas com mobilidade reduzida vivam a montanha.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Voluntários para conduzir a cadeira nas trilhas.",
+  "address": null,
+  "district": "Caledônia",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.354206,
+  "lng": -42.584559,
+  "fontes": [
+   "https://ecoserrano.com.br/rj-voluntarios-desafiam-limites-e-levam-montanhista-pcd-ao-topo-do-pico-do-caledonia/",
+   "https://ecoserrano.com.br/solidariedade-com-ajuda-de-voluntarios-cadeirante-sobe-ate-o-pico-do-caledonia/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-06"
+ },
+ {
+  "name": "Rotary Club Nova Friburgo Caledônia - Banco de Cadeiras de Rodas",
+  "description": "Clube de serviço que mantém há mais de quarenta anos um banco de cadeiras de rodas para pessoas necessitadas. Promove churrascos beneficentes no ginásio do GPH, no Cônego, para arrecadar dinheiro e comprar mais cadeiras. Também já doou equipamentos a instituições de saúde da cidade. Também organiza o Projeto Belezura, com voluntários que levam cuidados de beleza e carinho aos idosos do LAJE.",
+  "mission": "Garantir cadeiras de rodas a quem não pode pagar.",
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Compra de ingressos solidários e doações para adquirir cadeiras de rodas.",
+  "address": null,
+  "district": "Cônego",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.322758,
+  "lng": -42.548722,
+  "fontes": [
+   "https://novafriburgoemfoco.com.br/friburgo-rotary-caledonia-e-gph-promovem-churrasco-beneficente/",
+   "https://avozdaserra.com.br/noticias/rotary-caledonia-promove-acao-social-neste-domingo",
+   "https://novafriburgoemfoco.com.br/rotary-club-caledonia-e-gph-promovem-churrasco-solidario-domingo/",
+   "https://novafriburgoemfoco.com.br/friburgo-lar-amor-abrigo-a-jesus-recebe-nova-edicao-do-projeto-belezura/",
+   "https://novafriburgoemfoco.com.br/friburgo-rotary-clubs-realizam-acao-conjunta-no-laje/"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "Rotary Club Nova Friburgo Olaria - projeto Mobilidade para Todos",
+  "description": "Clube de serviço que entrega cadeiras de rodas a pessoas com dificuldade de locomoção que não podem comprar uma, em parceria com a Free Wheelchair Mission. As cadeiras chegam já destinadas a pessoas cadastradas por indicação de profissionais de saúde, assistentes sociais e instituições parceiras. Mais de 120 foram entregues em dois anos em Nova Friburgo e cidades vizinhas.",
+  "mission": "Dar mobilidade, dignidade e inclusão a pessoas com limitação de locomoção.",
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Rifas e doações para custear a importação e a regularização das cadeiras.",
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "http://avozdaserra.com.br/noticias/rotary-entrega-30-cadeiras-de-rodas-e-amplia-acesso-mobilidade",
+   "https://avozdaserra.com.br/noticias/rotary-promove-rifa-para-custear-chegada-de-cadeiras-de-rodas"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-06"
+ },
+ {
+  "name": "Rotary Club Nova Friburgo - projeto De Olho no Futuro",
+  "description": "Projeto do Rotary Club Nova Friburgo, em parceria com a Secretaria Municipal de Educação, que faz triagem de visão em alunos da rede municipal, encaminha para exame de vista e entrega óculos gratuitos. Existe desde 2003 e já triou mais de 20 mil estudantes.",
+  "mission": "Garantir assistência oftalmológica gratuita a estudantes da rede municipal.",
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://pmnf.rj.gov.br/noticia/impressao?id=624",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=1384",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=3445"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2024-10"
+ },
+ {
+  "name": "Rotary Club Nova Friburgo Suspiro",
+  "description": "Clube de serviço que faz ações de saúde e solidariedade na cidade, como a campanha do Setembro Amarelo de prevenção ao suicídio com panfletos e balões no Centro, arrecadação de alimentos para instituições e festas beneficentes para entidades como a associação de diabéticos.",
+  "mission": null,
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://novafriburgoemfoco.com.br/friburgo-rotary-suspiro-realiza-acao-setembro-amarelo-de-combate-ao-suicidio/",
+   "https://novafriburgoemfoco.com.br/friburgo-rotary-suspiro-promove-festa-junina-solidaria-da-adinf/",
+   "https://pmnf.rj.gov.br/noticia/impressao?id=146"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2025-09"
+ },
+ {
+  "name": "S.O.S Protetores Nova Friburgo",
+  "description": "Grupo de voluntários que protege e acolhe cães e gatos abandonados em Nova Friburgo. Cuida dos animais resgatados, divulga bichos para adoção e faz rifas, bazares e campanhas para pagar ração e tratamento veterinário. É citado como uma das ONGs locais onde a população pode adotar um pet.",
+  "mission": "Proteger e apoiar animais abandonados, reunindo protetores, simpatizantes e voluntários.",
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Doações para manutenção e cuidados veterinários; adotantes e voluntários (rifas e bazares já foram usados para arrecadar).",
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/sosprotetoresnf/",
+  "facebook_url": "https://www.facebook.com/sosprotetoresnf/",
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://avozdaserra.com.br/noticias/pets-sem-raca-definida-conquistam-os-lares-mas-abandono-ainda-afeta-milhoes-de-animais",
+   "https://www.facebook.com/sosprotetoresnf/",
+   "https://novafriburgoemfoco.com.br/grupo-de-protecao-realiza-rifa-animal-de-nata/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-07"
+ },
+ {
+  "name": "Sociedade Musical Beneficente Campesina Friburguense",
+  "description": "Banda centenária de Nova Friburgo que mantém uma escola de música com formação gratuita em instrumentos de palheta, metais e percussão. Tem projetos sociais, como o Jovem Campesinista, que dá aulas de música a jovens de famílias sem condição de pagar uma escola. Reconhecida como Ponto de Cultura pelo Ministério da Cultura em dezembro de 2024.",
+  "mission": "Formar musicantes e incluir jovens pela música, preservando a tradição das bandas da cidade.",
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Avenida Campesina Friburguense, 85",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": "(22) 2522-2410",
+  "contact_email": null,
+  "website_url": "https://www.campesinafriburguense.com.br/",
+  "instagram_url": "https://www.instagram.com/campesinafriburguense/",
+  "facebook_url": "https://www.facebook.com/campesinafriburguense/",
+  "operating_hours": null,
+  "lat": -22.281412,
+  "lng": -42.531877,
+  "fontes": [
+   "https://www.campesinafriburguense.com.br/",
+   "https://tvzoom.com.br/minc-reconhece-campesina-friburguense-como-ponto-de-cultura/",
+   "https://www.portalmultiplix.com/noticias/cultura/conheca-o-projeto-da-campesina-friburguense-que-oferece-aulas-gratuitas-de-musica"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-05"
+ },
+ {
+  "name": "Sociedade Musical Beneficente Euterpe Friburguense",
+  "description": "A banda civil mais antiga do país, fundada em 1863, mantém a Escola de Música Maestro Samuel Antonio dos Santos, com aulas gratuitas de teoria musical e depois instrumentos de sopro e percussão. A escola funciona de segunda a sexta, a partir das 14h, e recebe novos alunos numa aula de abertura na primeira quinta-feira de cada mês.",
+  "mission": "Ensinar música gratuitamente e manter viva a tradição da banda civil friburguense.",
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Avenida Euterpe, 53",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": "(22) 2521-1085",
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": null,
+  "operating_hours": "Escola de música: segunda a sexta, a partir das 14h; ensaios da banda segundas e quartas, 19h às 21h",
+  "lat": -22.273853,
+  "lng": -42.532969,
+  "fontes": [
+   "https://tvzoom.com.br/euterpe-celebra-163-anos-e-retoma-atividades-em-friburgo/",
+   "https://avozdaserra.com.br/noticias/escolas-de-samba-do-grupo-e-banda-euterpe-os-novos-patrimonios-friburguenses",
+   "https://mapa.cultura.gov.br/espaco/100934/"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "Sociedade Musical Euterpe Lumiarense",
+  "description": "Sociedade musical de Lumiar fundada em 1891 que mantém escola de música com aulas gratuitas de flauta doce, musicalização, teoria, percussão, sopros e coral, para crianças, adolescentes e moradores do distrito. A sede também abriga cineclube, biblioteca comunitária, balé e o Fórum Popular de Cultura de Lumiar. A banda toca na praça do coreto no primeiro sábado do mês.",
+  "mission": "Formar musicistas e manter um espaço cultural comunitário em Lumiar.",
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Praça Levy Ayres Brust",
+  "district": "Centro de Lumiar",
+  "zip_code": null,
+  "phone": "(22) 99238-9869",
+  "contact_email": "contatoeuterpelumiarense@gmail.com",
+  "website_url": null,
+  "instagram_url": null,
+  "facebook_url": "https://www.facebook.com/Sociedade.Musical.Euterpe.Lumiarense",
+  "operating_hours": "Escola de música gratuita às sextas, a partir das 10h (segundo matéria do Descubra Nova Friburgo; confirmar)",
+  "lat": -22.34815,
+  "lng": -42.324813,
+  "fontes": [
+   "http://avozdaserra.com.br/noticias/musica-que-guarda-memoria-de-lumiar",
+   "https://descubranovafriburgo.com.br/na-semana-da-musica-conheca-as-sociedades-musicais-de-nova-friburgo/",
+   "https://cadastro.museus.gov.br/pontos-de-memoria/184574-2/",
+   "https://www.portalmultiplix.com/noticias/cultura/euterpe-lumiarense-em-friburgo-oferece-aulas-gratuitas-de-instrumentos-musicais",
+   "http://euterpelumiarense.blogspot.com/",
+   "http://avozdaserra.com.br/noticias/cultura-viva-iniciativas-que-nascem-nas-comunidades-conquistam-reconhecimento",
+   "https://descubranovafriburgo.com.br/cineclube-lumiar-recebe-neste-sabado-programacao-especial-do-projeto-mitologia-dos-orixas/"
+  ],
+  "confianca": "alta",
+  "ultimo_sinal": "2026-11"
+ }
+]
