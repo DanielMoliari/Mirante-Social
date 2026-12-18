@@ -1,5 +1,35 @@
 [
  {
+  "name": "A Árvore que Dá Livros",
+  "description": "Campanha natalina de incentivo à leitura que acontece em Nova Friburgo desde 2012. A população doa livros em pontos de recolhimento divulgados no perfil; no evento anual, que em 2026 foi a 15ª edição (12/12, na Usina Cultural Energisa, com Café Literário), uma árvore é montada e os livros arrecadados são entregues em doação. Participar é de graça: basta doar ou comparecer.",
+  "mission": "Promover o amor e o acesso à literatura junto com o espírito de partilha do Natal.",
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": "Doação de livros nos pontos de recolhimento divulgados no perfil, por ocasião do Natal.",
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/arvorequedalivros/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/arvorequedalivros/",
+   "https://www.instagram.com/p/DgF2ZrokV_H/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
   "name": "ADINF - Associação dos Diabéticos de Nova Friburgo",
   "description": "Associação que reúne e apoia pessoas com diabetes em Nova Friburgo e atende famílias em vulnerabilidade cadastradas. Em 2024 foi parceira de projeto de extensão da UFF sobre cuidados integrados com pacientes diabéticos no SUS.",
   "mission": null,
@@ -521,6 +551,36 @@
   "ultimo_sinal": "2026-05"
  },
  {
+  "name": "Associação de Moradores do Cordoeira",
+  "description": "Associação de moradores do bairro Cordoeira, em Nova Friburgo, que mantém ações para a comunidade: aulas gratuitas de jiu-jitsu, treino funcional e capoeira na sede, Projeto Sopão, doação de roupas e campanhas de doação. Para participar das aulas basta comparecer à associação nos dias e horários do cronograma divulgado no perfil.",
+  "mission": "Buscar melhorias para a comunidade do Cordoeira por meio da ação coletiva.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "Cordoeira",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/associacaocordoeira/",
+  "facebook_url": null,
+  "operating_hours": "ver cronograma no perfil",
+  "lat": -22.290824,
+  "lng": -42.52693,
+  "fontes": [
+   "https://www.instagram.com/associacaocordoeira/",
+   "https://www.instagram.com/p/DfXEQriRF5n/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
   "name": "Associação de Moradores e Amigos de Riograndina / Ponto de Cultura de Riograndina",
   "description": "Casarão de 1873 em Riograndina que funciona como centro cultural do distrito e abriga a associação de moradores. Oferece aulas gratuitas de teatro, artesanato, dança, percussão, canto coral e reorganização corporal para idosos, além de biblioteca de empréstimo, e recebe usuários do CAPS com acompanhamento de terapeuta ocupacional. Em 2024 sediou curso gratuito de corte industrial.",
   "mission": null,
@@ -583,6 +643,36 @@
   "ultimo_sinal": "2026-11"
  },
  {
+  "name": "Associação Friburguense de Surdos (AFS)",
+  "description": "Associação da comunidade surda de Nova Friburgo. Reúne surdos e familiares em eventos, palestras, aulas de Libras e esporte (futebol, jiu-jitsu e jogos amistosos), e em 2026 foi chamada pela Prefeitura para uma parceria que leva comunicação em Libras a hospitais, consultas e outros serviços. Custos e horários de atividades não aparecem no perfil; o contato é pelo WhatsApp divulgado nos destaques.",
+  "mission": "Defender a autonomia e a acessibilidade das pessoas surdas em Nova Friburgo.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/afs_nf_oficial/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/afs_nf_oficial/",
+   "https://www.instagram.com/p/DhGCp95BYpW/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
   "name": "Associação Pestalozzi de Nova Friburgo",
   "description": "Associação que atende pessoas com deficiência intelectual em Nova Friburgo, dentro da rede de apoio ao lado da APAE e da AFAPE. Tem equipe de assistência social e participa dos desfiles e ações de inclusão promovidos pela Prefeitura.",
   "mission": null,
@@ -612,6 +702,36 @@
    "https://pmnf.rj.gov.br/noticia/impressao?id=1094",
    "https://novafriburgoemfoco.com.br/arena-de-drones-inclusiva-aproxima-tecnologia-e-acessibilidade-em-friburgo/",
    "https://www.portalmultiplix.com/noticias/cotidiano/quer-ajudar-confira-o-que-organizacoes-de-nova-friburgo-estao-precisando-e-como-doar"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "Biblioteca Comunitária de São Pedro da Serra",
+  "description": "Biblioteca comunitária rural, equipamento cultural da Casa dos Saberes, em São Pedro da Serra. Empresta e reúne livros e promove círculo de leitura, oficinas, sarau, teatro, exibição de filmes, lançamentos e a feira literária FLICASA, em geral com entrada aberta à comunidade. O perfil não informa cobrança pelo uso; os horários ficam nos destaques do Instagram.",
+  "mission": "Aproximar pessoas por meio dos livros e da leitura, no território rural de São Pedro da Serra.",
+  "activity_area": "Cultura",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": "São Pedro da Serra",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://linktr.ee/bcsaopedrodaserra",
+  "instagram_url": "https://www.instagram.com/bcsaopedrodaserra/",
+  "facebook_url": null,
+  "operating_hours": "ver destaque Horários no perfil",
+  "lat": -22.292217,
+  "lng": -42.385198,
+  "fontes": [
+   "https://www.instagram.com/bcsaopedrodaserra/",
+   "https://www.instagram.com/p/DgGEXXQB2zr/"
   ],
   "confianca": "media",
   "ultimo_sinal": "2026-12"
@@ -861,6 +981,65 @@
   "ultimo_sinal": "2026-12"
  },
  {
+  "name": "Castração e microchipagem gratuitas da SEBEA (Secretaria de Bem-Estar e Proteção Animal)",
+  "description": "Serviço gratuito da Prefeitura para a população de Nova Friburgo: castração e microchipagem de cães e gatos (598 animais atendidos de janeiro a junho de 2026). O agendamento é de segunda a sexta, das 9h às 17h, na sede da SEBEA, e pede cópia de RG, CPF, comprovante de renda e comprovante de residência. A secretaria também divulga animais para adoção e campanhas.",
+  "mission": null,
+  "activity_area": "Meio Ambiente",
+  "target_audiences": [
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Avenida Alberto Braune, 223",
+  "district": "Centro",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/sebea.nf/",
+  "facebook_url": null,
+  "operating_hours": "segunda a sexta, 9h às 17h",
+  "lat": -22.28803,
+  "lng": -42.531903,
+  "fontes": [
+   "https://www.instagram.com/sebea.nf/",
+   "https://www.instagram.com/p/DapzhHhRE9H/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-11"
+ },
+ {
+  "name": "CELi - Centro de Educação e Linguagens (Cefet/RJ Nova Friburgo)",
+  "description": "Programa de extensão do Cefet/RJ, campus Nova Friburgo, que oferece cursos e oficinas gratuitos com certificado para a comunidade (por exemplo o curso Byte a Byte, de pensamento computacional, de 16/10 a 27/11, das 14h às 16h) e atua no projeto UNIFICA, que une UERJ, UFF, UFCI-RJ e UNIRIO em ações de cultura e arte. As inscrições saem por formulário divulgado no perfil e no Linktree.",
+  "mission": null,
+  "activity_area": "Educação",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": "Avenida Governador Roberto Silveira, 1900",
+  "district": "Prado",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/celicefetnf/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": -22.261096,
+  "lng": -42.53091,
+  "fontes": [
+   "https://www.instagram.com/celicefetnf/",
+   "https://www.instagram.com/p/DeWchJ_loRg/",
+   "https://www.instagram.com/p/Dg-yCyfzezp/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
   "name": "Centro Cultural Afro-Brasileiro Ysun-Okê",
   "description": "Coletivo e centro cultural afro-brasileiro de Nova Friburgo. Faz com a Secretaria de Cultura o Prêmio Consciência Negra e o Prêmio Mulheres Pérolas Negras, e ajudou a construir a sala Luzes de África no Museu Nova Friburgo.",
   "mission": null,
@@ -1100,6 +1279,34 @@
   ],
   "confianca": "media",
   "ultimo_sinal": null
+ },
+ {
+  "name": "Clube de Xadrez Municipal de Nova Friburgo",
+  "description": "Clube de xadrez ligado à Secretaria de Educação do município, com treinos semanais aos sábados, das 14h às 17h, no Complexo Educacional Paulo Rónai, no Paissandu. Faz inscrição pelo site do clube e promove torneios abertos, como o Aberto NF 2026. O perfil não informa mensalidade; a participação é pelo programa municipal.",
+  "mission": null,
+  "activity_area": "Esporte",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos"
+  ],
+  "needs": null,
+  "address": "Complexo Educacional Paulo Rónai / José Tessarolo, nº 70",
+  "district": "Paissandu",
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://cxmnf.com.br/inscricao",
+  "instagram_url": "https://www.instagram.com/cxmnf_oficial/",
+  "facebook_url": null,
+  "operating_hours": "sábados, 14h às 17h",
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/cxmnf_oficial/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
  },
  {
   "name": "Coletivo Lélia Gonzalez (Nova Friburgo)",
@@ -2145,6 +2352,64 @@
   "ultimo_sinal": "2026-09"
  },
  {
+  "name": "Libras Fono Bilíngue UFF",
+  "description": "Projeto de extensão do curso de Fonoaudiologia da UFF em Nova Friburgo, voltado à Libras, à fonoaudiologia bilíngue e à inclusão de surdos. Promove lives, cursos, cine-debates e campanhas de rua, como a de conscientização da afasia feita na Rodoviária Urbana em junho de 2026, com apoio da Associação Friburguense de Surdos. O perfil não informa preço nem inscrição; as atividades divulgadas são abertas ao público.",
+  "mission": null,
+  "activity_area": "Saúde",
+  "target_audiences": [
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://linktr.ee/fonobilingueuff",
+  "instagram_url": "https://www.instagram.com/librasfonobilingueuff/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/librasfonobilingueuff/",
+   "https://www.instagram.com/p/DZvEgnelhFu/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
+  "name": "Lions Clube Nova Friburgo",
+  "description": "Clube de serviço de Nova Friburgo, ligado ao Lions Clubes Internacional (distrito LC11), que organiza ações voluntárias para a comunidade em frentes como combate à fome, saúde da visão, diabetes, câncer infantil, meio ambiente e juventude, além da campanha Aquecendo Vidas. As ações são gratuitas para quem recebe; o perfil não detalha endereço nem horários de atendimento.",
+  "mission": "Lema do perfil: onde há uma necessidade, há um Leão.",
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": "https://www.lionslc11.org.br",
+  "instagram_url": "https://www.instagram.com/lionsclube.nf/",
+  "facebook_url": null,
+  "operating_hours": null,
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/lionsclube.nf/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-12"
+ },
+ {
   "name": "Movimento Pop Rua de Nova Friburgo",
   "description": "Movimento de voluntários e apoiadores que organiza ações solidárias para pessoas em situação de rua, como distribuição de sopão e cobertores e mobilização antes de frentes frias. Cobra do poder público mais vagas em abrigos e abordagem social durante o ano todo.",
   "mission": null,
@@ -2345,6 +2610,36 @@
   "ultimo_sinal": "2025-11"
  },
  {
+  "name": "Pastoral do Surdo de Nova Friburgo",
+  "description": "Pastoral da Diocese de Nova Friburgo voltada à comunidade surda. Oferece missa acessível em Libras no 1º e 3º domingo do mês, às 9h30, na Matriz de São Francisco de Assis, sem custo, e promove encontros de convivência e acolhimento entre surdos, familiares e intérpretes. Basta comparecer; não há inscrição informada.",
+  "mission": null,
+  "activity_area": "Assistência Social",
+  "target_audiences": [
+   "Crianças",
+   "Adolescentes",
+   "Adultos",
+   "Idosos"
+  ],
+  "needs": null,
+  "address": null,
+  "district": null,
+  "zip_code": null,
+  "phone": null,
+  "contact_email": null,
+  "website_url": null,
+  "instagram_url": "https://www.instagram.com/pastoral_do_surdo_nova_frib/",
+  "facebook_url": null,
+  "operating_hours": "1º e 3º domingo do mês, 9h30",
+  "lat": null,
+  "lng": null,
+  "fontes": [
+   "https://www.instagram.com/pastoral_do_surdo_nova_frib/",
+   "https://www.instagram.com/pastoral_do_surdo_nova_frib/p/Dep1s-DDYLb/"
+  ],
+  "confianca": "media",
+  "ultimo_sinal": "2026-11"
+ },
+ {
   "name": "Polo CEDERJ de Nova Friburgo (graduação pública gratuita)",
   "description": "Polo do consórcio Cederj, onde a pessoa faz curso superior público e gratuito, com aulas a distância e encontros presenciais no polo. Oferece cursos da UFF, UERJ e UENF, como Letras, Pedagogia, Ciências Contábeis, Biologia, Geografia, Química e Segurança Pública. Custo: sem mensalidade. A entrada é por vestibular do Cederj, com possibilidade de isenção da taxa de inscrição; a prova para 2027/1 foi em dezembro de 2026.",
   "mission": "Levar graduação pública gratuita a quem mora longe dos grandes campi.",
@@ -2360,14 +2655,15 @@
   "phone": "(22) 2519-2043",
   "contact_email": "polo-novafriburgo@cecierj.edu.br",
   "website_url": "https://cecierj.edu.br/consorcio-cederj/onde-estudar/",
-  "instagram_url": null,
+  "instagram_url": "https://www.instagram.com/polo.cederjnovafriburgo/",
   "facebook_url": null,
   "operating_hours": null,
   "lat": -22.30497,
   "lng": -42.539358,
   "fontes": [
    "https://cecierj.edu.br/consorcio-cederj/onde-estudar/",
-   "https://www.cecierj.edu.br/wp-content/uploads/2026/03/Edital-de-Selecao-2026.2-Final.pdf"
+   "https://www.cecierj.edu.br/wp-content/uploads/2026/03/Edital-de-Selecao-2026.2-Final.pdf",
+   "https://www.instagram.com/polo.cederjnovafriburgo/"
   ],
   "confianca": "media",
   "ultimo_sinal": "2026-12"

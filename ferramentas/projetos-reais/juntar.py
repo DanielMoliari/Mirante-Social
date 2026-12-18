@@ -57,7 +57,7 @@ MESMO = {
     'projeto de olho no futuro (rotary club de nova friburgo)': 'rotary club nova friburgo - projeto de olho no futuro',
     'projeto gelateca (rotary club de nova friburgo suspiro)': 'rotary club nova friburgo suspiro',
 }
-EXCLUIR = {'maara', 'anonimos', 'tatuagem'}  # Sistema S; negócio de ecoturismo; AA não se divulga como projeto; serviço de pessoa física
+EXCLUIR = {'maara', 'anonimos', 'tatuagem', 'paradox'}  # Sistema S; negócio de ecoturismo; AA não se divulga como projeto; serviço de pessoa física
 
 
 # Começo do nome (sem acento, minúsculo) de quem sai: programa interno de escola, turma que já passou, laboratório de pesquisa.
@@ -134,7 +134,9 @@ def main():
     # repetidos: mesmo nome (sem palavras genéricas) ou mesmo perfil de Instagram/Facebook
     grupos, por_chave = [], {}
     for p in linhas:
-        chaves = {('n', chave_nome(p.get('nome'))), ('b', chave_base(p.get('nome')))} | {('p', x) for x in (perfil(p.get('instagram')), perfil(p.get('facebook'))) if x}
+        # ordem fixa: o nome manda; o perfil só junta quando o nome não achou grupo
+        # (perfil geral de instituição, como o da Estácio, aparece em vários projetos)
+        chaves = [('n', chave_nome(p.get('nome'))), ('b', chave_base(p.get('nome')))] + [('p', x) for x in (perfil(p.get('instagram')), perfil(p.get('facebook'))) if x]
         alvo = next((por_chave[c] for c in chaves if c in por_chave), None)
         if alvo is None:
             alvo = len(grupos)
