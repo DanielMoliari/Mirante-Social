@@ -51,10 +51,11 @@ def chave_nome(s):
 
 # Repetidos que o nome sozinho não pega, e quem fica de fora por decisão.
 MESMO = {
+    'rede educativa uff - pré-universitário social nova friburgo': 'rede educativa brasil',
     'projeto de olho no futuro (rotary club de nova friburgo)': 'rotary club nova friburgo - projeto de olho no futuro',
     'projeto gelateca (rotary club de nova friburgo suspiro)': 'rotary club nova friburgo suspiro',
 }
-EXCLUIR = {'sesc'}  # Sistema S, não é projeto social
+EXCLUIR = {'sesc', 'maara', 'anonimos', 'tatuagem'}  # Sistema S; negócio de ecoturismo; AA não se divulga como projeto; serviço de pessoa física
 
 
 def chave_base(s):
